@@ -3,7 +3,7 @@
 // The server: uv run fastapi dev app/main.py, run in the project root.
 //
 // REST Client keeps cookies between requests (rest-client.rememberCookiesForSubsequentRequests, on by default).
-// So after "Sign in", the requests below it are signed in.
+// So after "Sign in", the requests below it are signed in, until "Sign out".
 // Run the sections from top to bottom.
 
 // ---------------------------------
@@ -11,6 +11,13 @@
 // ---------------------------------
 ### List the staff, to pick a person_id for the sign-in (200, 9 people)
 GET {{baseUrl}}/authors
+
+
+// ---------------------------------
+// Test: signed out
+// ---------------------------------
+### Sign out, to start without a session (204)
+POST {{baseUrl}}/mock-logout
 
 
 // ---------------------------------
@@ -39,3 +46,10 @@ POST {{baseUrl}}/mock-login
 Content-Type: application/json
 
 { "person_id": 1 }
+
+
+// ---------------------------------
+// Test: POST /api/mock-logout
+// ---------------------------------
+### Sign out (204, clears the cookie)
+POST {{baseUrl}}/mock-logout

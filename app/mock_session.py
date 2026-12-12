@@ -24,7 +24,7 @@ session_router = APIRouter(tags=["session"])
 # The mock session store: session id → person id. A server restart empties it.
 sessions: dict[str, int] = {}
 
-# For mock-login, which works with or without a session.
+# For mock-login and mock-logout, which work with or without a session.
 SessionCookie = Annotated[str | None, Cookie(alias=COOKIE_NAME)]
 
 
@@ -59,3 +59,13 @@ async def mock_login(
     # cannot send it with a POST, PUT or DELETE (CSRF protection).
     response.set_cookie(COOKIE_NAME, session_id, httponly=True, samesite="lax")
     return person
+
+
+@session_router.post(
+    "/mock-logout", summary="Log out", response_model=None, status_code=204
+)
+async def mock_logout(response: Response, session_id: SessionCookie = None) -> None:
+    """End the session and clear its cookie; harmless without a session."""
+    if session_id is not None:
+        sessions.pop(session_id, None)
+    response.delete_cookie(COOKIE_NAME, httponly=True, samesite="lax")
