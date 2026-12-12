@@ -200,3 +200,28 @@ async def replace_post(post_id: PostId, post_input: PostInput) -> PostDetail:
         tag_ids=tag_ids,
     )
     return to_detail(posts[index])
+
+
+@post_router.delete(
+    "/{post_id}",
+    summary="Delete a post",
+    response_model=None,
+    status_code=204,
+    responses={
+        401: {"description": "Not signed in"},
+        404: {"description": "Post not found"},
+    },
+    dependencies=[Depends(require_user)],
+)
+async def remove_post(post_id: PostId) -> None:
+    """
+    Delete a post.
+
+    Raises
+    ------
+    HTTPException
+        401 if no one is signed in (from require_user).
+        404 if no post has this id (from find_index).
+    """
+    # del changes the list in place, so posts in posts_data.py loses the post too.
+    del posts[find_index(post_id)]
