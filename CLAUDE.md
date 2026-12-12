@@ -19,9 +19,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 | Path             | Holds                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------- |
-| `app/`           | Planned: the FastAPI backend; `main.py` creates the app                                  |
+| `app/`           | The FastAPI backend; `main.py` creates the app                                           |
 | `pyproject.toml` | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
-| `blog.http`      | Planned: manual requests for every endpoint (REST Client)                                |
+| `blog.http`      | Manual requests for every endpoint (REST Client)                                         |
 | `NOTES.md`       | The build log                                                                            |
 | `README.md`      | The description of the repository for its readers                                        |
 | `docs/notes/`    | The notes behind the design choices, linked from the API contract                        |
