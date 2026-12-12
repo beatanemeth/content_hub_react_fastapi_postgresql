@@ -7,7 +7,8 @@ Real sign-in later replaces this file; the post routes stay.
 from typing import Annotated
 from uuid import uuid4
 
-from fastapi import APIRouter, Cookie, HTTPException, Response
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
+from fastapi.security import APIKeyCookie
 from pydantic import BaseModel, Field
 
 from app.posts_data import MAX_DB_INTEGER, STAFF_BY_ID, Author
@@ -24,8 +25,35 @@ session_router = APIRouter(tags=["session"])
 # The mock session store: session id → person id. A server restart empties it.
 sessions: dict[str, int] = {}
 
+# For the routes that need a signed-in user; /docs shows them with a lock icon.
+# auto_error=False: a missing cookie gives None and the same 401 as an unknown one.
+session_scheme = APIKeyCookie(name=COOKIE_NAME, auto_error=False)
+
 # For mock-login and mock-logout, which work with or without a session.
 SessionCookie = Annotated[str | None, Cookie(alias=COOKIE_NAME)]
+
+
+async def require_user(
+    session_id: Annotated[str | None, Depends(session_scheme)],
+) -> Author:
+    """
+    Return the signed-in staff member.
+
+    Raises
+    ------
+    HTTPException
+        401 if the cookie is missing or its session is unknown.
+    """
+    if session_id is None or session_id not in sessions:
+        raise HTTPException(
+            status_code=401,
+            detail="Not signed in",
+            headers={"WWW-Authenticate": "APIKey"},
+        )
+    return STAFF_BY_ID[sessions[session_id]]
+
+
+CurrentUser = Annotated[Author, Depends(require_user)]
 
 
 @session_router.post(
@@ -69,3 +97,21 @@ async def mock_logout(response: Response, session_id: SessionCookie = None) -> N
     if session_id is not None:
         sessions.pop(session_id, None)
     response.delete_cookie(COOKIE_NAME, httponly=True, samesite="lax")
+
+
+@session_router.get(
+    "/me",
+    summary="Show who is logged in",
+    response_model=Author,
+    responses={401: {"description": "Not signed in"}},
+)
+async def me(user: CurrentUser) -> Author:
+    """
+    Return the signed-in staff member.
+
+    Raises
+    ------
+    HTTPException
+        401 if no one is signed in (from require_user).
+    """
+    return user

@@ -19,6 +19,9 @@ GET {{baseUrl}}/authors
 ### Sign out, to start without a session (204)
 POST {{baseUrl}}/mock-logout
 
+### Who is signed in, without a session (401)
+GET {{baseUrl}}/me
+
 
 // ---------------------------------
 // Test: POST /api/mock-login
@@ -47,9 +50,15 @@ Content-Type: application/json
 
 { "person_id": 1 }
 
+### Who is signed in (200, Martha Lindley)
+GET {{baseUrl}}/me
+
 
 // ---------------------------------
 // Test: POST /api/mock-logout
 // ---------------------------------
 ### Sign out (204, clears the cookie)
 POST {{baseUrl}}/mock-logout
+
+### Who is signed in, after signing out (401)
+GET {{baseUrl}}/me
