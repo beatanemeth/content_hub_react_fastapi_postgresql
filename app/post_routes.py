@@ -8,7 +8,6 @@ change the posts list at once.
 Paths here are relative to where main.py mounts the router (/api/blog).
 """
 
-from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path
@@ -21,9 +20,7 @@ from app.posts_data import (
     PostDetail,
     PostInput,
     PostSummary,
-    StoredPost,
     posts,
-    to_detail,
 )
 
 # The {post_id} of the URL: a whole number that fits a PostgreSQL integer column.
@@ -175,26 +172,25 @@ async def replace_post(
     HTTPException
         400 if a category or tag label is unknown (from label_ids).
         401 if no one is signed in (from require_user).
-        404 if no post has this id (from find_index).
+        404 if no post has this id.
     """
-    # The labels before the post, as in Stage 2, where only the UPDATE finds out
-    # whether the post exists. So PUT /api/blog/999 with an unknown label is a 400.
+    # The labels before the post: only the UPDATE finds out whether the post
+    # exists. So PUT /api/blog/999 with an unknown label is a 400.
     category_ids, tag_ids = await label_ids(db, post_input)
-    index = find_index(post_id)
 
-    # PUT replaces the post: the id and the author stay; the rest comes from the body.
-    posts[index] = StoredPost(
-        id=post_id,
-        title=post_input.title,
-        summary=post_input.summary,
-        body=post_input.body,
-        author_id=posts[index].author_id,
-        published_on=post_input.published_on,
-        updated_at=datetime.now(UTC),
-        category_ids=category_ids,
-        tag_ids=tag_ids,
-    )
-    return to_detail(posts[index])
+    async with db.transaction():
+        # No row was updated: no post has this id. The exception rolls back.
+        if not await post_queries.update_post(db, post_id, post_input):
+            raise HTTPException(status_code=404, detail="Post not found")
+
+        await post_queries.delete_links(db, post_id)
+        await post_queries.insert_links(db, post_id, category_ids, tag_ids)
+        # Read back before COMMIT, as in POST: a 500 means "nothing changed".
+        post = await post_queries.find_post_detail(db, post_id)
+
+    if post is None:
+        raise RuntimeError("The updated post was not found after the UPDATE")
+    return post
 
 
 @post_router.delete(

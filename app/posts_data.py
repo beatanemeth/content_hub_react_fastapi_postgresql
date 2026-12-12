@@ -199,17 +199,6 @@ posts: list[StoredPost] = [
 ]
 
 
-def to_summary(post: StoredPost) -> PostSummary:
-    """Turn a stored post into a list item: the author id becomes the author."""
-    return PostSummary(
-        id=post.id,
-        title=post.title,
-        summary=post.summary,
-        published_on=post.published_on,
-        author=STAFF_BY_ID[post.author_id],
-    )
-
-
 def minutes_to_read(body: str) -> int:
     """
     Return the reading time of the body, at least 1 minute.
@@ -217,20 +206,3 @@ def minutes_to_read(body: str) -> int:
     Stages 1 and 2 only: in Stage 3, the frontend takes it over.
     """
     return max(1, math.ceil(len(body.split()) / WORDS_PER_MINUTE))
-
-
-def find_labels(items: list[Label], ids: list[int]) -> list[Label]:
-    """Return the categories or tags with these ids, as the SQL JOIN does."""
-    return [item for item in items if item.id in ids]
-
-
-def to_detail(post: StoredPost) -> PostDetail:
-    """Turn a stored post into the full answer: ids become author, categories, tags."""
-    return PostDetail(
-        **to_summary(post).model_dump(),
-        body=post.body,
-        updated_at=post.updated_at,
-        categories=find_labels(CATEGORIES, post.category_ids),
-        tags=find_labels(TAGS, post.tag_ids),
-        minutes_to_read=minutes_to_read(post.body),
-    )

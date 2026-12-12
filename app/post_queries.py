@@ -111,6 +111,26 @@ async def insert_post(
     )
 
 
+async def update_post(
+    db: asyncpg.Connection, post_id: int, post_input: PostInput
+) -> bool:
+    """Replace the post row; return False if no post has this id."""
+    # PUT replaces the post: id and author_id stay; the rest comes from the body.
+    updated = await db.fetchval(
+        """UPDATE post
+           SET title = $1, summary = $2, body = $3, published_on = $4,
+               updated_at = now()
+           WHERE id = $5
+           RETURNING id""",
+        post_input.title,
+        post_input.summary,
+        post_input.body,
+        post_input.published_on,
+        post_id,
+    )
+    return updated is not None
+
+
 async def insert_links(
     db: asyncpg.Connection, post_id: int, category_ids: list[int], tag_ids: list[int]
 ) -> None:
@@ -129,3 +149,9 @@ async def insert_links(
         post_id,
         tag_ids,
     )
+
+
+async def delete_links(db: asyncpg.Connection, post_id: int) -> None:
+    """Delete the link rows of a post; PUT then inserts the new ones."""
+    await db.execute("DELETE FROM post_category WHERE post_id = $1", post_id)
+    await db.execute("DELETE FROM post_tag WHERE post_id = $1", post_id)
