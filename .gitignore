@@ -14,3 +14,7 @@ brainstorming/
 __pycache__/
 .ruff_cache/
 .pytest_cache/
+
+# Node.js: the installed packages and the build output
+node_modules/
+dist/
