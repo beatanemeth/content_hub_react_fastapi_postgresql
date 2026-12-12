@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Remove Tailwind's default palette, so only the brand colours exist */
+  --color-*: initial;
+  --color-moss-green: #3f5a3a;
+  --color-fern-green: #2f6b3c;
+  --color-hazelnut-light: #c89d7c;
+  --color-hazelnut-dark: #b58460;
+  --color-parchment-cream: #f5efe6;
+  --color-linen-white: #fbfaf6;
+  --color-dark-espresso: #2b1d12;
+  --color-brick-red: #b3261e;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --font-sans: 'Poppins', sans-serif;
+  --font-heading: 'Raleway', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-linen-white);
+    color: var(--color-dark-espresso);
+  }
+}
+
+/* currentColor: the outline contrasts with each background as the text does */
+:focus-visible {
+  outline: 2px solid currentColor;
+}
