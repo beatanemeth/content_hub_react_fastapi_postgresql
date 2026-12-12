@@ -192,7 +192,7 @@ uv run fastapi dev app/main.py
 
 ## 7. CI workflow
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml) holds one job, `backend`. It runs on a pull request, on a push to `main`, and by hand from the Actions tab:
+[.github/workflows/ci.yml](.github/workflows/ci.yml) holds the `backend` job; the `frontend` job comes in section 9. It runs on a pull request, on a push to `main`, and by hand from the Actions tab:
 
 | Step                         | Does                                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------- |
@@ -211,7 +211,7 @@ uv run fastapi dev app/main.py
 - **The same checks as on the laptop:** the job runs the commands from **Checks** in `CLAUDE.md`, with the settings from `pyproject.toml`, so a local run and the CI run check the same rules.
 - **No Python set-up step:** uv installs a Python version that matches `requires-python` in `pyproject.toml`.
 - **Python files only:** Ruff runs in `backend/` (section 8), so it checks only the `.py` files there. The Python code blocks in the Markdown files are not checked.
-- **Later, a `frontend` job:** when the React client arrives, it gets its own job. Each job then installs only its own lock file, and a failure names the area.
+- **A separate `frontend` job:** the React client gets its own job (section 9). Each job installs only its own lock file, and a failure names the area.
 - **Separate files instead:** useful when the apps need different triggers, for example a backend workflow that runs only when `app/` changes. Here every check runs on every change, so one file is enough.
 
 <br>
@@ -242,3 +242,45 @@ uv sync   # creates backend/.venv/
 - **`defaults.run` does not reach actions:** it sets the folder for `run:` steps only, so `setup-uv` gets its own `working-directory: backend` to find `uv.lock`.
 - **Markdown no longer checked:** Ruff now runs in `backend/` and sees only the files there. The Python code blocks in the root Markdown files are teaching examples, so they are left out rather than checked with an extra `..` path.
 - **Editor:** the old root `.venv/` is no longer used. In VS Code, run **Python: Select Interpreter** and pick `./backend/.venv/bin/python`.
+
+<br>
+
+## 9. Set up the React frontend
+
+Create the Vite app in the project root, then add the packages in `frontend/`:
+
+```bash
+npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm install react-router tailwindcss @tailwindcss/vite
+npm install -D -E prettier@3.10.1 prettier-plugin-tailwindcss@0.8.1 prettier-plugin-organize-imports@4.3.0
+volta pin node@24.14.0
+```
+
+| File                       | Holds                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `vite.config.ts`           | The React and Tailwind CSS plugins; the dev proxy from `/api` to `http://localhost:8000`                           |
+| `src/globals.css`          | `@import 'tailwindcss'`, the `@theme` with the brand colours and fonts, the page colours and the focus outline     |
+| `index.html`               | The Google Fonts links (Raleway, Poppins) and the page title                                                       |
+| `package.json`             | `volta.node` and the `prettier` and `prettier:format` scripts                                                      |
+| `.prettierrc.json`         | Single quotes, `prettier-plugin-organize-imports` and `prettier-plugin-tailwindcss`, which reads `src/globals.css` |
+| `.github/workflows/ci.yml` | A `frontend` job: `npm ci`, ESLint, Prettier, then `npm run build`                                                 |
+
+**Expected result:** `npm run dev` in `frontend/` shows the "Bloom & Burr" heading in white Raleway on a moss-green band over a linen-white page at `http://localhost:5173`, and `http://localhost:5173/api/blog` returns the same posts as port 8000.
+
+**Notes:**
+
+- **Template content removed:** the counter demo, its CSS and its images are deleted; the pages replace them on a later branch.
+- **Dev proxy:** the browser calls only `localhost:5173`, and Vite forwards `/api` to FastAPI. The browser sees one origin, so the API needs no CORS middleware, and the mock session cookie is sent with each request.
+- **Theme in CSS:** Tailwind CSS v4 has no `tailwind.config.js`. Each `@theme` variable becomes classes, for example `--color-moss-green` gives `bg-moss-green`. `--color-*: initial` removes the default palette, so only the brand colours exist.
+- **Page colours and focus:** a `body` rule in `@layer base` sets the linen-white background and the dark-espresso text. The `:focus-visible` outline uses `currentColor`, so it takes the text colour and stays visible on the green header and on the light pages.
+- **Volta in `frontend/package.json`:** the Express repo pins Node.js in a root `package.json`, which also holds Husky and lint-staged. This repo has one Node.js project, so the pin sits in `frontend/package.json`, and CI reads it through `setup-node`'s `node-version-file`.
+- **Sorted imports:** `prettier-plugin-organize-imports` sorts the imports on each format, as in the Express repo. `organizeImportsSkipDestructiveCodeActions` stops it from deleting imports it sees as unused; ESLint reports those instead.
+- **Exact Prettier versions:** a new Prettier or plugin release can change the formatting, so `-E` saves `3.10.1`, not `^3.10.1`.
+- **Prettier checks `frontend/` only:** the Markdown and YAML files in the root are not checked, because that would need a root `package.json`.
+- **No Husky:** the Express repo uses Husky for two Git hooks: a `pre-commit` hook that runs Prettier on the staged files (lint-staged), and a `prepare-commit-msg` hook that rewrites a local merge message to `chore: merge branch 'x'`. This repo does not need it:
+  - **The merge message:** `.githooks/prepare-commit-msg` (section 1) already rewrites it, without an npm package.
+  - **CI already checks:** ESLint and Prettier run on every pull request, so badly formatted code cannot reach `main` through a pull request. A hook only finds the same problem earlier, on the laptop.
+  - **It needs a root `package.json`:** that file would exist only for tooling. The backend is Python, so this would be the only Node.js part outside `frontend/`.
+  - **Python has its own tool:** for Ruff hooks, the native choice is the `pre-commit` framework, not Husky.

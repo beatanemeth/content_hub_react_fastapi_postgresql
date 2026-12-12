@@ -50,3 +50,34 @@ jobs:
 
       - name: Type-check (Pyright)
         run: uv run pyright
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    # Every run step below starts in frontend/
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installs the Node.js version pinned in package.json (volta.node) and caches npm downloads
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/package.json
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check code quality (ESLint)
+        run: npm run lint
+
+      - name: Check formatting (Prettier)
+        run: npm run prettier
+
+      # tsc -b checks the types first, then Vite builds the app; a failure in either stops the job
+      - name: Type-check and build (tsc, Vite)
+        run: npm run build

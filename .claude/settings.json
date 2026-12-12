@@ -16,6 +16,9 @@
       "Bash(uv tree*)",
       "Bash(uv run ruff*)",
       "Bash(uv run pyright*)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(npm ls*)",
       "Bash(git -C ../content_hub_react_fastapi_postgresql_aws show*)",
       "Bash(git -C ../content_hub_react_fastapi_postgresql_aws log*)"
     ],
@@ -33,7 +36,13 @@
       "Bash(uv add*)",
       "Bash(uv remove*)",
       "Bash(uv sync*)",
-      "Bash(uv lock*)"
+      "Bash(uv lock*)",
+      "Bash(npm install*)",
+      "Bash(npm i *)",
+      "Bash(npm uninstall*)",
+      "Bash(npm update*)",
+      "Bash(npm ci*)",
+      "Bash(npm audit fix*)"
     ],
     "deny": [
       "Bash(git add .)",
@@ -58,6 +67,9 @@
       "Bash(uv tool install*)",
       "Bash(pip install*)",
       "Bash(pip3 install*)",
+      "Bash(npm publish*)",
+      "Bash(npm install -g*)",
+      "Bash(npm i -g*)",
       "Bash(docker*)"
     ]
   }
