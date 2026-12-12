@@ -6,6 +6,9 @@ Everything lives in memory, so it resets on every server restart.
 
 from pydantic import BaseModel
 
+# The largest value of a PostgreSQL integer column; a bigger id would fail the query.
+MAX_DB_INTEGER = 2_147_483_647
+
 
 class Author(BaseModel):
     id: int
@@ -24,3 +27,5 @@ STAFF: list[Author] = [
     Author(id=8, full_name="Ellie Dean"),
     Author(id=9, full_name="Andrew Fletcher"),
 ]
+
+STAFF_BY_ID: dict[int, Author] = {person.id: person for person in STAFF}

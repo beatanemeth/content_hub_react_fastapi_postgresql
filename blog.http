@@ -1,9 +1,41 @@
 @baseUrl = http://localhost:8000/api
 
 // The server: uv run fastapi dev app/main.py, run in the project root.
+//
+// REST Client keeps cookies between requests (rest-client.rememberCookiesForSubsequentRequests, on by default).
+// So after "Sign in", the requests below it are signed in.
+// Run the sections from top to bottom.
 
 // ---------------------------------
 // Test: the read-only lists
 // ---------------------------------
-### List the staff (200, 9 people)
+### List the staff, to pick a person_id for the sign-in (200, 9 people)
 GET {{baseUrl}}/authors
+
+
+// ---------------------------------
+// Test: POST /api/mock-login
+// ---------------------------------
+### Sign in with a fractional person_id (422)
+POST {{baseUrl}}/mock-login
+Content-Type: application/json
+
+{ "person_id": 1.5 }
+
+### Sign in with a person_id too big for the DB (422)
+POST {{baseUrl}}/mock-login
+Content-Type: application/json
+
+{ "person_id": 3000000000 }
+
+### Sign in as a person who is not staff (401)
+POST {{baseUrl}}/mock-login
+Content-Type: application/json
+
+{ "person_id": 10 }
+
+### Sign in as Martha Lindley (200, sets the cookie)
+POST {{baseUrl}}/mock-login
+Content-Type: application/json
+
+{ "person_id": 1 }
