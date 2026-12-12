@@ -3,5 +3,5 @@ export default function App() {
     <h1 className="bg-moss-green font-heading text-7xl font-bold text-white">
       Bloom & Burr
     </h1>
-  )
+  );
 }
