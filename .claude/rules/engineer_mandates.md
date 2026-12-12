@@ -33,7 +33,7 @@ These rules apply to every engineer persona in this repository: `engineer_backen
 
 - **Never read:** `.env` files. Use `.env.example` for variable names.
 - **Never commit:** secrets, or the files in the **Never stage** list in `.claude/skills/commit/conventions.md`.
-- **Never run:** `uv publish`, global installs (`uv tool install`, `pip install`) and the Git commands that change history or a remote (`git push`, `git pull`, `git merge`, `git rebase`, `git reset --hard`). Give them to the maintainer instead.
+- **Never run:** `uv publish`, global installs (`uv tool install`, `pip install`), `docker` commands (they read `.env`) and the Git commands that change history or a remote (`git push`, `git pull`, `git merge`, `git rebase`, `git reset --hard`). Give them to the maintainer instead.
 - **Ask before:** adding a dependency (`uv add <package>`, `uv remove <package>`), because it is an architecture decision.
 - **Settings enforce it:** the deny and ask lists in `.claude/settings.json` block these commands; this rule explains why.
 - **Never touch:** `brainstorming/` (except `brainstorming/claude/`), `.claude/`, `.env` files or Git history unless the maintainer asks.
