@@ -108,16 +108,19 @@ async def list_all_posts(db: DbConnection) -> list[PostSummary]:
     response_model=PostDetail,
     responses={404: {"description": "Post not found"}},
 )
-async def get_post(post_id: PostId) -> PostDetail:
+async def get_post(post_id: PostId, db: DbConnection) -> PostDetail:
     """
     Get one post with author, categories, tags and minutes_to_read. Public.
 
     Raises
     ------
     HTTPException
-        404 if no post has this id (from find_index).
+        404 if no post has this id.
     """
-    return to_detail(posts[find_index(post_id)])
+    post = await post_queries.find_post_detail(db, post_id)
+    if post is None:
+        raise HTTPException(status_code=404, detail="Post not found")
+    return post
 
 
 @post_router.post(
