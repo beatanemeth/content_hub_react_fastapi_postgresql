@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch --show-current)",
+      "Bash(git rev-parse*)",
+      "Bash(python3 -m json.tool*)",
+      "Edit(/brainstorming/claude/**)",
+      "Bash(uv --version)",
+      "Bash(uv tree*)",
+      "Bash(uv run ruff*)",
+      "Bash(uv run pyright*)",
+      "Bash(git -C ../content_hub_react_fastapi_postgresql_aws show*)",
+      "Bash(git -C ../content_hub_react_fastapi_postgresql_aws log*)"
+    ],
+    "ask": [
+      "Bash(git switch -c*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git restore*)",
+      "Bash(git init*)",
+      "Bash(git branch -d*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -m*)",
+      "Bash(git branch -M*)",
+      "Bash(uv init*)",
+      "Bash(uv add*)",
+      "Bash(uv remove*)",
+      "Bash(uv sync*)",
+      "Bash(uv lock*)"
+    ],
+    "deny": [
+      "Bash(git add .)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git commit -a*)",
+      "Bash(git commit --amend*)",
+      "Bash(git push*)",
+      "Bash(git pull*)",
+      "Bash(git fetch*)",
+      "Bash(git clone*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase*)",
+      "Bash(git merge*)",
+      "Bash(git checkout*)",
+      "Bash(git revert*)",
+      "Bash(git tag*)",
+      "Bash(git clean*)",
+      "Bash(git stash drop*)",
+      "Read(**/.env)",
+      "Bash(uv publish*)",
+      "Bash(uv tool install*)",
+      "Bash(pip install*)",
+      "Bash(pip3 install*)"
+    ]
+  }
+}
