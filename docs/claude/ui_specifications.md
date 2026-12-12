@@ -126,7 +126,7 @@ There is no login page: the mock login runs in the Swagger UI at `http://localho
 
 - **Principle:** as simple as possible. No shadows, no transitions, no animations.
 - **Basis:** the maintainer's own palette.
-- **Text colour:** darkEspresso everywhere, including headings, the meta line and button text, except the header and footer (white), links, the required-field asterisk and API error messages.
+- **Text colour:** darkEspresso everywhere, including headings, the meta line and button text, except the header and footer (white), links, the author and categories on the single post, the required-field asterisk and API error messages.
 
 ### Colours
 
@@ -137,6 +137,8 @@ Palette and names: [ui_visual_identity](../../.claude/rules/ui_visual_identity.m
 | **Page**                                    | linenWhite     | none                                            | darkEspresso                          |
 | **Header and footer**                       | mossGreen      | none                                            | white (7.7:1)                         |
 | **Panels** (post card, post, form)          | parchmentCream | none; `rounded-xl`                              | darkEspresso                          |
+| **Divider** (single post)                   | none           | 2px hazelnutDark; decorative                    | none                                  |
+| **Author and categories** (single post)     | none           | none                                            | mossGreen (6.7:1 on parchmentCream)   |
 | **Inputs**                                  | white          | 1px black; `rounded-xl`                         | darkEspresso                          |
 | **Links in text**                           | none           | none                                            | fernGreen, underlined (5.6:1 or more) |
 | **Required-field asterisk**                 | none           | none                                            | brickRed (5.7:1 on parchmentCream)    |
@@ -152,11 +154,11 @@ Palette and names: [ui_visual_identity](../../.claude/rules/ui_visual_identity.m
 
 All buttons: `rounded-xl` (12px), uppercase text, no shadow. Hover changes only the background colour, with no transition.
 
-| Variant       | Background    | Border        | Text         | Hover                   | Used for           |
-| ------------- | ------------- | ------------- | ------------ | ----------------------- | ------------------ |
-| **Primary**   | hazelnutLight | none          | darkEspresso | hazelnutDark background | Read, Save         |
-| **Secondary** | none          | 2px mossGreen | mossGreen    | white background        | Add new post, Edit |
-| **Tertiary**  | none          | 1px black     | darkEspresso | white background        | Cancel, Delete     |
+| Variant       | Background    | Border           | Text         | Hover                   | Used for         |
+| ------------- | ------------- | ---------------- | ------------ | ----------------------- | ---------------- |
+| **Primary**   | hazelnutLight | none             | darkEspresso | hazelnutDark background | Read, Edit, Save |
+| **Secondary** | none          | 2px mossGreen    | mossGreen    | white background        | Add new post     |
+| **Tertiary**  | none          | 2px darkEspresso | darkEspresso | white background        | Cancel, Delete   |
 
 ### Fonts
 

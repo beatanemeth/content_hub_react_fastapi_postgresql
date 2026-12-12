@@ -4,6 +4,23 @@ This file is the build log: the commands, files and checks, in the order the pro
 
 <br>
 
+## Contents
+
+- [Goal](#goal)
+- [Out of scope](#out-of-scope)
+- **Build log steps in development order:**
+  1. [Local Git set-up](#1-local-git-set-up)
+  2. [Project guide for Claude Code](#2-project-guide-for-claude-code)
+  3. [Set up the Python project and code style](#3-set-up-the-python-project-and-code-style)
+  4. [Add FastAPI and run the server](#4-add-fastapi-and-run-the-server)
+  5. [Start the PostgreSQL database](#5-start-the-postgresql-database)
+  6. [Connect FastAPI to the database](#6-connect-fastapi-to-the-database)
+  7. [CI workflow](#7-ci-workflow)
+  8. [Move the backend into backend/](#8-move-the-backend-into-backend)
+  9. [Set up the React frontend](#9-set-up-the-react-frontend)
+
+<br>
+
 ## Goal
 
 The project teaches how a **FastAPI** server is set up by building a small JSON REST API. The data is stored in **PostgreSQL**, and a **React** frontend calls the API.
@@ -24,7 +41,7 @@ The project teaches how a **FastAPI** server is set up by building a small JSON 
 
 <br>
 
-**Build log steps in development order**
+**Build log steps in development order:**
 
 ## 1. Local Git set-up
 
@@ -154,6 +171,8 @@ docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -
 - **Wait a few seconds:** `up -d` returns as soon as the container starts. PostgreSQL then runs the init scripts and restarts, so a `psql` call right away fails with `No such file or directory` on its socket. The logs show when it is ready: `docker compose logs postgres | grep 'ready to accept'`.
 - **One volume per project:** Compose names the volume after the folder (`content_hub_react_fastapi_postgresql_postgres_data`), so this database is separate from the reference repository's.
 - **Service and volume names:** `postgres` and `postgres_data`, not `db` and `pgdata` as in the reference, so that `db` names only the folder of the SQL and CSV files.
+
+![Database schema](docs/assets/db-schema.png)
 
 <br>
 
