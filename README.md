@@ -19,5 +19,6 @@ A learning project to practise **FastAPI**, **Python** and REST API design by bu
 | Operating system | Linux Mint 21.2 |
 | uv               | 0.13.7          |
 | Python           | 3.14.10         |
+| FastAPI          | 0.168.0         |
 | Ruff             | 0.17.7          |
 | Pyright          | 1.1.414         |
