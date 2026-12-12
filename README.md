@@ -34,7 +34,12 @@ In the project root:
 ```bash
 cp .env.example .env             # then set real values in .env
 docker compose up -d             # starts PostgreSQL and loads the seed data
-uv sync                          # installs the dependencies into .venv/
+```
+
+In `backend/`:
+
+```bash
+uv sync                          # installs the dependencies into backend/.venv/
 uv run fastapi dev app/main.py   # starts the server on port 8000
 ```
 
