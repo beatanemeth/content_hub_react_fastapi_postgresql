@@ -131,6 +131,13 @@ async def update_post(
     return updated is not None
 
 
+async def delete_post(db: asyncpg.Connection, post_id: int) -> bool:
+    """Delete the post; return False if no post has this id."""
+    # ON DELETE CASCADE removes the link rows too.
+    deleted = await db.fetchval("DELETE FROM post WHERE id = $1 RETURNING id", post_id)
+    return deleted is not None
+
+
 async def insert_links(
     db: asyncpg.Connection, post_id: int, category_ids: list[int], tag_ids: list[int]
 ) -> None:

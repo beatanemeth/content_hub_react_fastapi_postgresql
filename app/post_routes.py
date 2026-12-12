@@ -1,9 +1,9 @@
 """
-The post routes, with the posts in memory.
+The post routes, with the posts in PostgreSQL.
 
-The routes are async def with no await: FastAPI runs them one at a time on the
-event loop. A plain def route would run in a thread pool, and two requests could
-change the posts list at once.
+The SQL is in post_queries.py; here each route turns the query results into
+HTTP answers. No try/except around the queries: a failed query raises, and
+FastAPI answers 500.
 
 Paths here are relative to where main.py mounts the router (/api/blog).
 """
@@ -20,7 +20,6 @@ from app.posts_data import (
     PostDetail,
     PostInput,
     PostSummary,
-    posts,
 )
 
 # The {post_id} of the URL: a whole number that fits a PostgreSQL integer column.
@@ -28,21 +27,6 @@ from app.posts_data import (
 PostId = Annotated[int, Path(ge=1, le=MAX_DB_INTEGER)]
 
 post_router = APIRouter(tags=["blog"])
-
-
-def find_index(post_id: int) -> int:
-    """
-    Return the position of the post in the list.
-
-    Raises
-    ------
-    HTTPException
-        404 if no post has this id.
-    """
-    for index, post in enumerate(posts):
-        if post.id == post_id:
-            return index
-    raise HTTPException(status_code=404, detail="Post not found")
 
 
 def raise_if_unknown(kind: str, unknown: list[str]) -> None:
@@ -204,7 +188,7 @@ async def replace_post(
     },
     dependencies=[Depends(require_user)],
 )
-async def remove_post(post_id: PostId) -> None:
+async def remove_post(post_id: PostId, db: DbConnection) -> None:
     """
     Delete a post.
 
@@ -212,7 +196,8 @@ async def remove_post(post_id: PostId) -> None:
     ------
     HTTPException
         401 if no one is signed in (from require_user).
-        404 if no post has this id (from find_index).
+        404 if no post has this id.
     """
-    # del changes the list in place, so posts in posts_data.py loses the post too.
-    del posts[find_index(post_id)]
+    # One statement, so no transaction is needed.
+    if not await post_queries.delete_post(db, post_id):
+        raise HTTPException(status_code=404, detail="Post not found")
