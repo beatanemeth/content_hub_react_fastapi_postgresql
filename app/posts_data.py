@@ -245,8 +245,3 @@ def to_detail(post: StoredPost) -> PostDetail:
         tags=find_labels(TAGS, post.tag_ids),
         minutes_to_read=minutes_to_read(post.body),
     )
-
-
-def newest_first(post: StoredPost) -> tuple[date, int]:
-    """Return the sort key of ORDER BY published_on DESC, id DESC, used with reverse=True."""
-    return (post.published_on, post.id)

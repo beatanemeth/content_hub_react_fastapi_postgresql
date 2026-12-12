@@ -13,6 +13,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path
 
+from app import post_queries
+from app.db import DbConnection
 from app.mock_session import CurrentUser, require_user
 from app.posts_data import (
     CATEGORIES,
@@ -23,11 +25,9 @@ from app.posts_data import (
     PostInput,
     PostSummary,
     StoredPost,
-    newest_first,
     next_post_id,
     posts,
     to_detail,
-    to_summary,
 )
 
 # The {post_id} of the URL: a whole number that fits a PostgreSQL integer column.
@@ -97,10 +97,9 @@ def label_ids(post_input: PostInput) -> tuple[list[int], list[int]]:
 
 
 @post_router.get("", summary="List all posts", response_model=list[PostSummary])
-async def list_all_posts() -> list[PostSummary]:
+async def list_all_posts(db: DbConnection) -> list[PostSummary]:
     """List all posts, newest first. Public. 200, [] when there are none."""
-    # sorted() returns a new list, so the stored order does not change.
-    return [to_summary(post) for post in sorted(posts, key=newest_first, reverse=True)]
+    return await post_queries.list_posts(db)
 
 
 @post_router.get(
