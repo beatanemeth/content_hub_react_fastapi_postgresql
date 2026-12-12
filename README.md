@@ -22,3 +22,19 @@ A learning project to practise **FastAPI**, **Python** and REST API design by bu
 | FastAPI          | 0.168.0         |
 | Ruff             | 0.17.7          |
 | Pyright          | 1.1.414         |
+
+<br>
+
+## Run the API
+
+In the project root:
+
+```bash
+uv sync                          # installs the dependencies into .venv/
+uv run fastapi dev app/main.py   # starts the server on port 8000
+```
+
+Keep the server running while you test the endpoints:
+
+- **Swagger UI:** `http://127.0.0.1:8000/docs`
+- **Requests:** `blog.http` holds the requests for the endpoints; run them from top to bottom with the VS Code REST Client extension.
