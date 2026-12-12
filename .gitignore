@@ -1,0 +1,16 @@
+# Local notes: never committed
+brainstorming/
+
+# Secrets: only the example file is committed
+.env
+.env.*
+!.env.example
+
+# Claude Code: personal settings
+.claude/settings.local.json
+
+# Python: the virtual environment and generated files
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
