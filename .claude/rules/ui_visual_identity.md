@@ -40,7 +40,7 @@ Part of the [brand style guide](../../docs/claude/brand_style_guide.md). How the
 ## Typography
 
 - **Google Fonts:** H1-6: Raleway; paragraph: Poppins.
-- **Google Fonts weights to load:** Raleway 600 and 700; Poppins 400, 400 italic and 500.
+- **Google Fonts weights to load:** Raleway 600 and 700; Poppins 400, 400 italic, 500 and 600.
 
 | Element                           | Family  | Size (Tailwind)    | Weight | Other                                         |
 | --------------------------------- | ------- | ------------------ | ------ | --------------------------------------------- |
@@ -50,9 +50,10 @@ Part of the [brand style guide](../../docs/claude/brand_style_guide.md). How the
 | **Body text, inputs, nav links**  | Poppins | 20px (`text-xl`)   | 400    | `leading-relaxed`                             |
 | **Labels**                        | Poppins | 20px (`text-xl`)   | 500    |                                               |
 | **Buttons**                       | Poppins | 20px (`text-xl`)   | 500    | uppercase                                     |
-| **Meta line**                     | Poppins | 14px (`text-sm`)   | 400    | uppercase, `tracking-wide`                    |
-| **Categories**                    | Poppins | 14px (`text-sm`)   | 400    | `tracking-wide`; labels keep their PascalCase |
-| **Tags**                          | Poppins | 14px (`text-sm`)   | 400    | italic                                        |
+| **Meta line** (post card)         | Poppins | 14px (`text-sm`)   | 400    | uppercase, `tracking-wide`                    |
+| **Meta line** (single post)       | Poppins | 18px (`text-lg`)   | 600    | uppercase, `tracking-wide`                    |
+| **Categories**                    | Poppins | 18px (`text-lg`)   | 600    | `tracking-wide`; labels keep their PascalCase |
+| **Tags**                          | Poppins | 18px (`text-lg`)   | 400    | italic                                        |
 | **Footer**                        | Poppins | 16px (`text-base`) | 400    |                                               |
 
 <br>
