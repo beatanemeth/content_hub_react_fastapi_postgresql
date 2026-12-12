@@ -17,15 +17,11 @@ from app import post_queries
 from app.db import DbConnection
 from app.mock_session import CurrentUser, require_user
 from app.posts_data import (
-    CATEGORIES,
     MAX_DB_INTEGER,
-    TAGS,
-    Label,
     PostDetail,
     PostInput,
     PostSummary,
     StoredPost,
-    next_post_id,
     posts,
     to_detail,
 )
@@ -52,17 +48,6 @@ def find_index(post_id: int) -> int:
     raise HTTPException(status_code=404, detail="Post not found")
 
 
-def find_ids(items: list[Label], labels: list[str]) -> tuple[list[int], list[str]]:
-    """
-    Return the ids of the labels, and every label that is not in the list.
-
-    The in-memory version of SELECT id FROM category WHERE label = ANY($1).
-    """
-    id_of = {item.label: item.id for item in items}
-    unknown = [label for label in labels if label not in id_of]
-    return [id_of[label] for label in labels if label in id_of], unknown
-
-
 def raise_if_unknown(kind: str, unknown: list[str]) -> None:
     """
     Name every label with no row, for example 'Unknown category: NoSuch, AlsoMissing'.
@@ -78,7 +63,9 @@ def raise_if_unknown(kind: str, unknown: list[str]) -> None:
         )
 
 
-def label_ids(post_input: PostInput) -> tuple[list[int], list[int]]:
+async def label_ids(
+    db: DbConnection, post_input: PostInput
+) -> tuple[list[int], list[int]]:
     """
     Return the category and tag ids of the body's labels; categories first.
 
@@ -87,10 +74,12 @@ def label_ids(post_input: PostInput) -> tuple[list[int], list[int]]:
     HTTPException
         400 if a category or tag label is unknown (from raise_if_unknown).
     """
-    category_ids, unknown_categories = find_ids(CATEGORIES, post_input.categories)
+    category_ids, unknown_categories = await post_queries.find_ids(
+        db, "category", post_input.categories
+    )
     raise_if_unknown("category", unknown_categories)
 
-    tag_ids, unknown_tags = find_ids(TAGS, post_input.tags)
+    tag_ids, unknown_tags = await post_queries.find_ids(db, "tag", post_input.tags)
     raise_if_unknown("tag", unknown_tags)
 
     return category_ids, tag_ids
@@ -133,7 +122,9 @@ async def get_post(post_id: PostId, db: DbConnection) -> PostDetail:
         401: {"description": "Not signed in"},
     },
 )
-async def create_post(user: CurrentUser, post_input: PostInput) -> PostDetail:
+async def create_post(
+    user: CurrentUser, post_input: PostInput, db: DbConnection
+) -> PostDetail:
     """
     Create a post; the author is the signed-in user.
 
@@ -143,20 +134,20 @@ async def create_post(user: CurrentUser, post_input: PostInput) -> PostDetail:
         400 if a category or tag label is unknown (from label_ids).
         401 if no one is signed in (from require_user).
     """
-    category_ids, tag_ids = label_ids(post_input)
-    post = StoredPost(
-        id=next_post_id(),
-        title=post_input.title,
-        summary=post_input.summary,
-        body=post_input.body,
-        author_id=user.id,
-        published_on=post_input.published_on,
-        updated_at=datetime.now(UTC),
-        category_ids=category_ids,
-        tag_ids=tag_ids,
-    )
-    posts.append(post)
-    return to_detail(post)
+    # Outside the transaction: it only reads.
+    category_ids, tag_ids = await label_ids(db, post_input)
+
+    # BEGIN here; COMMIT when the block ends normally, ROLLBACK when an exception
+    # leaves it. The whole request uses one connection, so both run on the same one.
+    async with db.transaction():
+        post_id = await post_queries.insert_post(db, post_input, user.id)
+        await post_queries.insert_links(db, post_id, category_ids, tag_ids)
+        # Read back before COMMIT: if the read fails, the inserts roll back too.
+        post = await post_queries.find_post_detail(db, post_id)
+
+    if post is None:
+        raise RuntimeError("The new post was not found after the INSERT")
+    return post
 
 
 # PUT needs a signed-in user but not the user's data (the author never changes),
@@ -173,7 +164,9 @@ async def create_post(user: CurrentUser, post_input: PostInput) -> PostDetail:
     },
     dependencies=[Depends(require_user)],
 )
-async def replace_post(post_id: PostId, post_input: PostInput) -> PostDetail:
+async def replace_post(
+    post_id: PostId, post_input: PostInput, db: DbConnection
+) -> PostDetail:
     """
     Replace a post; the author stays the original author.
 
@@ -186,7 +179,7 @@ async def replace_post(post_id: PostId, post_input: PostInput) -> PostDetail:
     """
     # The labels before the post, as in Stage 2, where only the UPDATE finds out
     # whether the post exists. So PUT /api/blog/999 with an unknown label is a 400.
-    category_ids, tag_ids = label_ids(post_input)
+    category_ids, tag_ids = await label_ids(db, post_input)
     index = find_index(post_id)
 
     # PUT replaces the post: the id and the author stay; the rest comes from the body.

@@ -7,9 +7,11 @@ Transactions stay in the routes, because a route decides which statements
 belong together.
 """
 
+from typing import Literal, cast
+
 import asyncpg
 
-from app.posts_data import PostDetail, PostSummary, minutes_to_read
+from app.posts_data import PostDetail, PostInput, PostSummary, minutes_to_read
 
 # json_build_object turns the author's two columns into one { id, full_name }
 # object; the JSON codec of db.py decodes it into a dict.
@@ -67,3 +69,63 @@ async def find_post_detail(db: asyncpg.Connection, post_id: int) -> PostDetail |
         return None
     # minutes_to_read is calculated in Python, not in SQL.
     return PostDetail(**dict(row), minutes_to_read=minutes_to_read(row["body"]))
+
+
+async def find_ids(
+    db: asyncpg.Connection, table: Literal["category", "tag"], labels: list[str]
+) -> tuple[list[int], list[str]]:
+    """
+    Return the ids of the labels, and every label that has no row.
+
+    The table name cannot be a $ placeholder, so it goes into the SQL text. That
+    is safe only because the type allows just these two fixed names.
+    """
+    # = ANY($1) matches any item of the array; asyncpg sends the list as text[].
+    rows = await db.fetch(
+        f"SELECT id, label FROM {table} WHERE label = ANY($1::text[])", labels
+    )
+    found = {row["label"] for row in rows}
+    unknown = [label for label in labels if label not in found]
+    return [row["id"] for row in rows], unknown
+
+
+async def insert_post(
+    db: asyncpg.Connection, post_input: PostInput, author_id: int
+) -> int:
+    """Insert the post row and return its new id."""
+    # RETURNING id gives back the id PostgreSQL just created. An INSERT always
+    # returns its row, so the None in fetchval's type cannot happen.
+    return cast(
+        int,
+        await db.fetchval(
+            """INSERT INTO post
+                   (title, summary, body, author_id, published_on, updated_at)
+               VALUES ($1, $2, $3, $4, $5, now())
+               RETURNING id""",
+            post_input.title,
+            post_input.summary,
+            post_input.body,
+            author_id,
+            post_input.published_on,
+        ),
+    )
+
+
+async def insert_links(
+    db: asyncpg.Connection, post_id: int, category_ids: list[int], tag_ids: list[int]
+) -> None:
+    """
+    Insert the link rows of a post, one statement per table.
+
+    unnest turns the list into rows: [4, 6] becomes (post_id, 4) and (post_id, 6).
+    """
+    await db.execute(
+        "INSERT INTO post_category (post_id, category_id) SELECT $1, unnest($2::int[])",
+        post_id,
+        category_ids,
+    )
+    await db.execute(
+        "INSERT INTO post_tag (post_id, tag_id) SELECT $1, unnest($2::int[])",
+        post_id,
+        tag_ids,
+    )

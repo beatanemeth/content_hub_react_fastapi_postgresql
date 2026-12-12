@@ -10,7 +10,6 @@ Everything lives in memory, so it resets on every server restart.
 import math
 from dataclasses import dataclass
 from datetime import date, datetime
-from itertools import count
 from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, Field, StringConstraints
@@ -198,16 +197,6 @@ posts: list[StoredPost] = [
         tag_ids=[1, 3, 5, 7],
     ),
 ]
-
-
-# A counter, not "last id + 1": an id is never reused after a delete,
-# as with an identity column. The sample ids run from 1 to len(posts).
-_post_ids = count(len(posts) + 1)
-
-
-def next_post_id() -> int:
-    """Return the id for a new post."""
-    return next(_post_ids)
 
 
 def to_summary(post: StoredPost) -> PostSummary:
