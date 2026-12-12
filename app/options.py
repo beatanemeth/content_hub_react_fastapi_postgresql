@@ -6,7 +6,7 @@ Paths here are relative to where main.py mounts the router (/api).
 
 from fastapi import APIRouter
 
-from app.posts_data import CATEGORIES, STAFF, Author, Label
+from app.posts_data import CATEGORIES, STAFF, TAGS, Author, Label
 
 option_router = APIRouter(tags=["options"])
 
@@ -23,3 +23,9 @@ async def list_authors() -> list[Author]:
 async def list_categories() -> list[Label]:
     """List the post categories. Public."""
     return CATEGORIES
+
+
+@option_router.get("/tags", summary="List the tags", response_model=list[Label])
+async def list_tags() -> list[Label]:
+    """List the post tags. Public."""
+    return TAGS

@@ -48,3 +48,24 @@ CATEGORIES: list[Label] = [
     Label(id=7, label="FromTheCuppingTable"),
     Label(id=8, label="FreshStart"),
 ]
+
+# tag.csv
+TAGS: list[Label] = [
+    Label(id=1, label="Inspiring"),
+    Label(id=2, label="BrewItDifferently"),
+    Label(id=3, label="EverydayRitual"),
+    Label(id=4, label="Hospitality"),
+    Label(id=5, label="BetterTogether"),
+    Label(id=6, label="JustOneCup"),
+    Label(id=7, label="BloomAndBurr"),
+    Label(id=8, label="AgainstTheGrain"),
+    Label(id=9, label="RoastScience"),
+    Label(id=10, label="FlavourImagination"),
+    Label(id=11, label="WhoSetsTheRules"),
+    Label(id=12, label="SpecialityCoffee"),
+    Label(id=13, label="EspressoAndExtraction"),
+    Label(id=14, label="TasteTraining"),
+    Label(id=15, label="WhosTheExpert"),
+    Label(id=16, label="CoffeeMyths"),
+    Label(id=17, label="MeetTheRoaster"),
+]
