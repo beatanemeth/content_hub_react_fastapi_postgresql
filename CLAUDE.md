@@ -20,10 +20,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | Path             | Holds                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------- |
 | `app/`           | Planned: the FastAPI backend; `main.py` creates the app                                  |
-| `pyproject.toml` | Planned: the dependencies, and the Ruff and Pyright settings; `uv.lock` next to it       |
+| `pyproject.toml` | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
 | `blog.http`      | Planned: manual requests for every endpoint (REST Client)                                |
-| `NOTES.md`       | Planned: the build log                                                                   |
-| `README.md`      | Planned: the description of the repository for its readers                               |
+| `NOTES.md`       | The build log                                                                            |
+| `README.md`      | The description of the repository for its readers                                        |
 | `docs/notes/`    | The notes behind the design choices, linked from the API contract                        |
 | `docs/claude/`   | Reference docs for Claude, linked from the rules                                         |
 | `brainstorming/` | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
