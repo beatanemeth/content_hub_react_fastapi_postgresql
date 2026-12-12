@@ -11,7 +11,7 @@ from typing import Literal, cast
 
 import asyncpg
 
-from app.posts_data import PostDetail, PostInput, PostSummary, minutes_to_read
+from app.models import PostDetail, PostInput, PostSummary, minutes_to_read
 
 # json_build_object turns the author's two columns into one { id, full_name }
 # object; the JSON codec of db.py decodes it into a dict.
