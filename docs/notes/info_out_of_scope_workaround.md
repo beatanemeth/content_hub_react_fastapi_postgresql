@@ -197,7 +197,7 @@ Written by FastAPI and Starlette:
 
 - **Deleted label during a write:** a category or tag deleted between the label lookup and the `INSERT` breaks the foreign key, so the exception handler answers 422 `Author, category or tag not found`. Nothing in this API deletes categories or tags, so only a change outside the API (for example in `psql`) can cause it.
 - **The 405's `Allow` header:** it names only `GET` for `/api/blog/1`. `GET`, `PUT` and `DELETE` on one path are three routes, and Starlette lists the methods of the first one that matches. It is a known Starlette limit, left as it is.
-- **Frontend:** on a 422, the form shows each `msg` next to the field its `loc` names. On any other error, it shows `detail` as one message. A 500 body is plain text, not JSON.
+- **Frontend:** on a 422 with a list, the form shows every `msg` in one line, each after its field name (`title: String should have at least 1 character`). On any other error, including the exception handler's 422, it shows `detail` as one message. A 500 body is plain text, not JSON.
 
 <br>
 
