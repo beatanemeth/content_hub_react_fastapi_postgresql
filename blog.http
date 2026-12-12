@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:8000/api
+
+// The server: uv run fastapi dev app/main.py, run in the project root.
+
+// ---------------------------------
+// Test: the read-only lists
+// ---------------------------------
+### List the staff (200, 9 people)
+GET {{baseUrl}}/authors
