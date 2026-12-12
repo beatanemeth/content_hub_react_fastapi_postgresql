@@ -12,6 +12,9 @@
 ### List the staff, to pick a person_id for the sign-in (200, 9 people)
 GET {{baseUrl}}/authors
 
+### List the categories (200, 8 categories)
+GET {{baseUrl}}/categories
+
 
 // ---------------------------------
 // Test: signed out
