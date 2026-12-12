@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Project context
 
-- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, commit by commit, from the reference repository `content_hub_react_fastapi_postgresql_aws` up to its tag v0.2.0. v0.1.0 built the mock session, the option routes and the post routes on in-memory data. v0.2.0 moves them to **PostgreSQL** with `asyncpg`, and adds an exception handler for database errors and a CI workflow.
+- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, and its **React** client, commit by commit, from the reference repository `content_hub_react_fastapi_postgresql_aws` up to its tag v0.3.0. v0.1.0 built the mock session, the option routes and the post routes on in-memory data. v0.2.0 moved them to **PostgreSQL** with `asyncpg`, and added an exception handler for database errors and a CI workflow. v0.3.0 moves the backend into `backend/` and adds a React frontend with Vite and Tailwind CSS in `frontend/`.
 - **Goals:** `brainstorming/INFO_BOOTSTRAP_<YYYY-MM-DD>.md` (local, git-ignored) are the starting files of the Claude set-up, one per run; the newest holds the current goals. They are the maintainer's own files: read them, never edit them.
-- **Roadmap:** Phases 2 to 4 of [evolution_roadmap_backend.md](docs/claude/evolution_roadmap_backend.md) (Phase 1 is done), with the contract in [api_endpoints.md](docs/claude/api_endpoints.md). The steps follow the reference's commits from v0.1.0 to v0.2.0: `git -C ../content_hub_react_fastapi_postgresql_aws log --oneline --reverse v0.1.0..v0.2.0` lists them, and `git -C ../content_hub_react_fastapi_postgresql_aws show <hash>` reads one. One step of the roadmap is one step of the work.
-- **Rebuild plan:** the commit plan of the current version, which joins or splits the reference's commits (local, git-ignored): @brainstorming/claude/rebuild_plan_v2.md
+- **Roadmap:** Phases 1 to 4 of [evolution_roadmap_backend.md](docs/claude/evolution_roadmap_backend.md) are done; the frontend roadmap arrives with the frontend rules. The contract is in [api_endpoints.md](docs/claude/api_endpoints.md). The steps follow the reference's commits from v0.2.0 to v0.3.0: `git -C ../content_hub_react_fastapi_postgresql_aws log --oneline --reverse v0.2.0..v0.3.0` lists them, and `git -C ../content_hub_react_fastapi_postgresql_aws show <hash>` reads one. One step of the roadmap is one step of the work.
+- **Rebuild plan:** the commit plan of the current version, which joins or splits the reference's commits (local, git-ignored): @brainstorming/claude/rebuild_plan_v3.md
 - **A new tool or dependency:** propose its `.claude/settings.json` lines (allow its offline checks, ask before it changes anything, deny what acts outside the repository) and its `.gitignore` lines in the same change. Write them only after the maintainer agrees.
 - **Branches, commits and pull requests:** through `/branch` and `/commit`; the conventions are in `.claude/skills/commit/conventions.md`.
 
@@ -17,21 +17,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Repository layout
 
-| Path                  | Holds                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------- |
-| `app/`                | The FastAPI backend; `main.py` creates the app, `db.py` holds the pool                   |
-| `pyproject.toml`      | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
-| `db/`                 | The SQL schema and seed script (`init/`) and the seed CSV files (`seed/`)                |
-| `docker-compose.yaml` | The PostgreSQL container (service `postgres`)                                            |
-| `.env.example`        | The variable names for Compose and the app (`DATABASE_URL`)                              |
-| `blog.http`           | Manual requests for every endpoint (REST Client)                                         |
-| `NOTES.md`            | The build log                                                                            |
-| `README.md`           | The description of the repository for its readers                                        |
-| `docs/notes/`         | The notes behind the design choices, linked from the API contract                        |
-| `docs/claude/`        | Reference docs for Claude, linked from the rules                                         |
-| `brainstorming/`      | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
-| `.claude/`            | The rules, the skills and the permissions                                                |
-| `.githooks/`          | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
+| Path                     | Holds                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `backend/app/`           | The FastAPI backend; `main.py` creates the app, `db.py` holds the pool                   |
+| `backend/pyproject.toml` | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
+| `db/`                    | The SQL schema and seed script (`init/`) and the seed CSV files (`seed/`)                |
+| `docker-compose.yaml`    | The PostgreSQL container (service `postgres`)                                            |
+| `.env.example`           | The variable names for Compose and the app (`DATABASE_URL`)                              |
+| `blog.http`              | Manual requests for every endpoint (REST Client)                                         |
+| `NOTES.md`               | The build log                                                                            |
+| `README.md`              | The description of the repository for its readers                                        |
+| `docs/notes/`            | The notes behind the design choices, linked from the API contract                        |
+| `docs/claude/`           | Reference docs for Claude, linked from the rules                                         |
+| `brainstorming/`         | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
+| `.claude/`               | The rules, the skills and the permissions                                                |
+| `.githooks/`             | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
 
 <br>
 
@@ -56,7 +56,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Checks
 
-Run in the repository root. The settings are in `pyproject.toml`.
+Run in `backend/`. The settings are in `backend/pyproject.toml`.
 
 ```bash
 uv run ruff check            # lint rules

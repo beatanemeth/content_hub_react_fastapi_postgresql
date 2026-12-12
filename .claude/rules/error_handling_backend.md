@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'app/**'
+  - 'backend/**'
 ---
 
 # Rules: minimal error handling in the backend

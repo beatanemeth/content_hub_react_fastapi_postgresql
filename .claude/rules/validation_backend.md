@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'app/**'
+  - 'backend/**'
 ---
 
 # Rules: minimal backend validation

@@ -79,7 +79,6 @@ uv run pyright               # type checks
 - **Project name:** packaging tools treat `-`, `_` and `.` in a project name as the same character. The name matches the folder name, and `uv.lock` stores its normalised form, `content-hub-react-fastapi-postgresql`.
 - **Python version:** Ruff reads `requires-python = ">=3.14"` from `[project]`, so it needs no target version of its own.
 - **Formatter defaults:** Ruff's formatter uses double quotes and a line length of 88, so it needs no settings.
-- **Code blocks in Markdown:** Ruff's formatter also checks the Python code blocks in Markdown files, so the examples in `.claude/rules/` follow the same style as the code.
 - **Standard, not strict:** `standard` is Pyright's default level. Strict mode also reports every value whose type a third-party package leaves unknown.
 - **Editor:** VS Code's Pylance reads `[tool.pyright]` too, so the editor finds the packages in `.venv/`. It takes the Python version from the selected interpreter, though. With the system Python (3.10), it marks newer names such as `datetime.UTC` (Python 3.11) in red. Run **Python: Select Interpreter** once and pick `./.venv/bin/python`.
 - **Node.js:** Pyright is written in TypeScript. The PyPI package is a wrapper that uses `nodeenv` to get Node.js when it is not installed.
@@ -166,7 +165,7 @@ Add the database driver and the settings package:
 uv add asyncpg pydantic-settings
 ```
 
-[app/db.py](app/db.py) holds the connection pool, and [app/main.py](app/main.py) passes its `lifespan` to `FastAPI()`:
+[app/db.py](backend/app/db.py) holds the connection pool, and [app/main.py](backend/app/main.py) passes its `lifespan` to `FastAPI()`:
 
 | Name           | Does                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------- |
@@ -211,6 +210,35 @@ uv run fastapi dev app/main.py
 - **One job:** the checks share one `uv sync`. A second job would set up uv and install the same packages again.
 - **The same checks as on the laptop:** the job runs the commands from **Checks** in `CLAUDE.md`, with the settings from `pyproject.toml`, so a local run and the CI run check the same rules.
 - **No Python set-up step:** uv installs a Python version that matches `requires-python` in `pyproject.toml`.
-- **Markdown stays in:** `ruff format --check` also checks the Python code blocks in the Markdown files (section 3), so CI keeps the doc examples in the same style as the code.
+- **Python files only:** Ruff runs in `backend/` (section 8), so it checks only the `.py` files there. The Python code blocks in the Markdown files are not checked.
 - **Later, a `frontend` job:** when the React client arrives, it gets its own job. Each job then installs only its own lock file, and a failure names the area.
 - **Separate files instead:** useful when the apps need different triggers, for example a backend workflow that runs only when `app/` changes. Here every check runs on every change, so one file is enough.
+
+<br>
+
+## 8. Move the backend into backend/
+
+The backend moves into its own folder, so the React client can sit next to it in `frontend/`:
+
+```bash
+mkdir backend
+git mv app pyproject.toml uv.lock backend/
+cd backend
+uv sync   # creates backend/.venv/
+```
+
+| File or folder                       | Change                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `backend/app/db.py`                  | `env_file="../.env"`: the server runs from `backend/`, and `.env` stays in the root |
+| `.github/workflows/ci.yml`           | The `backend` job runs in `backend/` (`defaults.run.working-directory`)             |
+| `db/`, `docker-compose.yaml`, `.env` | Stay in the root: Compose reads `.env` there, and both apps share the database      |
+
+**Expected result:** `uv run fastapi dev app/main.py` in `backend/` starts the server on port 8000, and `GET /api/blog` returns the posts.
+
+**Notes:**
+
+- **Renames:** each file keeps its content, so Git records it as renamed, and `git log --follow` still shows its history.
+- **`env_file` is relative to the working directory:** pydantic-settings looks for `.env` in the folder the server starts in, not next to `db.py`.
+- **`defaults.run` does not reach actions:** it sets the folder for `run:` steps only, so `setup-uv` gets its own `working-directory: backend` to find `uv.lock`.
+- **Markdown no longer checked:** Ruff now runs in `backend/` and sees only the files there. The Python code blocks in the root Markdown files are teaching examples, so they are left out rather than checked with an extra `..` path.
+- **Editor:** the old root `.venv/` is no longer used. In VS Code, run **Python: Select Interpreter** and pick `./backend/.venv/bin/python`.

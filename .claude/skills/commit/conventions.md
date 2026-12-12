@@ -42,10 +42,11 @@ Commit messages and pull request titles follow [Conventional Commits](https://gi
 
 Optional. Use the scope of the top-level folder the commit changes.
 
-| Scope    | Covers                  |
-| -------- | ----------------------- |
-| `app`    | `app/`                  |
-| `claude` | `CLAUDE.md`, `.claude/` |
+| Scope      | Covers                  |
+| ---------- | ----------------------- |
+| `backend`  | `backend/`              |
+| `frontend` | `frontend/`             |
+| `claude`   | `CLAUDE.md`, `.claude/` |
 
 Never use an issue number as a scope.
 
