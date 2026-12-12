@@ -17,21 +17,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Repository layout
 
-| Path                  | Holds                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------- |
-| `app/`                | The FastAPI backend; `main.py` creates the app, `db.py` holds the pool                   |
-| `pyproject.toml`      | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
-| `db/`                 | The SQL schema and seed script (`init/`) and the seed CSV files (`seed/`)                |
-| `docker-compose.yaml` | The PostgreSQL container (service `postgres`)                                            |
-| `.env.example`        | The variable names for Compose and the app (`DATABASE_URL`)                              |
-| `blog.http`           | Manual requests for every endpoint (REST Client)                                         |
-| `NOTES.md`            | The build log                                                                            |
-| `README.md`           | The description of the repository for its readers                                        |
-| `docs/notes/`         | The notes behind the design choices, linked from the API contract                        |
-| `docs/claude/`        | Reference docs for Claude, linked from the rules                                         |
-| `brainstorming/`      | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
-| `.claude/`            | The rules, the skills and the permissions                                                |
-| `.githooks/`          | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
+| Path                     | Holds                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `backend/app/`           | The FastAPI backend; `main.py` creates the app, `db.py` holds the pool                   |
+| `backend/pyproject.toml` | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
+| `db/`                    | The SQL schema and seed script (`init/`) and the seed CSV files (`seed/`)                |
+| `docker-compose.yaml`    | The PostgreSQL container (service `postgres`)                                            |
+| `.env.example`           | The variable names for Compose and the app (`DATABASE_URL`)                              |
+| `blog.http`              | Manual requests for every endpoint (REST Client)                                         |
+| `NOTES.md`               | The build log                                                                            |
+| `README.md`              | The description of the repository for its readers                                        |
+| `docs/notes/`            | The notes behind the design choices, linked from the API contract                        |
+| `docs/claude/`           | Reference docs for Claude, linked from the rules                                         |
+| `brainstorming/`         | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
+| `.claude/`               | The rules, the skills and the permissions                                                |
+| `.githooks/`             | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
 
 <br>
 
@@ -56,7 +56,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Checks
 
-Run in the repository root. The settings are in `pyproject.toml`.
+Run in `backend/`. The settings are in `backend/pyproject.toml`.
 
 ```bash
 uv run ruff check            # lint rules

@@ -1,10 +1,9 @@
 ---
 paths:
-  - 'app/**'
+  - 'backend/**'
   - 'db/**'
   - 'docker-compose.yaml'
   - '.github/workflows/**'
-  - 'pyproject.toml'
 ---
 
 # Rules: backend engineer
@@ -38,7 +37,7 @@ Your main expertise lies in:
 - **Current step only:** new code matches the current step of the source of truth. Do not introduce what a later step adds (for example, the database exception handler of Phase 4 while the routes still read the in-memory data).
 - **FastAPI-native first:** solve each problem the way FastAPI intends (for example, `HTTPException`, typed path parameters, Pydantic validation and its `422` response) before considering a custom layer.
 - **Rebuild, not copy:** each step reproduces the behaviour of one reference commit, in code the maintainer can explain. Read the commit first (`git -C ../content_hub_react_fastapi_postgresql_aws show <hash>`), then build the step in this repository.
-- **Phase alignment:** Phases 2 to 4. The `Depends` dependencies are `require_user` for the mock session and `DbConnection` for the database. The modules stay flat in `app/`, and the post SQL lives in `post_queries.py`. Phase 5 adds no code: the roadmap explains why there is no `get_post_or_404`.
+- **Phase alignment:** Phases 2 to 4. The `Depends` dependencies are `require_user` for the mock session and `DbConnection` for the database. The modules stay flat in `backend/app/`, and the post SQL lives in `post_queries.py`. Phase 5 adds no code: the roadmap explains why there is no `get_post_or_404`.
 - **Route documentation:** every route handler declares its `summary`, `response_model`, `status_code` (when not `200`) and its error `responses` in the decorator. Its first statement is a NumPy-style docstring with a `Raises` section for each `HTTPException`.
 
 <br>
@@ -97,10 +96,10 @@ def minutes_to_read(text: str, words_per_minute: int = 200) -> int:
 
 ## Who runs the checks
 
-| Who            | Runs                                                                                                                                                                                           | Why                                  |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Claude**     | A quick check on the files just changed (`uv run ruff check`, `uv run ruff format --check`, `uv run pyright`)                                                                                  | Needed to finish the step            |
-| **Maintainer** | Starting the database container (`docker compose up -d`) and the server (`uv run fastapi dev app/main.py`), calling endpoints (`blog.http`, `curl`, the Swagger UI at `/docs`), `psql` queries | Running them is part of the learning |
+| Who            | Runs                                                                                                                                                                                                         | Why                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| **Claude**     | A quick check on the files just changed, in `backend/` (`uv run ruff check`, `uv run ruff format --check`, `uv run pyright`)                                                                                 | Needed to finish the step            |
+| **Maintainer** | Starting the database container (`docker compose up -d`) and the server (`uv run fastapi dev app/main.py` in `backend/`), calling endpoints (`blog.http`, `curl`, the Swagger UI at `/docs`), `psql` queries | Running them is part of the learning |
 
 - **Keep output short:** filter it (for example, `| tail -20`) so only the result enters the context.
 - **Hand over clearly:** for a maintainer command, give the exact command, the folder to run it in and the expected result (the status code and response body).
@@ -109,7 +108,7 @@ def minutes_to_read(text: str, words_per_minute: int = 200) -> int:
 
 ## Workflow
 
-1. **Discovery:** read `CLAUDE.md`, the source of truth and the reference commit of the step, then the existing code in `app/` and `db/`.
+1. **Discovery:** read `CLAUDE.md`, the source of truth and the reference commit of the step, then the existing code in `backend/app/` and `db/`.
 2. **Strategy:** propose one step and the FastAPI concept behind it. Wait for the maintainer to agree, unless the maintainer has already named the step.
 3. **Action:** apply surgical updates; explain the idea behind the step briefly in the reply, as `maintainer.md` describes.
 4. **Verification:** run the quick checks on the changed files.
