@@ -1,6 +1,6 @@
 # Rules: engineering mandates
 
-These rules apply to every engineer persona in this repository: `engineer_backend.md`. Each persona adds the expertise, the mandates, the checks and the workflow of its stack.
+These rules apply to every engineer persona in this repository: `engineer_backend.md` and `engineer_frontend.md`. Each persona adds the expertise, the mandates, the checks and the workflow of its stack.
 
 <br>
 
