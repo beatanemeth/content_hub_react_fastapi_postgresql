@@ -114,6 +114,7 @@ There is no login page: the mock login runs in the Swagger UI at `http://localho
 - **Theme file:** `src/globals.css`, imported once in `src/main.tsx`. It holds `@import 'tailwindcss';` and one `@theme` block with the colours and font families.
 - **Only the plan's colours:** the `@theme` block starts with `--color-*: initial;`, which removes Tailwind's default palette, so no other colours slip in.
 - **Default font:** `--font-sans` is Poppins, so the whole page uses it without a class; `--font-heading` is Raleway.
+- **Default colours:** one `body` rule in `@layer base` sets the linenWhite background and the darkEspresso text, so no page needs a class for them. In the base layer, a utility class on an element still overrides it.
 - **Focus rule:** `globals.css` also holds one `:focus-visible` rule for the keyboard focus outline. One global rule covers every link, button and input, so a new element cannot miss it. The outline takes the element's text colour (`currentColor`), so it contrasts with each background as the text does.
 - **Template files:** the Vite template's `src/index.css` and `src/App.css` are deleted; `globals.css` is the only CSS file.
 - **Fonts:** Google Fonts `<link>` tags in the `<head>` of `index.html`. The browser finds them in the HTML and starts the download before any CSS has loaded.
