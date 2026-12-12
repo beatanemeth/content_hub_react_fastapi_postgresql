@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuse a commit on main, except the first one (.gitignore) and the commit that ends a merge with conflicts.
+branch=$(git symbolic-ref --short -q HEAD || true)   # empty on a detached HEAD; "|| true" keeps it safe under Husky's sh -e
+if [ "$branch" = main ] && git rev-parse -q --verify HEAD > /dev/null \
+  && ! git rev-parse -q --verify MERGE_HEAD > /dev/null; then
+  echo "pre-commit: no commits on main; start a branch first: git switch -c <type>/<description>" >&2
+  exit 1
+fi
