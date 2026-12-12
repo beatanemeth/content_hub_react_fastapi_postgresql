@@ -16,7 +16,7 @@ const BASE_STYLE =
 const BUTTON_STYLE: Record<ButtonVariant, string> = {
   primary: 'bg-hazelnut-light hover:bg-hazelnut-dark',
   secondary: 'border-2 border-moss-green text-moss-green hover:bg-white',
-  tertiary: 'border border-black hover:bg-white',
+  tertiary: 'border-2 border-dark-espresso hover:bg-white',
 };
 
 export default function Button({
