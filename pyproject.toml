@@ -1,0 +1,26 @@
+[project]
+name = "content_hub_react_fastapi_postgresql"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff.lint]
+# pycodestyle, Pyflakes, isort, pyupgrade, flake8-bugbear, pydocstyle
+select = ["E", "F", "I", "UP", "B", "D"]
+# Docstrings are required on functions, not on modules or Pydantic models
+ignore = ["D100", "D101"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.pyright]
+# The default mode, written out: "strict" also flags untyped third-party code
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

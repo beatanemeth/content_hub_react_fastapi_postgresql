@@ -41,10 +41,14 @@ def remove_repeats(labels: list[str]) -> list[str]:
 
 
 Text = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1), AfterValidator(reject_nul)
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1),
+    AfterValidator(reject_nul),
 ]
 LabelText = Annotated[str, StringConstraints(min_length=1), AfterValidator(reject_nul)]
-LabelList = Annotated[list[LabelText], Field(min_length=1), AfterValidator(remove_repeats)]
+LabelList = Annotated[
+    list[LabelText], Field(min_length=1), AfterValidator(remove_repeats)
+]
 
 
 class PostInput(BaseModel):

@@ -1,0 +1,23 @@
+# Content hub: a JSON REST API with FastAPI
+
+A learning project to practise **FastAPI**, **Python** and REST API design by building a small JSON REST API for blog posts. The posts are kept in memory, so they reset when the server restarts.
+
+> The API rebuilds the Express API of [content_hub_react_express_postgresql](https://github.com/beatanemeth/content_hub_react_express_postgresql) in FastAPI. A later version stores the posts in **PostgreSQL** and adds the **React** frontend from that repository.
+
+> The full build log, step by step, is in [NOTES.md](NOTES.md).
+
+> The app has no sign-in or sign-up and only the blog post endpoints. The workaround for the missing parts, and the reasons for it, are in [info_out_of_scope_workaround.md](docs/notes/info_out_of_scope_workaround.md).
+
+> **Authorship note:** Planned by me, implemented with Claude Code. Content by me, wording by Claude.
+
+<br>
+
+## Technical details
+
+| Item             | Version         |
+| ---------------- | --------------- |
+| Operating system | Linux Mint 21.2 |
+| uv               | 0.13.7          |
+| Python           | 3.14.10         |
+| Ruff             | 0.17.7          |
+| Pyright          | 1.1.414         |
