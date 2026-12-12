@@ -24,6 +24,11 @@ A learning project to practise **FastAPI**, **Python**, **PostgreSQL** and REST 
 | asyncpg          | 0.32.0          |
 | Ruff             | 0.17.7          |
 | Pyright          | 1.1.414         |
+| Node.js          | 24.14.0         |
+| React            | 19.3.1          |
+| React Router     | 8.5.1           |
+| Vite             | 8.3.8           |
+| Tailwind CSS     | 4.3.5           |
 
 <br>
 
@@ -48,3 +53,18 @@ Keep the server running while you test the endpoints:
 - **Swagger UI:** `http://127.0.0.1:8000/docs`
 - **Requests:** `blog.http` holds the requests for the endpoints; run them from top to bottom with the VS Code REST Client extension.
 - **Reset the data:** the posts stay in the `postgres_data` volume across restarts. `docker compose down -v`, then `docker compose up -d`, starts again from the seed data.
+
+<br>
+
+## Run the frontend
+
+In `frontend/`, with the API running:
+
+```bash
+npm install   # installs the dependencies into node_modules/
+npm run dev   # starts the Vite dev server on port 5173
+```
+
+- **App:** `http://localhost:5173`
+- **Node.js version:** Volta reads `volta.node` in `package.json` and switches to Node.js 24.14.0 inside `frontend/`.
+- **API calls:** the Vite dev server forwards every `/api` request to `http://localhost:8000`.
