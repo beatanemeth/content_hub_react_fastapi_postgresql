@@ -17,18 +17,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Repository layout
 
-| Path             | Holds                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------------- |
-| `app/`           | The FastAPI backend; `main.py` creates the app                                           |
-| `pyproject.toml` | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
-| `blog.http`      | Manual requests for every endpoint (REST Client)                                         |
-| `NOTES.md`       | The build log                                                                            |
-| `README.md`      | The description of the repository for its readers                                        |
-| `docs/notes/`    | The notes behind the design choices, linked from the API contract                        |
-| `docs/claude/`   | Reference docs for Claude, linked from the rules                                         |
-| `brainstorming/` | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
-| `.claude/`       | The rules, the skills and the permissions                                                |
-| `.githooks/`     | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
+| Path                  | Holds                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `app/`                | The FastAPI backend; `main.py` creates the app, `db.py` holds the pool                   |
+| `pyproject.toml`      | The dependencies, and the Ruff and Pyright settings; `uv.lock` next to it                |
+| `db/`                 | The SQL schema and seed script (`init/`) and the seed CSV files (`seed/`)                |
+| `docker-compose.yaml` | The PostgreSQL container (service `postgres`)                                            |
+| `.env.example`        | The variable names for Compose and the app (`DATABASE_URL`)                              |
+| `blog.http`           | Manual requests for every endpoint (REST Client)                                         |
+| `NOTES.md`            | The build log                                                                            |
+| `README.md`           | The description of the repository for its readers                                        |
+| `docs/notes/`         | The notes behind the design choices, linked from the API contract                        |
+| `docs/claude/`        | Reference docs for Claude, linked from the rules                                         |
+| `brainstorming/`      | The maintainer's local notes; git-ignored. Claude writes only in `brainstorming/claude/` |
+| `.claude/`            | The rules, the skills and the permissions                                                |
+| `.githooks/`          | The Git hooks (merge messages, no commits on `main`) and the local Git set-up            |
 
 <br>
 
@@ -41,6 +44,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 - [NumPy Style](https://numpydoc.readthedocs.io/en/latest/format.html)
 - [FastAPI](https://fastapi.tiangolo.com/)
 - [Pydantic](https://docs.pydantic.dev/latest/)
+- [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
+- [asyncpg](https://magicstack.github.io/asyncpg/current/)
+- [PostgreSQL 18](https://www.postgresql.org/docs/18/index.html)
+- [Docker Compose](https://docs.docker.com/compose/)
 - [MDN: HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 - [Conventional Commits](https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13)
 - [Conventional Branch](https://conventionalbranch.org/)
