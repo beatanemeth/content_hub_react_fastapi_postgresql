@@ -57,7 +57,8 @@
       "Bash(uv publish*)",
       "Bash(uv tool install*)",
       "Bash(pip install*)",
-      "Bash(pip3 install*)"
+      "Bash(pip3 install*)",
+      "Bash(docker*)"
     ]
   }
 }
