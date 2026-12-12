@@ -1,18 +1,30 @@
 """
 The post routes, with the posts in memory.
 
+The routes are async def with no await: FastAPI runs them one at a time on the
+event loop. A plain def route would run in a thread pool, and two requests could
+change the posts list at once.
+
 Paths here are relative to where main.py mounts the router (/api/blog).
 """
 
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path
 
+from app.mock_session import CurrentUser
 from app.posts_data import (
+    CATEGORIES,
     MAX_DB_INTEGER,
+    TAGS,
+    Label,
     PostDetail,
+    PostInput,
     PostSummary,
+    StoredPost,
     newest_first,
+    next_post_id,
     posts,
     to_detail,
     to_summary,
@@ -40,6 +52,50 @@ def find_index(post_id: int) -> int:
     raise HTTPException(status_code=404, detail="Post not found")
 
 
+def find_ids(items: list[Label], labels: list[str]) -> tuple[list[int], list[str]]:
+    """
+    Return the ids of the labels, and every label that is not in the list.
+
+    The in-memory version of SELECT id FROM category WHERE label = ANY($1).
+    """
+    id_of = {item.label: item.id for item in items}
+    unknown = [label for label in labels if label not in id_of]
+    return [id_of[label] for label in labels if label in id_of], unknown
+
+
+def raise_if_unknown(kind: str, unknown: list[str]) -> None:
+    """
+    Name every label with no row, for example 'Unknown category: NoSuch, AlsoMissing'.
+
+    Raises
+    ------
+    HTTPException
+        400 if any label is unknown.
+    """
+    if unknown:
+        raise HTTPException(
+            status_code=400, detail=f"Unknown {kind}: {', '.join(unknown)}"
+        )
+
+
+def label_ids(post_input: PostInput) -> tuple[list[int], list[int]]:
+    """
+    Return the category and tag ids of the body's labels; categories first.
+
+    Raises
+    ------
+    HTTPException
+        400 if a category or tag label is unknown (from raise_if_unknown).
+    """
+    category_ids, unknown_categories = find_ids(CATEGORIES, post_input.categories)
+    raise_if_unknown("category", unknown_categories)
+
+    tag_ids, unknown_tags = find_ids(TAGS, post_input.tags)
+    raise_if_unknown("tag", unknown_tags)
+
+    return category_ids, tag_ids
+
+
 @post_router.get("", summary="List all posts", response_model=list[PostSummary])
 async def list_all_posts() -> list[PostSummary]:
     """List all posts, newest first. Public. 200, [] when there are none."""
@@ -63,3 +119,39 @@ async def get_post(post_id: PostId) -> PostDetail:
         404 if no post has this id (from find_index).
     """
     return to_detail(posts[find_index(post_id)])
+
+
+@post_router.post(
+    "",
+    summary="Create a post",
+    response_model=PostDetail,
+    status_code=201,
+    responses={
+        400: {"description": "Unknown category or tag"},
+        401: {"description": "Not signed in"},
+    },
+)
+async def create_post(user: CurrentUser, post_input: PostInput) -> PostDetail:
+    """
+    Create a post; the author is the signed-in user.
+
+    Raises
+    ------
+    HTTPException
+        400 if a category or tag label is unknown (from label_ids).
+        401 if no one is signed in (from require_user).
+    """
+    category_ids, tag_ids = label_ids(post_input)
+    post = StoredPost(
+        id=next_post_id(),
+        title=post_input.title,
+        summary=post_input.summary,
+        body=post_input.body,
+        author_id=user.id,
+        published_on=post_input.published_on,
+        updated_at=datetime.now(UTC),
+        category_ids=category_ids,
+        tag_ids=tag_ids,
+    )
+    posts.append(post)
+    return to_detail(post)
