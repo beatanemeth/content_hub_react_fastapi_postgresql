@@ -2,7 +2,9 @@
 name = "content_hub_react_fastapi_postgresql"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.168.0",
+]
 
 [dependency-groups]
 dev = [
