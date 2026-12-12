@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Project context
 
-- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, commit by commit, from the reference repository `content_hub_react_fastapi_postgresql_aws` up to its tag v0.1.0: the mock session, the option routes and the post routes on in-memory data. **PostgreSQL** arrives after v0.1.0.
+- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, commit by commit, from the reference repository `content_hub_react_fastapi_postgresql_aws` up to its tag v0.2.0. v0.1.0 built the mock session, the option routes and the post routes on in-memory data. v0.2.0 moves them to **PostgreSQL** with `asyncpg`, and adds an exception handler for database errors and a CI workflow.
 - **Goals:** `brainstorming/INFO_BOOTSTRAP_<YYYY-MM-DD>.md` (local, git-ignored) are the starting files of the Claude set-up, one per run; the newest holds the current goals. They are the maintainer's own files: read them, never edit them.
-- **Roadmap:** Phase 1 of [evolution_roadmap_backend.md](docs/claude/evolution_roadmap_backend.md), with the contract in [api_endpoints.md](docs/claude/api_endpoints.md). The steps follow the reference's commits up to v0.1.0: `git -C ../content_hub_react_fastapi_postgresql_aws log --oneline --reverse v0.1.0` lists them, and `git -C ../content_hub_react_fastapi_postgresql_aws show <hash>` reads one. One step of the roadmap is one step of the work.
-- **Rebuild plan:** the commit plan of the current version, which joins or splits the reference's commits (local, git-ignored): @brainstorming/claude/rebuild_plan_v1.md
+- **Roadmap:** Phases 2 to 4 of [evolution_roadmap_backend.md](docs/claude/evolution_roadmap_backend.md) (Phase 1 is done), with the contract in [api_endpoints.md](docs/claude/api_endpoints.md). The steps follow the reference's commits from v0.1.0 to v0.2.0: `git -C ../content_hub_react_fastapi_postgresql_aws log --oneline --reverse v0.1.0..v0.2.0` lists them, and `git -C ../content_hub_react_fastapi_postgresql_aws show <hash>` reads one. One step of the roadmap is one step of the work.
+- **Rebuild plan:** the commit plan of the current version, which joins or splits the reference's commits (local, git-ignored): @brainstorming/claude/rebuild_plan_v2.md
 - **A new tool or dependency:** propose its `.claude/settings.json` lines (allow its offline checks, ask before it changes anything, deny what acts outside the repository) and its `.gitignore` lines in the same change. Write them only after the maintainer agrees.
 - **Branches, commits and pull requests:** through `/branch` and `/commit`; the conventions are in `.claude/skills/commit/conventions.md`.
 
