@@ -42,7 +42,7 @@ This roadmap takes the app at `v0.3.0` from the laptop to GCP and releases the r
 
 - **Before the first round (a command, not a commit):** the maintainer checks that `sqladmin` and `secretmanager` are enabled, and enables them if not.
 - **Build:** the `.gitignore` lines for values, state and working files; `.tflint.hcl`; the writing rounds below, one commit per round, each with its mocked test; the `terraform` CI job (`fmt`, `validate`, `test`, `tflint`), Terraform `1.16.x`.
-- **Check:** the offline checks pass on the laptop and in CI; the maintainer's `terraform plan` with the real backend shows `12 to add, 0 to change, 0 to destroy`. No `apply`.
+- **Check:** the offline checks pass on the laptop and in CI; the maintainer's `terraform plan` with the real backend shows `11 to add, 0 to change, 0 to destroy`. No `apply`.
 
 **The writing rounds:** the files follow the order of their dependencies, and the module files are listed in [cloud_architecture_gcp.md](../cloud_architecture_gcp.md#the-module-files). After each round, `terraform plan` adds only the resources of that round, checked by name; `NOTES_DEPLOYMENT_GCP.md` records the real count.
 
