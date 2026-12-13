@@ -83,7 +83,19 @@ Use `/commit`. For a commit by hand:
 
 ### Description
 
-- **Keep it concise:** what changed and why, one bullet per change or reason; no headings, nothing the code or commit history already says.
+- **Keep it short:** at most four bullets, one line each. One bullet per group of related commits, not per commit; add a reason only when it is not obvious.
+- **Leave the details out:** no headings, commands, settings or file lists; the commits and the files hold them.
 - **Link related pull requests:** include their full URLs, if there are any.
 - **Reference issues at the end:** `Closes #<number>` when the pull request resolves a GitHub issue (or `Refs #<number>` when it does not). Without an issue, leave this out.
 - **Attribution:** keep the "🤖 Generated with Claude Code" line.
+
+For example, for a branch of seven commits:
+
+```markdown
+- Add the cloud engineer rules, the Terraform conventions and the Terraform, TFLint and `gcloud` permissions for Claude.
+- Add the cloud architecture method and the GCP deployment roadmap.
+- Start `NOTES_DEPLOYMENT_GCP.md`, and describe the deployment in `CLAUDE.md`.
+- Run CI on pushes to `feature/gcp-deployment`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
