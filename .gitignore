@@ -18,3 +18,13 @@ __pycache__/
 # Node.js: the installed packages and the build output
 node_modules/
 dist/
+
+# Terraform: the working files, the state and the real values
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+backend.hcl
+crash.log
+# The module's lock file comes from terraform test; only the environment's is committed
+terraform/gcp/modules/**/.terraform.lock.hcl
