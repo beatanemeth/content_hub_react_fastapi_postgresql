@@ -25,28 +25,29 @@ Commit messages and pull request titles follow [Conventional Commits](https://gi
 
 ### Types
 
-| Type       | Use for                                                   |
-| ---------- | --------------------------------------------------------- |
-| `feat`     | A new capability: routes, Pydantic models, dependencies   |
-| `fix`      | A bug fix in a previously added feature                   |
-| `refactor` | Restructuring without a behaviour change                  |
-| `perf`     | A refactor that improves performance                      |
-| `style`    | Formatting only (for example, Ruff format)                |
-| `test`     | Adding or correcting tests                                |
-| `docs`     | Documentation only                                        |
-| `build`    | Dependencies and versions: `pyproject.toml`, `uv.lock`    |
-| `ops`      | CI workflows, linter, formatter and type-checker settings |
-| `chore`    | Maintenance: `.gitignore`, housekeeping                   |
+| Type       | Use for                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `feat`     | A new capability: routes, Pydantic models, dependencies                                                                     |
+| `fix`      | A bug fix in a previously added feature                                                                                     |
+| `refactor` | Restructuring without a behaviour change                                                                                    |
+| `perf`     | A refactor that improves performance                                                                                        |
+| `style`    | Formatting only (for example, Ruff format)                                                                                  |
+| `test`     | Adding or correcting tests                                                                                                  |
+| `docs`     | Documentation only                                                                                                          |
+| `build`    | Dependencies and versions: `pyproject.toml`, `uv.lock`                                                                      |
+| `ops`      | CI workflows, linter, formatter and type-checker settings; the Terraform code in `terraform/`, with its tests and lock file |
+| `chore`    | Maintenance: `.gitignore`, housekeeping                                                                                     |
 
 ### Scopes
 
 Optional. Use the scope of the top-level folder the commit changes.
 
-| Scope      | Covers                  |
-| ---------- | ----------------------- |
-| `backend`  | `backend/`              |
-| `frontend` | `frontend/`             |
-| `claude`   | `CLAUDE.md`, `.claude/` |
+| Scope       | Covers                  |
+| ----------- | ----------------------- |
+| `backend`   | `backend/`              |
+| `frontend`  | `frontend/`             |
+| `claude`    | `CLAUDE.md`, `.claude/` |
+| `terraform` | `terraform/`            |
 
 Never use an issue number as a scope.
 
@@ -56,7 +57,7 @@ Use `/commit`. For a commit by hand:
 
 - **Stage by path:** name each file or folder. Never `git add .`, `git add -A` or `git commit -a`.
 - **One logical change per commit:** if the changes have different types or scopes, give one pair of commands per group.
-- **Never stage:** `.env` files, `brainstorming/`, `.venv/`, `__pycache__/`, `.ruff_cache/`, `.pytest_cache/`, `.claude/settings.local.json`.
+- **Never stage:** `.env` files, `brainstorming/`, `.venv/`, `__pycache__/`, `.ruff_cache/`, `.pytest_cache/`, `.claude/settings.local.json`, `terraform.tfvars`, `backend.hcl`, `*.tfstate*`, `.terraform/`, `*.tfplan`.
 
 <br>
 
