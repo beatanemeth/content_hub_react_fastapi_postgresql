@@ -5,6 +5,7 @@ mock_provider "google" {
 
 variables {
   environment = "test"
+  image_tag   = "test-tag"
   project_id  = "test-project"
   region      = "europe-west1"
 }
