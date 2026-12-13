@@ -1,6 +1,6 @@
 # Notes: deployment to GCP
 
-This file is the build log of the GCP deployment: the files, the key settings and the one-off commands, in the order they were built. The design and the phases are in [evolution_roadmap_deployment_gcp.md](docs/claude/evolution_roadmap_deployment_gcp.md).
+This file is the build log of the GCP deployment: the files, the key settings and the one-off commands, in the order they were built. The design is in [cloud_architecture.md](docs/cloud_architecture.md) and [cloud_architecture_gcp.md](docs/cloud_architecture_gcp.md); the phases are in [evolution_roadmap_deployment_gcp.md](docs/claude/evolution_roadmap_deployment_gcp.md).
 
 <br>
 
@@ -14,7 +14,7 @@ This file is the build log of the GCP deployment: the files, the key settings an
 ## 1. Set-up for the cloud deployment
 
 - **For Claude:** the cloud engineer rules, the Terraform conventions and the permissions for the Terraform, TFLint and `gcloud` commands, in [.claude/](.claude/).
-- **The method and the plan:** [cloud_architecture.md](docs/claude/cloud_architecture.md) takes the local app to a cloud architecture; [evolution_roadmap_deployment_gcp.md](docs/claude/evolution_roadmap_deployment_gcp.md) applies it to GCP.
+- **The design and the plan:** [cloud_architecture.md](docs/cloud_architecture.md) takes the local app to a cloud architecture for every provider; [cloud_architecture_gcp.md](docs/cloud_architecture_gcp.md) applies it to GCP; [evolution_roadmap_deployment_gcp.md](docs/claude/evolution_roadmap_deployment_gcp.md) splits the work into phases.
 - **CI:** the workflow also runs on pushes to `feature/gcp-deployment`.
 
 <br>

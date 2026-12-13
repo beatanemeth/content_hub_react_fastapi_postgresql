@@ -1,6 +1,6 @@
-# From a local app to a cloud architecture
+# The Content Hub app: from the local app to a cloud architecture
 
-This document is the method for taking the local app to a cloud provider. Each step answers one question, and the answer of one step is the input of the next. The method does not depend on the provider; each provider plan (e.g. `evolution_roadmap_deployment_gcp.md`) applies it and names the services.
+This document is the cloud architecture of this app (React, FastAPI and PostgreSQL), true for every cloud provider in this repository. Each step answers one question, and the answer of one step is the input of the next. The design does not depend on the provider; each provider plan (e.g. [cloud_architecture_gcp.md](cloud_architecture_gcp.md)) applies it and names the services.
 
 | Step                                                             | Question                                              |
 | ---------------------------------------------------------------- | ----------------------------------------------------- |
@@ -107,7 +107,7 @@ Three boxes need a reason:
 
 - **One app runner, not two:** the browser must see one address. The simplest way is for FastAPI to serve the built React files as well. A separate file host with a router in front also works, but it means more parts to create, pay for and destroy.
 - **Image store:** the cloud cannot run files from a laptop. The app is packaged as a container image and stored where the app runner can fetch it.
-- **Local proxy:** the app is private, so each request must carry the maintainer's identity. A browser does not add it by itself. A proxy on the laptop adds it and serves the app at `http://localhost`. The provider's command-line tool usually offers one (GCP: [`gcloud run services proxy`](https://docs.cloud.google.com/run/docs/authenticating/developers)).
+- **Local proxy:** the app is private, so each request must carry the maintainer's identity. A browser does not add it by itself. A proxy on the laptop adds it and serves the app at `http://localhost`. The provider's command-line tool usually offers one; the provider plan names it.
 
 **How many containers?** Count the processes that must run in the cloud, not the containers that run locally.
 
@@ -133,7 +133,7 @@ The number of copies of that container is a separate question. The answer is one
 - **Who calls and on what:** both are known from the diagram. Choose the smallest scope: one secret rather than all of them.
 - **Which role:** a role belongs to a service, so it is named only after the choice in [4. A service for each part](#4-a-service-for-each-part). Some services grant their roles only on the whole account or project; the provider plan says where.
 
-**The app's identity:** the app calls the database and the secret store with an identity of its own (GCP: a service account; AWS: an IAM role). Without one, the provider often uses a broad default identity. A separate identity with only the roles of arrows 4 and 5 follows the principle of least privilege.
+**The app's identity:** the app calls the database and the secret store with an identity of its own; the provider plan names its kind. Without one, the provider often uses a broad default identity. A separate identity with only the roles of arrows 4 and 5 follows the principle of least privilege.
 
 **The cookie on `localhost`:** the mock login will set its cookie with the `Secure` attribute in the cloud. Browsers still accept that cookie through the proxy, because [the `https:` requirements are ignored when the `Secure` attribute is set by localhost](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#secure).
 
@@ -164,30 +164,31 @@ For each box of the diagram in [3. Generic parts and a diagram](#3-generic-parts
 
 _What must exist before what, and who creates it?_
 
-For each part, ask what must already exist before it can be created or used. Include the work that no service does. The rows are in the order of one run.
+Terraform [follows the references between resources](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on) by itself. The plan covers the rest: the work outside Terraform and the dependencies Terraform cannot see. The provider plan adds the resource names and the commands.
 
-| Part                        | Needs first                               | Created by                             |
-| --------------------------- | ----------------------------------------- | -------------------------------------- |
-| **Image store**             | Part A                                    | Terraform, alone: the first apply      |
-| **Image**                   | The image store                           | The maintainer: build and push         |
-| **App identity**            | Part A                                    | Terraform: the second apply            |
-| **Database, database user** | Part A                                    | Terraform: the second apply            |
-| **Secret** (`DATABASE_URL`) | The database and the user                 | Terraform: the second apply            |
-| **Permissions of the app**  | The identity, the database and the secret | Terraform: the second apply            |
-| **App runner**              | The image, the secret and the permissions | Terraform: the second apply            |
-| **Tables and data**         | The database and the user                 | The maintainer: `psql` through a proxy |
+| Part                                | Needs first                               | Created by                                                   |
+| ----------------------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| **Image store**                     | Part A                                    | Terraform                                                    |
+| **Image**                           | The image store                           | The maintainer: build and push                               |
+| **App identity, database and user** | Part A                                    | Terraform                                                    |
+| **Secret** (`DATABASE_URL`)         | The database and the user                 | Terraform                                                    |
+| **Permissions of the app**          | The identity, the database and the secret | Terraform                                                    |
+| **App runner**                      | The image, the secret and the permissions | Terraform                                                    |
+| **Tables and data**                 | The database and the user                 | The maintainer: `psql` through the provider's database proxy |
 
-After the table, the maintainer opens the app through the local proxy, checks it, and runs `terraform destroy`.
+**One run, in stages:**
 
-**Why two applies:** `terraform apply` creates everything in the code, and it does not wait for work outside Terraform. Without an image in the store, the app runner cannot start. The first apply therefore creates only the image store, with [`-target`](https://developer.hashicorp.com/terraform/cli/commands/plan); `-target` is meant for exceptional cases, and this is one.
+0. **Once, before the first run:** the app changes in [1. The starting point](#1-the-starting-point).
+1. **Part B:** Terraform, with the maintainer's image push in between.
+2. **Tables and data:** a managed database does not run `db/init/` by itself, so the maintainer runs it with `psql`. Until then, the routes that read the database answer with errors.
+3. **The check:** through the local proxy, log in, then create, update and delete a post.
+4. **Destroy:** `terraform destroy` removes Part B; Part A stays as it was.
 
-**Why the tables are loaded by hand:** the local PostgreSQL container runs the files in `db/init/` by itself when its volume is empty; a managed database does not. The maintainer runs them with `psql` through the provider's database proxy. The password comes from the secret store, so it never appears on the screen.
+**What the plan must cover:**
 
-**What Terraform cannot see.** The architect plans only these:
-
-- **References:** when one resource refers to another, Terraform [creates the other one first](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on). The order of the blocks and files does not matter.
-- **Work outside Terraform:** the push comes between the two applies, and the tables come after them. The app runner starts without the tables, because the app reads them only on a request; until they are loaded, the routes that read the database answer with errors.
-- **Hidden dependencies:** the app runner needs its permissions at start-up, but nothing in its configuration refers to them, so it needs [`depends_on`](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on). A new permission also takes time to take effect (GCP: [typically 2 minutes, sometimes 7 or more](https://docs.cloud.google.com/iam/docs/access-change-propagation)), and `depends_on` waits only for its creation. If the first start fails with a permission error, wait and run `terraform apply` again.
+- **The push:** Terraform does not wait for it, and the app runner cannot start without the image. Each provider plan chooses two applies (the image store first, with [`-target`](https://developer.hashicorp.com/terraform/cli/commands/plan), meant for exceptional cases) or a placeholder image that a second apply replaces. The image store stays in Part B, as decided in step 1.
+- **Hidden dependencies:** the app runner needs its permissions at start-up but does not refer to them, so it needs [`depends_on`](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on). A new permission also takes time to take effect; if the first start fails with a permission error, wait and apply again.
+- **The destroy:** deletion protection, an image store that must be empty first (on some providers) and the database user who owns the seeded tables can each stop it. The provider plan names the setting for each.
 
 <br>
 
@@ -195,33 +196,28 @@ After the table, the maintainer opens the app through the local proxy, checks it
 
 _How does the diagram become files, and which file comes first?_
 
-The folder layout, the names and the coding rules (e.g. additive permissions) are in [code_conventions_terraform.md](../../.claude/rules/code_conventions_terraform.md). This step only maps the diagram to files.
+The layout and the coding rules are in [code_conventions_terraform.md](../.claude/rules/code_conventions_terraform.md): one folder per provider, each with `envs/dev/` and the module. The provider plan names the files and their resource types.
 
-**The file list is the diagram, written as files.** Each part of the diagram ends in one of these places:
+| Part of the diagram                   | Ends in                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Each box of Part B                    | One file in the module, with the objects you would create one by one in the console                    |
+| The app identity, arrows 4 and 5      | One file for the identity and its permissions                                                          |
+| Arrows 2, 6 and 7, the access check   | A role in the module, a role the maintainer holds, or a provider default; the provider plan says which |
+| The values from Part A                | The variables of `envs/dev/` (e.g. the project or account, and the region)                             |
+| The push, the tables, the local proxy | The runbook                                                                                            |
+| Part A                                | Not in this code                                                                                       |
 
-| Part of the diagram                         | Ends in                                                   | How to find the content                                                                         |
-| ------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Each box of Part B                          | One file in the module                                    | List the objects you would create one by one in the console: instance, database, user           |
-| The app identity, arrows 4 and 5            | One file for the identity and its permissions             | The three answers per arrow in [3. Generic parts and a diagram](#3-generic-parts-and-a-diagram) |
-| Arrow 2                                     | A role granted in the module, or one the maintainer holds | The provider plan says which                                                                    |
-| Arrow 7                                     | A default on some providers, or a role                    | The provider plan says which                                                                    |
-| The access check                            | Nothing: a default of the app runner                      | Public access is simply not granted                                                             |
-| The image push, the tables, the local proxy | Work for the maintainer                                   | The runbook                                                                                     |
-| Part A                                      | Not in this code                                          | It exists already                                                                               |
+The provider's how-to page for a connection (e.g. "connect the app runner to the database") lists the same steps, so it shows a missing resource.
 
-**Check that no resource is missing:** the provider's how-to page for a connection, such as "connect the app runner to the database", lists the same steps.
+**The writing rounds** follow [5. The order](#5-the-order). Each round ends with a check, so an error can only come from the last few lines. Nothing is applied in the cloud until the real run.
 
-**The writing order follows [5. The order](#5-the-order), not the alphabet.** Each round ends with a check, so an error can only come from the last few lines. Nothing is applied in the cloud until the real run.
+1. **`envs/dev/`:** the versions, the state backend, the variables and the provider. `terraform init` succeeds; `plan` shows no changes.
+2. **The module skeleton and its call:** `terraform validate` passes.
+3. **The app identity:** small, free and needs only Part A, so it tests the set-up.
+4. **One box at a time,** then the app's permissions.
+5. **The app runner,** and the outputs of the module and the environment.
 
-| Round | Files                                                                        | Check                                                     |
-| ----- | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **1** | `envs/dev/`: the versions, the state backend, the variables, the provider    | `terraform init` succeeds; `terraform plan` shows nothing |
-| **2** | The module skeleton (versions, variables) and the module call in `envs/dev/` | `terraform validate` passes                               |
-| **3** | The app identity: small, free and needs only Part A, so it tests the set-up  | `terraform plan` shows 1 resource to add                  |
-| **4** | One box at a time, then the app's permissions                                | Each `terraform plan` count grows by the expected number  |
-| **5** | The app runner, and the outputs of the module and the environment            | `terraform plan` shows the complete Part B                |
-
-The variables, the outputs and the mocked tests grow with each round; they are not written in advance.
+From round 3, `terraform plan` adds only the resources of the round. The variables, the outputs and the mocked tests grow with each round. The provider's roadmap lists the rounds with their files.
 
 <br>
 
@@ -232,6 +228,6 @@ Each provider plan applies this method and writes down its answers:
 - **Part A:** what exists, who created it and what is missing (e.g. a service to enable).
 - **The services:** one row per box of the diagram, with the answers to the questions in [4. A service for each part](#4-a-service-for-each-part).
 - **The arrows:** one row per arrow, with the caller, the scope and the role.
-- **The order of one run:** the table in [5. The order](#5-the-order), with the provider's commands.
-- **The files:** one row per module file, with its resource types, and the writing rounds with the expected `plan` counts.
+- **The order of one run:** the stages in [5. The order](#5-the-order), with the answer for the push, the provider's commands and its permission delay.
+- **The files:** one row per module file, with its resource types. The writing rounds go in the provider's roadmap.
 - **The cost:** the free tier limits and the price of one run, checked on the provider's own pages.
