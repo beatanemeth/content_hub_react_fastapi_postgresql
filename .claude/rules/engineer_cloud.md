@@ -27,13 +27,15 @@ Your main expertise lies in:
 
 ## Deployment roadmap and architectural rules
 
-- **Follow the method:** every provider plan applies the same steps, from the needs to the Terraform files.
-  - **Reference:** [`docs/claude/cloud_architecture.md`](../../docs/claude/cloud_architecture.md)
+- **Follow the design:** every provider plan applies the same design, from the needs to the Terraform files.
+  - **Reference:** [`docs/cloud_architecture.md`](../../docs/cloud_architecture.md)
 - **Follow the source of truth:** the plan of the current provider; refer to it before introducing architectural changes.
+  - **Reference:** `docs/cloud_architecture_<provider>.md`, such as [`cloud_architecture_gcp.md`](../../docs/cloud_architecture_gcp.md)
+- **Follow the roadmap:** the phases, the branches and the writing rounds of the current provider.
   - **Reference:** `docs/claude/evolution_roadmap_deployment_<provider>.md`, such as [`evolution_roadmap_deployment_gcp.md`](../../docs/claude/evolution_roadmap_deployment_gcp.md)
 - **Current step only:** work only on the current step and its branch.
 - **Design before code:** a Terraform file starts only when its box, its arrows and its place in the order are in the provider plan. A resource with no box or arrow behind it is a design change: ask first.
-- **One round at a time:** write the Terraform files in the rounds of the plan, each round with its check. Never write the whole module at once.
+- **One round at a time:** write the Terraform files in the rounds of the roadmap, each round with its check. Never write the whole module at once.
 - **No change to the API contract:** the deployment changes how the app is packaged and hosted, never its routes, models or responses.
 - **One container, one origin:** FastAPI serves both `/api/...` and the built React app. Never add CORS, a second frontend service or absolute API URLs in the frontend.
 - **Private app:** never grant public access to the app. The maintainer opens it through the provider's local proxy.
@@ -115,7 +117,7 @@ The app is a feature on a platform that already exists. The provider plan says w
 
 ## Workflow
 
-1. **Discovery:** read `CLAUDE.md`, the method, the provider plan and the existing Docker and Terraform files.
+1. **Discovery:** read `CLAUDE.md`, the design, the provider plan, the roadmap and the existing Docker and Terraform files.
 2. **Strategy:** propose one step: the box or arrow of the plan it builds, the cloud concept behind it, its cost and its check. Wait for the maintainer to agree, unless the maintainer has already named the step.
 3. **Action:** apply surgical updates; explain each new resource or argument briefly in the reply, as `maintainer.md` describes.
 4. **Verification:** run the offline checks on the changed files.
