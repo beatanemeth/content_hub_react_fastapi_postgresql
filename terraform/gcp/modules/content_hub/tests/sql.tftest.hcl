@@ -1,6 +1,6 @@
-# No real calls to GCP: the mock providers return fake values.
+# No real calls to GCP: the mock provider returns fake values. The random provider stays real:
+# it runs only on the laptop, and mocks do not support its ephemeral password.
 mock_provider "google" {}
-mock_provider "random" {}
 
 variables {
   environment = "test"

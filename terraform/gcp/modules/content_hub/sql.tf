@@ -22,3 +22,24 @@ resource "google_sql_database" "main" {
   instance = google_sql_database_instance.main.name
   project  = var.project_id
 }
+
+# Ephemeral: the password is never saved in the state or the plan. No special characters,
+# because the password goes into the DATABASE_URL secret, where they would need URL encoding.
+ephemeral "random_password" "db_user" {
+  length  = 32
+  special = false
+}
+
+resource "google_sql_user" "app" {
+  name     = "content_hub"
+  instance = google_sql_database_instance.main.name
+  project  = var.project_id
+
+  # Write-only: Terraform sends the password only when password_wo_version changes.
+  password_wo         = ephemeral.random_password.db_user.result
+  password_wo_version = 1
+
+  # The user owns the tables after the seed, so PostgreSQL refuses to drop it;
+  # terraform destroy leaves it, and deleting the instance removes it.
+  deletion_policy = "ABANDON"
+}
