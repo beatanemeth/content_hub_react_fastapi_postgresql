@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7
     environment:
       # Values come from .env; ":?" stops Compose with a clear error when one is missing.
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
@@ -16,6 +16,23 @@ services:
       - ./db/init:/docker-entrypoint-initdb.d:ro
       # The CSV files that 02-seed.sql loads with psql's \copy.
       - ./db/seed:/seed:ro
+    healthcheck:
+      # TCP, not the socket: during the init scripts, the server listens on the socket only.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 2s
+      retries: 15
+
+  app:
+    build: .
+    environment:
+      # The same values as postgres; the host is the service name "postgres", not localhost.
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      # The app opens its connection pool at start-up, so the database must be ready first.
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
