@@ -14,7 +14,7 @@ services:
       - postgres_data:/var/lib/postgresql
       # The image runs the *.sql files here in name order, only when the volume is empty.
       - ./db/init:/docker-entrypoint-initdb.d:ro
-      # The CSV files that 02-seed.sql loads with COPY.
+      # The CSV files that 02-seed.sql loads with psql's \copy.
       - ./db/seed:/seed:ro
 
 volumes:
