@@ -25,28 +25,29 @@ Commit messages and pull request titles follow [Conventional Commits](https://gi
 
 ### Types
 
-| Type       | Use for                                                   |
-| ---------- | --------------------------------------------------------- |
-| `feat`     | A new capability: routes, Pydantic models, dependencies   |
-| `fix`      | A bug fix in a previously added feature                   |
-| `refactor` | Restructuring without a behaviour change                  |
-| `perf`     | A refactor that improves performance                      |
-| `style`    | Formatting only (for example, Ruff format)                |
-| `test`     | Adding or correcting tests                                |
-| `docs`     | Documentation only                                        |
-| `build`    | Dependencies and versions: `pyproject.toml`, `uv.lock`    |
-| `ops`      | CI workflows, linter, formatter and type-checker settings |
-| `chore`    | Maintenance: `.gitignore`, housekeeping                   |
+| Type       | Use for                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `feat`     | A new capability: routes, Pydantic models, dependencies                                                                     |
+| `fix`      | A bug fix in a previously added feature                                                                                     |
+| `refactor` | Restructuring without a behaviour change                                                                                    |
+| `perf`     | A refactor that improves performance                                                                                        |
+| `style`    | Formatting only (for example, Ruff format)                                                                                  |
+| `test`     | Adding or correcting tests                                                                                                  |
+| `docs`     | Documentation only                                                                                                          |
+| `build`    | Dependencies and versions: `pyproject.toml`, `uv.lock`                                                                      |
+| `ops`      | CI workflows, linter, formatter and type-checker settings; the Terraform code in `terraform/`, with its tests and lock file |
+| `chore`    | Maintenance: `.gitignore`, housekeeping                                                                                     |
 
 ### Scopes
 
 Optional. Use the scope of the top-level folder the commit changes.
 
-| Scope      | Covers                  |
-| ---------- | ----------------------- |
-| `backend`  | `backend/`              |
-| `frontend` | `frontend/`             |
-| `claude`   | `CLAUDE.md`, `.claude/` |
+| Scope       | Covers                  |
+| ----------- | ----------------------- |
+| `backend`   | `backend/`              |
+| `frontend`  | `frontend/`             |
+| `claude`    | `CLAUDE.md`, `.claude/` |
+| `terraform` | `terraform/`            |
 
 Never use an issue number as a scope.
 
@@ -56,7 +57,7 @@ Use `/commit`. For a commit by hand:
 
 - **Stage by path:** name each file or folder. Never `git add .`, `git add -A` or `git commit -a`.
 - **One logical change per commit:** if the changes have different types or scopes, give one pair of commands per group.
-- **Never stage:** `.env` files, `brainstorming/`, `.venv/`, `__pycache__/`, `.ruff_cache/`, `.pytest_cache/`, `.claude/settings.local.json`.
+- **Never stage:** `.env` files, `brainstorming/`, `.venv/`, `__pycache__/`, `.ruff_cache/`, `.pytest_cache/`, `.claude/settings.local.json`, `terraform.tfvars`, `backend.hcl`, `*.tfstate*`, `.terraform/`, `*.tfplan`.
 
 <br>
 
@@ -82,7 +83,19 @@ Use `/commit`. For a commit by hand:
 
 ### Description
 
-- **Keep it concise:** what changed and why, one bullet per change or reason; no headings, nothing the code or commit history already says.
+- **Keep it short:** at most four bullets, one line each. One bullet per group of related commits, not per commit; add a reason only when it is not obvious.
+- **Leave the details out:** no headings, commands, settings or file lists; the commits and the files hold them.
 - **Link related pull requests:** include their full URLs, if there are any.
 - **Reference issues at the end:** `Closes #<number>` when the pull request resolves a GitHub issue (or `Refs #<number>` when it does not). Without an issue, leave this out.
 - **Attribution:** keep the "🤖 Generated with Claude Code" line.
+
+For example, for a branch of seven commits:
+
+```markdown
+- Add the cloud engineer rules, the Terraform conventions and the Terraform, TFLint and `gcloud` permissions for Claude.
+- Add the cloud architecture method and the GCP deployment roadmap.
+- Start `NOTES_DEPLOYMENT_GCP.md`, and describe the deployment in `CLAUDE.md`.
+- Run CI on pushes to `feature/gcp-deployment`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
