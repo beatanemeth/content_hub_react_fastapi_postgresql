@@ -1,10 +1,10 @@
 @baseUrl = http://localhost:8000/api
 
-// The database: docker compose up -d, in the project root.
+// The database: docker compose up -d postgres, in the project root.
 // The server: uv run fastapi dev app/main.py, in backend/.
 //
 // The posts live in PostgreSQL, so what these requests change stays after a server restart.
-// To start again from the seed data: docker compose down -v, then docker compose up -d.
+// To start again from the seed data: docker compose down -v, then docker compose up -d postgres.
 //
 // REST Client keeps cookies between requests (rest-client.rememberCookiesForSubsequentRequests, on by default).
 // So after "Sign in", the requests below it are signed in, until "Sign out".

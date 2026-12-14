@@ -1,0 +1,114 @@
+Unable to find image 'postgres:18.7' locally
+18.7: Pulling from library/postgres
+40748add9f4f: Already exists
+8e4857f35fce: Pulling fs layer
+0f12a37b90bb: Pulling fs layer
+c1436cf65049: Pulling fs layer
+a1361b767ece: Pulling fs layer
+84a852dae169: Pulling fs layer
+7fe3468bf416: Pulling fs layer
+0afa8bd0fe3a: Pulling fs layer
+edf2405c6afe: Pulling fs layer
+1c59edd7eb40: Pulling fs layer
+61061a425fb0: Pulling fs layer
+7cb67b3b537a: Pulling fs layer
+7fe3468bf416: Waiting
+1c59edd7eb40: Waiting
+61061a425fb0: Waiting
+7cb67b3b537a: Waiting
+0afa8bd0fe3a: Waiting
+edf2405c6afe: Waiting
+a1361b767ece: Waiting
+84a852dae169: Waiting
+8e4857f35fce: Verifying Checksum
+8e4857f35fce: Download complete
+8e4857f35fce: Pull complete
+c1436cf65049: Download complete
+a1361b767ece: Verifying Checksum
+a1361b767ece: Download complete
+0f12a37b90bb: Verifying Checksum
+0f12a37b90bb: Download complete
+84a852dae169: Verifying Checksum
+84a852dae169: Download complete
+7fe3468bf416: Verifying Checksum
+7fe3468bf416: Download complete
+0afa8bd0fe3a: Verifying Checksum
+0afa8bd0fe3a: Download complete
+0f12a37b90bb: Pull complete
+c1436cf65049: Pull complete
+1c59edd7eb40: Download complete
+61061a425fb0: Verifying Checksum
+61061a425fb0: Download complete
+7cb67b3b537a: Verifying Checksum
+7cb67b3b537a: Download complete
+a1361b767ece: Pull complete
+84a852dae169: Pull complete
+7fe3468bf416: Pull complete
+0afa8bd0fe3a: Pull complete
+edf2405c6afe: Verifying Checksum
+edf2405c6afe: Download complete
+edf2405c6afe: Pull complete
+1c59edd7eb40: Pull complete
+61061a425fb0: Pull complete
+7cb67b3b537a: Pull complete
+Digest: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+Status: Downloaded newer image for postgres:18.7
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 18
+COPY 6
+COPY 8
+COPY 6
+COPY 17
+COPY 9
+COPY 7
+COPY 13
+COPY 16
+COPY 53
+COPY 16
+COPY 21
+ setval 
+--------
+     18
+(1 row)
+
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+      8
+(1 row)
+
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     17
+(1 row)
+
+ setval 
+--------
+     13
+(1 row)
+
+ setval 
+--------
+     16
+(1 row)
+

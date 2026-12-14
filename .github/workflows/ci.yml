@@ -4,7 +4,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: ['main']
+    branches: ['main', 'feature/gcp-deployment']
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -81,3 +81,46 @@ jobs:
       # tsc -b checks the types first, then Vite builds the app; a failure in either stops the job
       - name: Type-check and build (tsc, Vite)
         run: npm run build
+
+  # The offline Terraform checks: nothing reaches GCP, so the job needs no credentials
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The wrapper only exposes outputs to later steps; the plain binary is enough here
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '~1.16.0'
+          terraform_wrapper: false
+
+      - name: Check formatting (terraform fmt)
+        run: terraform fmt -check -recursive terraform
+
+      # -backend=false: downloads the providers and the module, without the state bucket
+      - name: Validate the dev environment
+        run: |
+          terraform -chdir=terraform/gcp/envs/dev init -backend=false
+          terraform -chdir=terraform/gcp/envs/dev validate
+
+      # The tests use mock providers, so they create nothing
+      - name: Test the module (terraform test)
+        run: |
+          terraform -chdir=terraform/gcp/modules/content_hub init -backend=false
+          terraform -chdir=terraform/gcp/modules/content_hub test
+
+      # cache: keeps the plugins pinned in .tflint.hcl between runs
+      - uses: terraform-linters/setup-tflint@v6
+        with:
+          tflint_version: v0.66.0
+          cache: true
+
+      # The config by full path: a relative path would be looked up in each folder
+      - name: Lint (TFLint)
+        run: |
+          tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+          tflint --recursive --config "$GITHUB_WORKSPACE/.tflint.hcl"
+        env:
+          # Avoids GitHub's rate limit when tflint --init downloads the plugins
+          GITHUB_TOKEN: ${{ github.token }}

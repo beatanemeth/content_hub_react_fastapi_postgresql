@@ -172,7 +172,7 @@ docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -
 - **One volume per project:** Compose names the volume after the folder (`content_hub_react_fastapi_postgresql_postgres_data`), so this database is separate from the reference repository's.
 - **Service and volume names:** `postgres` and `postgres_data`, not `db` and `pgdata` as in the reference, so that `db` names only the folder of the SQL and CSV files.
 
-![Database schema](docs/assets/db-schema.png)
+![Database schema](docs/assets/db_schema.png)
 
 <br>
 
