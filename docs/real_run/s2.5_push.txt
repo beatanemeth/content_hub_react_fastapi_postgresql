@@ -1,0 +1,42 @@
++ docker push europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub:08a7d10
+The push refers to repository [europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub]
+40748add9f4f: Waiting
++ docker push europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub:08a7d10
+The push refers to repository [europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub]
+40748add9f4f: Waiting
+40748add9f4f: Waiting
++ docker push europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub:08a7d10
+The push refers to repository [europe-west1-docker.pkg.dev/<project-id>/content-hub-dev-app/content-hub]
+6981a50cec06: Preparing
+214bf57aea23: Preparing
+8797ba3c093f: Preparing
+ff40c849a52c: Preparing
+83b1c96e20ff: Preparing
+d360ac888a5b: Preparing
+23313b4575a5: Preparing
+3223e9c67581: Preparing
+1d5b23e30cf6: Preparing
+8bea222313c7: Preparing
+54ae9782e24f: Preparing
+3223e9c67581: Waiting
+1d5b23e30cf6: Waiting
+8bea222313c7: Waiting
+54ae9782e24f: Waiting
+ff40c849a52c: Waiting
+d360ac888a5b: Waiting
+83b1c96e20ff: Waiting
+23313b4575a5: Waiting
+214bf57aea23: Waiting
+8797ba3c093f: Waiting
+6981a50cec06: Pushed
+214bf57aea23: Pushed
+8797ba3c093f: Pushed
+ff40c849a52c: Pushed
+83b1c96e20ff: Pushed
+d360ac888a5b: Pushed
+23313b4575a5: Pushed
+3223e9c67581: Pushed
+1d5b23e30cf6: Pushed
+8bea222313c7: Pushed
+54ae9782e24f: Pushed
+08a7d10: digest: sha256:103d96b7f7eb2b4bca6add847948fca1667ccae213374abff2f32ef78cc37288 size: 2623

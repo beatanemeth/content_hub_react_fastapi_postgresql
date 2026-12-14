@@ -12,6 +12,30 @@ A learning project to practise **FastAPI**, **Python**, **PostgreSQL** and REST 
 
 <br>
 
+## Evolution roadmap
+
+Each version is built in phases: see the [backend roadmap](docs/claude/evolution_roadmap_backend.md), the [frontend roadmap](docs/claude/evolution_roadmap_frontend.md) and the [deployment roadmap GCP](docs/claude/evolution_roadmap_deployment_gcp.md).
+
+- **v0.1.0:** API endpoint development with in-memory storage, tested through the REST Client extension in VS Code (`blog.http`). [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.1.0)
+- **v0.2.0:** PostgreSQL integration. [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.2.0)
+- **v0.3.0:** simple frontend with React. [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.3.0)
+- **v0.4.0:** Terraform deployment to GCP. [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.4.0)
+
+`blog.http` holds the manual requests; each tag holds the copy that matches its API. To test a version with its `blog.http`:
+
+1. `docker compose down -v`, so that the version starts from its own seed data.
+2. `git checkout <tag>`.
+3. Start the database and the server as in the table. The server command is always `uv run fastapi dev app/main.py`.
+
+| Version | Database, in the project root   | Server, started in |
+| ------- | ------------------------------- | ------------------ |
+| v0.1.0  | None: the posts are in memory   | The project root   |
+| v0.2.0  | `docker compose up -d`          | The project root   |
+| v0.3.0  | `docker compose up -d`          | `backend/`         |
+| v0.4.0  | `docker compose up -d postgres` | `backend/`         |
+
+<br>
+
 ## Architecture
 
 ![Architecture: frontend, API and database](docs/assets/architecture.png)
@@ -46,7 +70,7 @@ In the project root:
 
 ```bash
 cp .env.example .env             # then set real values in .env
-docker compose up -d             # starts PostgreSQL and loads the seed data
+docker compose up -d postgres    # starts PostgreSQL and loads the seed data
 ```
 
 In `backend/`:
@@ -60,7 +84,7 @@ Keep the server running while you test the endpoints:
 
 - **Swagger UI:** `http://localhost:8000/docs`
 - **Requests:** `blog.http` holds the requests for the endpoints; run them from top to bottom with the VS Code REST Client extension.
-- **Reset the data:** the posts stay in the `postgres_data` volume across restarts. `docker compose down -v`, then `docker compose up -d`, starts again from the seed data.
+- **Reset the data:** the posts stay in the `postgres_data` volume across restarts. `docker compose down -v`, then `docker compose up -d postgres`, starts again from the seed data.
 
 <br>
 
@@ -93,6 +117,30 @@ Reading is public. Adding, editing and deleting a post need a mock session cooki
 - **Staff members:** `person_id` 1 to 4 are staff in the seed data. The logged-in person becomes the author of a new post. Any other id gives `401 Unknown staff member`.
 - **Logged out after a restart:** the sessions live in the server's memory. `fastapi dev` restarts the server on every saved backend file, so log in again after a change. `uv run fastapi run app/main.py` starts the server without auto-reload.
 - **Log out:** run **POST /api/mock-logout** in the same way (`204`).
+
+<br>
+
+## Run the app as one container
+
+The same image as on GCP: the React build and the API on one port. In the project root:
+
+```bash
+docker compose up -d   # builds the image, starts PostgreSQL, then the app
+```
+
+- **App:** `http://localhost:8080`; the Swagger UI at `http://localhost:8080/docs`.
+- **Log in:** as in [Log in to write posts](#log-in-to-write-posts), at `http://localhost:8080/docs`, then go back to `http://localhost:8080/blog`.
+- **After a code change:** `docker compose up -d --build` builds the image again.
+
+<br>
+
+## Run the app on GCP
+
+Terraform in `terraform/gcp/` creates the app on Cloud Run, with its database on Cloud SQL.
+
+- **Steps:** [runbook_gcp.md](docs/runbook_gcp.md), from the logins to `terraform destroy`; the reasons are in [info_runbook_gcp.md](docs/notes/info_runbook_gcp.md).
+- **Access:** the service requires authentication. `gcloud run services proxy` serves it on `http://localhost:8080`, for the browser and `curl`; log in as in the container above.
+- **A real run:** the records and screenshots are in [docs/real_run/](docs/real_run/README.md).
 
 <br>
 

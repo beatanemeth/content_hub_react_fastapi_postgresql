@@ -9,6 +9,7 @@ This file is the build log of the GCP deployment: the files, the key settings an
 1. [Set-up for the cloud deployment](#1-set-up-for-the-cloud-deployment)
 2. [The app as one image](#2-the-app-as-one-image)
 3. [The infrastructure as Terraform code](#3-the-infrastructure-as-terraform-code)
+4. [The real run](#4-the-real-run)
 
 <br>
 
@@ -37,3 +38,10 @@ This file is the build log of the GCP deployment: the files, the key settings an
 - **The module:** [modules/content_hub/](terraform/gcp/modules/content_hub/) builds every cloud name from `content-hub-<env>` and creates 11 resources: the app's service account, the image registry, Cloud SQL (`db-f1-micro`) with its database and user, the `DATABASE_URL` secret, the two grants and the Cloud Run service.
 - **No password in the state:** an ephemeral `random_password` goes write-only into the user and the secret.
 - **Tests and CI:** a mocked test per file; a `terraform` job runs `fmt`, `validate`, `test` and TFLint, without GCP credentials. `terraform plan`: 11 to add.
+
+<br>
+
+## 4. The real run
+
+- **The runbook:** [runbook_gcp.md](docs/runbook_gcp.md) holds the commands of one run, from the logins to `destroy`; [info_runbook_gcp.md](docs/notes/info_runbook_gcp.md) gives the reasons, under the same step numbers.
+- **The records:** the cleaned copies are in [docs/real_run/](docs/real_run/), with a [README](docs/real_run/README.md) that lists each file, what it shows and its command.

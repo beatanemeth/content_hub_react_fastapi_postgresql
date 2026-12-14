@@ -1,0 +1,21 @@
++ terraform -chdir=terraform/gcp/envs/dev plan -no-color
+module.content_hub.ephemeral.random_password.db_user: Opening...
+module.content_hub.random_id.instance_suffix: Refreshing state... [id=MLF7rw]
+module.content_hub.google_service_account.app: Refreshing state... [id=projects/<project-id>/serviceAccounts/content-hub-dev-app@<project-id>.iam.gserviceaccount.com]
+module.content_hub.google_secret_manager_secret.database_url: Refreshing state... [id=projects/<project-id>/secrets/content-hub-dev-database-url]
+module.content_hub.google_artifact_registry_repository.app: Refreshing state... [id=projects/<project-id>/locations/europe-west1/repositories/content-hub-dev-app]
+module.content_hub.ephemeral.random_password.db_user: Opening complete after 0s
+module.content_hub.google_sql_database_instance.main: Refreshing state... [id=content-hub-dev-db-30b17baf]
+module.content_hub.google_sql_database.main: Refreshing state... [id=projects/<project-id>/instances/content-hub-dev-db-30b17baf/databases/content_hub]
+module.content_hub.google_sql_user.app: Refreshing state... [id=content_hub//content-hub-dev-db-30b17baf]
+module.content_hub.google_secret_manager_secret_version.database_url: Refreshing state... [id=projects/<project-number>/secrets/content-hub-dev-database-url/versions/1]
+module.content_hub.google_project_iam_member.app_sql_client: Refreshing state... [id=<project-id>/roles/cloudsql.client/serviceAccount:content-hub-dev-app@<project-id>.iam.gserviceaccount.com]
+module.content_hub.google_secret_manager_secret_iam_member.app_database_url: Refreshing state... [id=projects/<project-id>/secrets/content-hub-dev-database-url/roles/secretmanager.secretAccessor/serviceAccount:content-hub-dev-app@<project-id>.iam.gserviceaccount.com]
+module.content_hub.google_cloud_run_v2_service.app: Refreshing state... [id=projects/<project-id>/locations/europe-west1/services/content-hub-dev-app]
+module.content_hub.ephemeral.random_password.db_user: Closing...
+module.content_hub.ephemeral.random_password.db_user: Closing complete after 0s
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
