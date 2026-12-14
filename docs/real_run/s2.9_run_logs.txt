@@ -1,0 +1,31 @@
++ gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="content-hub-dev-app" AND timestamp>="2026-12-14T00:00:00Z"' --project=<project-id> --limit=30 '--format=value(timestamp, textPayload)'
+2026-12-14T10:13:58.181769Z	INFO:     169.254.169.126:21456 - "GET /docs HTTP/1.1" 200 OK
+2026-12-14T10:13:58.097586Z	Default STARTUP TCP probe succeeded after 1 attempt for container "content-hub-1" on port 8080.
+2026-12-14T10:13:58.097075Z	INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-12-14T10:13:58.090954Z	INFO:     Application startup complete.
+2026-12-14T10:13:57.764593Z	INFO:     Waiting for application startup.
+2026-12-14T10:13:57.764509Z	INFO:     Started server process [1]
+2026-12-14T10:13:57.492154Z	 
+2026-12-14T10:13:57.491928Z	  Logs:
+2026-12-14T10:13:57.491547Z	 
+2026-12-14T10:13:57.491364Z	    Documentation at http://0.0.0.0:8080/docs
+2026-12-14T10:13:57.490836Z	 🌐 Server started at http://0.0.0.0:8080
+2026-12-14T10:13:57.490243Z	 
+2026-12-14T10:13:57.490015Z	 🐍 Using import string: app.main:app
+2026-12-14T10:13:57.489217Z	 
+2026-12-14T10:13:56.826401Z	 ⚡️ Starting FastAPI in production mode
+2026-12-14T10:13:50.710782Z	Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.
+2026-12-14T10:13:50.685208Z	
+2026-12-14T10:13:49.735834Z	The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. Empty Authorization header value. Read more at https://cloud.google.com/run/docs/securing/authenticating Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#unauthorized-client
+2026-12-14T10:13:10.403569Z	The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. Empty Authorization header value. Read more at https://cloud.google.com/run/docs/securing/authenticating Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#unauthorized-client
+2026-12-14T10:13:09.953142Z	The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. Empty Authorization header value. Read more at https://cloud.google.com/run/docs/securing/authenticating Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#unauthorized-client
+2026-12-14T10:07:45.853828Z	INFO:     Finished server process [1]
+2026-12-14T10:07:45.853728Z	INFO:     Application shutdown complete.
+2026-12-14T10:07:45.818621Z	INFO:     Waiting for application shutdown.
+2026-12-14T10:07:45.717137Z	INFO:     Shutting down
+2026-12-14T09:52:43.763615Z	
+2026-12-14T09:52:42.389839Z	
+2026-12-14T09:52:42.309435Z	Default STARTUP TCP probe succeeded after 1 attempt for container "content-hub-1" on port 8080.
+2026-12-14T09:52:42.308733Z	INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-12-14T09:52:42.297366Z	INFO:     Application startup complete.
+2026-12-14T09:52:38.180011Z	INFO:     Waiting for application startup.
