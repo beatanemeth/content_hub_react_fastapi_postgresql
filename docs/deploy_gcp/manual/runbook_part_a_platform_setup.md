@@ -197,6 +197,8 @@ Part B reads Part A's values from two git-ignored files in `terraform/gcp/envs/d
 
 Next: [the deployment of the app](runbook_part_b_deployment.md).
 
+The deployment from GitHub Actions does not use these two files. It continues with [its own platform set-up](../github_actions/runbook_part_a_platform_setup.md#2-create-the-access).
+
 <br>
 
 ## 4. Remove Part A

@@ -148,6 +148,43 @@ You (laptop) ──6──> [ Artifact Registry ] ──7──> [ Cloud Run ]
 
 <br>
 
+## Deployment from GitHub Actions
+
+The app and its arrows stay the same. Only the caller changes: a workflow run on GitHub does what the maintainer does on the laptop, with the [runbooks in github_actions/](deploy_gcp/github_actions/runbook_part_b_deployment.md).
+
+```text
+Workflow run ──8──> [ Deployer (service account) ] ──6──> [ Artifact Registry ] ──7──> [ Cloud Run ]
+                                 │
+                                 9
+                                 v
+                    [ Every resource of Part B, the state bucket ]
+```
+
+| Arrow | Who calls?        | On what?                                 | Which role?                                                                  |
+| ----- | ----------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| **2** | The deployer      | The Cloud Run service, in the checks     | `roles/run.admin`; the browser checks still use the maintainer's own role    |
+| **6** | The deployer      | The Artifact Registry repository         | `roles/artifactregistry.admin`                                               |
+| **8** | This repository's workflow runs | The deployer               | `roles/iam.workloadIdentityUser`, through Workload Identity Federation: no key |
+| **9** | The deployer      | Part B's resources and the state bucket  | The table below, not `Owner`                                                 |
+
+| Role of the deployer                      | Needed for                                                      |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| `roles/artifactregistry.admin`            | The registry and the image push                                 |
+| `roles/cloudsql.admin`                    | The instance, the database, the user and the Auth Proxy         |
+| `roles/secretmanager.admin`               | The secret, its one grant and its value for the seed            |
+| `roles/run.admin`                         | The service and the checks that call it                         |
+| `roles/iam.serviceAccountAdmin`           | The app's service account                                       |
+| `roles/iam.serviceAccountUser`            | Running Cloud Run as the app's service account                  |
+| `roles/resourcemanager.projectIamAdmin`   | Arrow 4's grant; a condition allows only `roles/cloudsql.client` |
+| `roles/logging.viewer`                    | The app's logs after a failed run                               |
+| `roles/serviceusage.serviceUsageConsumer` | Calling the project's APIs                                      |
+| `roles/storage.objectAdmin`               | The Terraform state, on the state bucket only                   |
+
+- **The access belongs to Part A:** the deployer outlives every run, and Part B cannot create the identity that deploys it. A script creates it once, with two more APIs (`iamcredentials` and `sts`); see the [platform set-up](deploy_gcp/github_actions/runbook_part_a_platform_setup.md#2-create-the-access).
+- **An accepted risk:** most of these roles cover the whole project. This is acceptable for one maintainer and a demo; a team would use a separate project.
+
+<br>
+
 ## The order of one run
 
 The stages are those in [5. The order](cloud_architecture.md#5-the-order); the app changes of stage 0 are done before the first run.
@@ -160,6 +197,8 @@ The stages are those in [5. The order](cloud_architecture.md#5-the-order); the a
 | 2     | The maintainer | The tables and the data  | `cloud-sql-proxy`, then `psql -f` for `01-schema.sql` and `02-seed.sql`              |
 | 3     | The maintainer | Open and check the app   | `gcloud run services proxy`, then the browser and `curl`                             |
 | 4     | Terraform      | Remove Part B            | `terraform destroy`                                                                  |
+
+**From GitHub Actions:** the Deploy workflow runs stages 1 and 2 and the API checks of stage 3, the maintainer does the browser checks, and the Destroy workflow runs stage 4.
 
 - **The push, two applies:** the first apply creates only the registry, and the second the rest of Part B. Cloud Run is then created once, with the real image, instead of starting with a placeholder and changing afterwards.
 - **The image tag:** the short commit hash of `feature/gcp-deployment`, passed as `image_tag`.

@@ -25,13 +25,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | `docker-compose.yaml`     | The PostgreSQL container (service `postgres`)                                            |
 | `Dockerfile`              | The one image: the React build and the FastAPI app, on port 8080                         |
 | `terraform/gcp/`          | The Terraform code: the module `modules/content_hub/` and the environment `envs/dev/`    |
+| `.github/workflows/`      | The CI checks, and the Deploy and Destroy workflows for GCP, started by hand             |
 | `bootstrap/`              | The script that creates the GCP access for GitHub Actions; run once, by hand             |
 | `.env.example`            | The variable names for Compose and the app (`DATABASE_URL`)                              |
 | `blog.http`               | Manual requests for every endpoint (REST Client)                                         |
 | `NOTES.md`                | The build log of the app                                                                 |
 | `README.md`               | The description of the repository for its readers                                        |
 | `docs/notes/`             | The notes behind the design choices, linked from the API contract                        |
-| `docs/deploy_gcp/`        | The GCP runbooks (Part A, Part B) and the reasons behind their steps, in `manual/`       |
+| `docs/deploy_gcp/`        | The GCP runbooks (Part A, Part B), in `manual/` (with the reasons) and `github_actions/` |
 | `docs/real_run_gcp/`      | The cleaned records and screenshots of the real GCP run, in `manual/`                    |
 | `docs/claude/`            | Reference docs for Claude, linked from the rules                                         |
 | `.build/`                 | The raw records of a run, with the project ID; git-ignored                               |
