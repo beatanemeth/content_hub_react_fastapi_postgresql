@@ -5,7 +5,7 @@
 - **Part A:** this run used a project that already had Part A; only the APIs `sqladmin` and `secretmanager` were added. The [platform set-up runbook](../../deploy_gcp/manual/runbook_part_a_platform_setup.md) also describes the start from scratch, which has no records.
 - **Order:** the prefix is the runbook step (`s2.6` = part 2, step 6).
 - **Commands:** as in the runbook, from the repository root, in the first terminal. They write the records into the git-ignored `.build/real-run/`.
-- **Placeholders:** in the commands, as in the runbook, `YOUR_IMAGE_TAG` and `YOUR_DATE` stand for your own values. In the terminal output (the `.txt` files), `<project-id>`, `<project-number>`, `<service-url>` and `<email>` replace the real values.
+- **Placeholders:** in the commands, as in the runbook, `YOUR_IMAGE_TAG` and `YOUR_DATE` stand for your own values. In the terminal output (the `.txt` files), `<project-id>`, `<project-number>`, `<service-url>`, `<etag>` and `<email>` replace the real values.
 - **Screenshots:** in [snapshots/](snapshots/); grey boxes cover the private values.
 - **Never recorded:** step 3.2 and the token of step 2.8, because they hold a secret.
 

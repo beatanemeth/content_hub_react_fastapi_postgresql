@@ -80,7 +80,7 @@ Terraform will perform the following actions:
       - effective_labels        = {
           - "goog-terraform-provisioned" = "true"
         } -> null
-      - etag                    = "\"CNn4_tgGENDrsMEC/cHJvamVjdHMvY29udGVudC1kZW1vLWJuLTAxL2xvY2F0aW9ucy9ldXJvcGUtd2VzdDEvc2VydmljZXMvY29udGVudC1odWItZGV2LWFwcA\"" -> null
+      - etag                    = "<etag>" -> null
       - generation              = "1" -> null
       - iap_enabled             = false -> null
       - id                      = "projects/<project-id>/locations/europe-west1/services/content-hub-dev-app" -> null
