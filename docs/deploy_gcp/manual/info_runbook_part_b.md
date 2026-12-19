@@ -28,7 +28,7 @@ Every command works from the repository root:
 - **`-chdir` moves Terraform, not the shell:** Terraform switches into `terraform/gcp/envs/dev` before it does anything, so it finds `main.tf`, `terraform.tfvars`, `backend.hcl` and `.terraform/` there.
 - **The rest stays in the root:** `| tee .build/real-run/...` writes to the root's `.build/`, `docker build ... .` uses the root as the build context, and `-v "$PWD/db/init:..."` uses the root's `db/`.
 
-The Terraform outputs are gone after `destroy`. So step 5.2 uses `PROJECT_ID` as typed at the start of the run, not an output.
+The Terraform outputs are gone after `destroy`. So step 5.2 uses `GCP_PROJECT_ID` as typed at the start of the run, not an output.
 
 <br>
 
@@ -132,7 +132,7 @@ A second `plan` after `apply` should find nothing left to do. A listed change us
 
 This step checks the start-up from **inside** Cloud Run.
 
-- **`PROJECT_ID`:** typed once at the start of the run, in [Before you start](runbook_part_b_deployment.md#before-you-start).
+- **`GCP_PROJECT_ID`:** typed once at the start of the run, in [Before you start](runbook_part_b_deployment.md#before-you-start).
 - **The time filter:** `destroy` removes the service, but Cloud Logging keeps its entries for 30 days. Every run's service has the same name, so without `timestamp>=` the entries of an earlier run mix in.
 - **`Application startup complete.`:** Uvicorn prints it when the lifespan has finished, and the lifespan opens the connection pool. So the container started, read `DATABASE_URL` from the secret and reached the database.
 
