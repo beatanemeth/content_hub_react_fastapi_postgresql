@@ -25,6 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | `docker-compose.yaml`     | The PostgreSQL container (service `postgres`)                                            |
 | `Dockerfile`              | The one image: the React build and the FastAPI app, on port 8080                         |
 | `terraform/gcp/`          | The Terraform code: the module `modules/content_hub/` and the environment `envs/dev/`    |
+| `bootstrap/`              | The script that creates the GCP access for GitHub Actions; run once, by hand             |
 | `.env.example`            | The variable names for Compose and the app (`DATABASE_URL`)                              |
 | `blog.http`               | Manual requests for every endpoint (REST Client)                                         |
 | `NOTES.md`                | The build log of the app                                                                 |
