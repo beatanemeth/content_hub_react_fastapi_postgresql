@@ -1,0 +1,88 @@
+name: Destroy on GCP
+
+# Started by hand only: removes every resource of this app, also after a failed Deploy run
+on:
+  workflow_dispatch:
+
+# id-token: lets the job ask GitHub for the token that it exchanges for GCP credentials
+permissions:
+  contents: read
+  id-token: write
+
+# The same group as the Deploy workflow: the two never change the Terraform state together
+concurrency:
+  group: gcp-dev
+  cancel-in-progress: false
+
+# Naming bash adds pipefail: without it, a failed command in front of a pipe would pass
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  destroy:
+    runs-on: ubuntu-latest
+    # Holds the four secrets; a run can start from any branch
+    environment: gcp-dev
+    timeout-minutes: 30
+    env:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+      TF_DIR: terraform/gcp/envs/dev
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
+      # Terraform asks for every variable, but destroy does not use the tag
+      TF_VAR_image_tag: unused
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # No key: Terraform and gcloud use these short-lived credentials
+      - name: Sign in to GCP
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      # The logs of a public repository are public; GitHub hides only the secrets by itself
+      - name: Mask the project number
+        run: |
+          project_number="$(gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectNumber)')"
+          echo "::add-mask::$project_number"
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '~1.16.0'
+          terraform_wrapper: false
+
+      - name: Connect Terraform to the state bucket
+        run: terraform -chdir="$TF_DIR" init -backend-config="bucket=$STATE_BUCKET"
+        env:
+          STATE_BUCKET: ${{ secrets.GCP_TF_STATE_BUCKET }}
+
+      # Only the resources in this app's state; the project, its APIs and the state bucket stay
+      # sed hides the service URL and the etag, which holds the project ID in base64
+      - name: Destroy every resource of this app
+        run: |
+          terraform -chdir="$TF_DIR" destroy -auto-approve -no-color 2>&1 |
+            sed -uE -e 's|https://[a-z0-9.-]+\.run\.app|<service-url>|g' -e 's|(etag +=) "[^ ]+"|\1 "<etag>"|g'
+
+      - name: Check that the state is empty
+        run: |
+          resources="$(terraform -chdir="$TF_DIR" state list)"
+          echo "Resources left in the state: ${resources:-none}"
+          [[ -z "$resources" ]]
+
+      # Asks GCP itself, not the state: a forgotten instance would go on costing money
+      - name: Check that no Cloud SQL instance is left
+        run: |
+          instances="$(gcloud sql instances list --project="$GCP_PROJECT_ID" \
+            --filter='name~^content-hub-dev-db-' --format='value(name)')"
+          echo "Cloud SQL instances left: ${instances:-none}"
+          [[ -z "$instances" ]]
+
+      - name: Write the summary
+        run: echo 'Every resource of the app is removed, and no Cloud SQL instance is left.' >> "$GITHUB_STEP_SUMMARY"

@@ -124,3 +124,29 @@ jobs:
         env:
           # Avoids GitHub's rate limit when tflint --init downloads the plugins
           GITHUB_TOKEN: ${{ github.token }}
+
+  # The deployment script and the workflows themselves; nothing reaches GCP here either
+  workflows:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # ShellCheck is already installed on GitHub's Ubuntu runners
+      - name: Check the access script (ShellCheck)
+        run: shellcheck bootstrap/*.sh
+
+      # The checksum comes from the release page of this version
+      - name: Install actionlint
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/actionlint.tar.gz" \
+            "https://github.com/rhysd/actionlint/releases/download/v$ACTIONLINT_VERSION/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+
+      # Checks every file in .github/workflows/, and runs ShellCheck on the run steps
+      - name: Check the workflows (actionlint)
+        run: '"$RUNNER_TEMP/actionlint" -color'

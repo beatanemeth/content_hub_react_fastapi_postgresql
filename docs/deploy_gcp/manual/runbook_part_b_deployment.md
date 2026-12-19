@@ -26,24 +26,24 @@
 - **Before publishing:** hide the project ID, the project number, your email, the billing account ID and the service URL.
 - **Your values in capitals:** a word such as `YOUR_PROJECT_ID` stands for your own value. Replace the whole word, and type no `<` or `>`: bash reads them as redirections.
 
-**Set the project ID once:** in the first terminal, at the start of every run. Find the ID in the `PROJECT_ID` column of the list, then store it in a shell variable:
+**Set the project ID once:** in the first terminal, at the start of every run. Find the ID in the `GCP_PROJECT_ID` column of the list, then store it in a shell variable:
 
 ```bash
 gcloud projects list
-PROJECT_ID=YOUR_PROJECT_ID
-echo "$PROJECT_ID"
+GCP_PROJECT_ID=YOUR_PROJECT_ID
+echo "$GCP_PROJECT_ID"
 ```
 
-Expected: your project ID. Every command with `--project="$PROJECT_ID"` reads it from there, so you type the ID only once.
+Expected: your project ID. Every command with `--project="$GCP_PROJECT_ID"` reads it from there, so you type the ID only once.
 
 **Shell variables:** they live only in the terminal that sets them. In a new terminal, set them again.
 
-| Variable      | Set in           | Holds                                                               |
-| ------------- | ---------------- | ------------------------------------------------------------------- |
-| `IMAGE`       | Step 2.5         | The full image name, read from the output `registry_uri`            |
-| `SERVICE_URL` | Step 2.8         | The Cloud Run URL, read from the output `service_url`               |
-| `PROJECT_ID`  | Before you start | The project ID, typed once; step 4.1 sets it in the second terminal |
-| `DB_PASSWORD` | Step 3.2         | The database password; removed again in step 3.5                    |
+| Variable         | Set in           | Holds                                                               |
+| ---------------- | ---------------- | ------------------------------------------------------------------- |
+| `IMAGE`          | Step 2.5         | The full image name, read from the output `registry_uri`            |
+| `SERVICE_URL`    | Step 2.8         | The Cloud Run URL, read from the output `service_url`               |
+| `GCP_PROJECT_ID` | Before you start | The project ID, typed once; step 4.1 sets it in the second terminal |
+| `DB_PASSWORD`    | Step 3.2         | The database password; removed again in step 3.5                    |
 
 **Screenshots:** three of the app in the browser, and one optional of the Console; the terminal records cover the rest.
 
@@ -181,7 +181,7 @@ In the Console, open **Billing → Overview** and check that billing is active a
 **Console:** Ctrl+click a printed link to open it.
 
 ```bash
-echo "https://console.cloud.google.com/billing?project=$PROJECT_ID"
+echo "https://console.cloud.google.com/billing?project=$GCP_PROJECT_ID"
 ```
 
 Expected: the billing account linked to the project.
@@ -225,7 +225,7 @@ Expected: the warnings "Resource targeting is in effect" and "Applied changes ma
 **Console:** Ctrl+click a printed link to open it.
 
 ```bash
-echo "https://console.cloud.google.com/artifacts?project=$PROJECT_ID"
+echo "https://console.cloud.google.com/artifacts?project=$GCP_PROJECT_ID"
 ```
 
 Expected: the repository `content-hub-dev-app` in `europe-west1`, still empty.
@@ -260,7 +260,7 @@ Expected: every layer shows `Pushed`, and the last line is `YOUR_IMAGE_TAG: dige
 **Console:** Ctrl+click a printed link to open it.
 
 ```bash
-echo "https://console.cloud.google.com/artifacts/docker/$PROJECT_ID/europe-west1/content-hub-dev-app?project=$PROJECT_ID"
+echo "https://console.cloud.google.com/artifacts/docker/$GCP_PROJECT_ID/europe-west1/content-hub-dev-app?project=$GCP_PROJECT_ID"
 ```
 
 Expected: the image `content-hub` with the tag from step 2.2.
@@ -284,10 +284,10 @@ Expected: `Apply complete! Resources: 10 added, 0 changed, 0 destroyed.`, then t
 **Console:** Ctrl+click a printed link to open it.
 
 ```bash
-echo "https://console.cloud.google.com/sql/instances?project=$PROJECT_ID"
-echo "https://console.cloud.google.com/run?project=$PROJECT_ID"
-echo "https://console.cloud.google.com/security/secret-manager/secrets?project=$PROJECT_ID"
-echo "https://console.cloud.google.com/iam-admin/serviceaccounts?project=$PROJECT_ID"
+echo "https://console.cloud.google.com/sql/instances?project=$GCP_PROJECT_ID"
+echo "https://console.cloud.google.com/run?project=$GCP_PROJECT_ID"
+echo "https://console.cloud.google.com/security/secret-manager/secrets?project=$GCP_PROJECT_ID"
+echo "https://console.cloud.google.com/iam-admin/serviceaccounts?project=$GCP_PROJECT_ID"
 ```
 
 Expected, one line per link: the instance `content-hub-dev-db-...`, the service `content-hub-dev-app`, the secret `content-hub-dev-database-url` and the service account `content-hub-dev-app`.
@@ -326,7 +326,7 @@ Replace `YOUR_DATE` with the date of the run, for example `2026-12-20`, and keep
 
 ```bash
 ( set -x; gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="content-hub-dev-app" AND timestamp>="YOUR_DATET00:00:00Z"' \
-  --project="$PROJECT_ID" --limit=30 --format='value(timestamp, textPayload)' ) 2>&1 | tee .build/real-run/s2.9_run_logs.txt
+  --project="$GCP_PROJECT_ID" --limit=30 --format='value(timestamp, textPayload)' ) 2>&1 | tee .build/real-run/s2.9_run_logs.txt
 ```
 
 Expected, newest lines first, all from today: the `GET /docs` request from step 2.8 with `200 OK`, `Application startup complete.`, `Waiting for application startup.` and `Started server process [1]`. Some lines are empty. The refused request of step 2.8 does not reach the app, so it has no app log line.
@@ -334,7 +334,7 @@ Expected, newest lines first, all from today: the `GET /docs` request from step 
 **Console:** Ctrl+click a printed link to open it.
 
 ```bash
-echo "https://console.cloud.google.com/run/detail/europe-west1/content-hub-dev-app/logs?project=$PROJECT_ID"
+echo "https://console.cloud.google.com/run/detail/europe-west1/content-hub-dev-app/logs?project=$GCP_PROJECT_ID"
 ```
 
 Expected: the same start-up lines as in the terminal, in the **Logs** tab of the service.
@@ -362,11 +362,11 @@ Expected: `Listening on 127.0.0.1:5433`, then `The proxy has started successfull
 In the **first terminal**. Not recorded: no `set -x` and no `tee`.
 
 ```bash
-DB_PASSWORD=$(gcloud secrets versions access latest --secret=content-hub-dev-database-url --project="$PROJECT_ID" | sed -E 's|^postgres://[^:]+:([^@]+)@.*|\1|')
+DB_PASSWORD=$(gcloud secrets versions access latest --secret=content-hub-dev-database-url --project="$GCP_PROJECT_ID" | sed -E 's|^postgres://[^:]+:([^@]+)@.*|\1|')
 echo ${#DB_PASSWORD}
 ```
 
-Expected: `32`, the password length. `0` means that `PROJECT_ID` is empty; set it again as in [Before you start](#before-you-start).
+Expected: `32`, the password length. `0` means that `GCP_PROJECT_ID` is empty; set it again as in [Before you start](#before-you-start).
 
 **Why:** [3.2](info_runbook_part_b.md#32-read-the-database-password)
 
@@ -405,7 +405,7 @@ Cloud SQL Studio is the query editor in the Console. The **Databases** page list
 2. Open the instance list, click the instance `content-hub-dev-db-...`, then **Cloud SQL Studio** in the left menu.
 
    ```bash
-   echo "https://console.cloud.google.com/sql/instances?project=$PROJECT_ID"
+   echo "https://console.cloud.google.com/sql/instances?project=$GCP_PROJECT_ID"
    ```
 
 3. Log in with the database `content_hub`, the user `content_hub`, built-in authentication and the copied password.
@@ -447,8 +447,8 @@ Cloud SQL Studio is the query editor in the Console. The **Databases** page list
 In the **second terminal**, in the repository root. It needs the component from step 1.6; without it, `gcloud` asks to install it and, with an apt install, stops with `component manager is disabled`.
 
 ```bash
-PROJECT_ID=$(terraform -chdir=terraform/gcp/envs/dev output -raw sql_connection_name | cut -d: -f1)
-gcloud run services proxy content-hub-dev-app --region=europe-west1 --project="$PROJECT_ID" --port=8080
+GCP_PROJECT_ID=$(terraform -chdir=terraform/gcp/envs/dev output -raw sql_connection_name | cut -d: -f1)
+gcloud run services proxy content-hub-dev-app --region=europe-west1 --project="$GCP_PROJECT_ID" --port=8080
 ```
 
 Expected: it keeps running and prints the local address, `http://127.0.0.1:8080`. Leave it running. Every check below uses `http://localhost:8080`.
@@ -456,7 +456,7 @@ Expected: it keeps running and prints the local address, `http://127.0.0.1:8080`
 **A request answers `403`:** your project role lacks the permission to call the service. Stop the proxy, grant yourself the Cloud Run Invoker role on this one service, and start the proxy again. The grant is removed with the service in step 5.1.
 
 ```bash
-gcloud run services add-iam-policy-binding content-hub-dev-app --region=europe-west1 --project="$PROJECT_ID" --member=user:YOUR_EMAIL --role=roles/run.invoker
+gcloud run services add-iam-policy-binding content-hub-dev-app --region=europe-west1 --project="$GCP_PROJECT_ID" --member=user:YOUR_EMAIL --role=roles/run.invoker
 ```
 
 **Why:** [4.1](info_runbook_part_b.md#41-start-the-app-proxy)
@@ -504,7 +504,7 @@ Every address below starts with `http://localhost:8080`, the app proxy.
 1. Open the service list and click the service `content-hub-dev-app`.
 
    ```bash
-   echo "https://console.cloud.google.com/run?project=$PROJECT_ID"
+   echo "https://console.cloud.google.com/run?project=$GCP_PROJECT_ID"
    ```
 
 2. Open **Observability → Metrics** and set the time range to **Last 3 hours**.
@@ -542,10 +542,10 @@ If it fails on one resource, stop and read the error: the remaining resources ke
 ### 5.2 No instance left
 
 ```bash
-( set -x; gcloud sql instances list --project="$PROJECT_ID" ) 2>&1 | tee .build/real-run/s5.2_after_destroy.txt
+( set -x; gcloud sql instances list --project="$GCP_PROJECT_ID" ) 2>&1 | tee .build/real-run/s5.2_after_destroy.txt
 ```
 
-Expected: `Listed 0 items.` In a new terminal, set `PROJECT_ID` first, as in [Before you start](#before-you-start); the outputs are gone after `destroy`.
+Expected: `Listed 0 items.` In a new terminal, set `GCP_PROJECT_ID` first, as in [Before you start](#before-you-start); the outputs are gone after `destroy`.
 
 - **Part A stays:** remove it only when the whole project is finished, with [part 4 of the platform set-up](runbook_part_a_platform_setup.md#4-remove-part-a).
 - **The next run:** gets a new instance name and needs part 3 again.
