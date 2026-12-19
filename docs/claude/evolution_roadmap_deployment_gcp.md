@@ -63,7 +63,7 @@ This roadmap takes the app at `v0.3.0` from the laptop to GCP and releases the r
 1. **`.gitignore` first:** the `.build/` line, before any command writes a record, because the raw records show the project ID.
 2. **The runbook:** `docs/runbook_gcp.md`, with the reasons in `docs/notes/info_runbook_gcp.md`. It enters the codebase only after `terraform/` is merged, because it repeats the code's names, outputs and `plan` counts. It stays uncommitted until the run is over.
 3. **The real run:** follow the runbook to `destroy`, from `feature/gcp-deployment`.
-4. **After the run:** the runbook with its fixes; the cleaned records and the screenshots in `docs/real-run/gcp/`; `NOTES_DEPLOYMENT_GCP.md`, `README.md` and `CLAUDE.md`; the version bump to `0.4.0`.
+4. **After the run:** the runbook with its fixes; the cleaned records and the screenshots in `docs/real_run_gcp/manual/`; `NOTES_DEPLOYMENT_GCP.md`, `README.md` and `CLAUDE.md`; the version bump to `0.4.0`.
 
 - **Check before the run:** the maintainer reads the whole runbook against the merged `terraform/` code: the names, the outputs, the `-target` address and the `plan` counts.
 - **Check during the run:** `/api/blog` answers `200` with the seed posts through the proxy; the browser flow (login, create, edit, delete, logout) works; after `destroy`, `gcloud sql instances list` is empty.

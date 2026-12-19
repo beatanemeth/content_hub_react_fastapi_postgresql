@@ -44,4 +44,4 @@ This file is the build log of the GCP deployment: the files, the key settings an
 ## 4. The real run
 
 - **The runbook:** [runbook_gcp.md](docs/runbook_gcp.md) holds the commands of one run, from the logins to `destroy`; [info_runbook_gcp.md](docs/notes/info_runbook_gcp.md) gives the reasons, under the same step numbers.
-- **The records:** the cleaned copies are in [docs/real_run/](docs/real_run/), with a [README](docs/real_run/README.md) that lists each file, what it shows and its command.
+- **The records:** the cleaned copies are in [docs/real_run_gcp/manual/](docs/real_run_gcp/manual/), with a [README](docs/real_run_gcp/manual/README.md) that lists each file, what it shows and its command.

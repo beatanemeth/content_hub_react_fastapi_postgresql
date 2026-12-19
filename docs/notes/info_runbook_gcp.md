@@ -36,7 +36,7 @@ The Terraform outputs are gone after `destroy`. So step 5.2 uses `PROJECT_ID` as
 
 Two kinds of record prove the deployment together: **terminal output** saved as text files, and two **screenshots** of the app in the browser, which the terminal cannot show.
 
-- **Save first to `.build/real-run/`:** the folder is git-ignored, so nothing is published by accident. After the run, only cleaned copies go to `docs/real-run/gcp/` (text, with a README table: file, what it shows, command) and its `screenshots/` folder.
+- **Save first to `.build/real-run/`:** the folder is git-ignored, so nothing is published by accident. After the run, only cleaned copies go to `docs/real_run_gcp/manual/` (text, with a README table: file, what it shows, command) and its `screenshots/` folder.
 - **`2>&1 | tee <file>`:** the output still shows on screen and is also written to the file; the `yes` prompt of `apply` and `destroy` still works. `tee -a` appends. `-no-color` keeps colour codes out of Terraform's files.
 - **`( set -x; ... )`:** the shell writes each command, with a `+` in front, before it runs it, so the file holds the command as well as its output. Variables appear with their real values, so a command that holds a secret is never traced: the identity token in step 2.8 and the password in part 3.
 - **Did the command succeed?** With `| tee`, the shell reports the result of `tee`. `echo "${PIPESTATUS[0]}"` right after prints the command's own result: `0` means success.

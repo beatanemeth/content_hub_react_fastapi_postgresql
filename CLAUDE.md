@@ -32,7 +32,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | `README.md`               | The description of the repository for its readers                                        |
 | `docs/notes/`             | The notes behind the design choices, linked from the API contract                        |
 | `docs/runbook_gcp.md`     | The commands of one GCP run, from the logins to `destroy`; the reasons in `docs/notes/`  |
-| `docs/real_run/`          | The cleaned records and screenshots of the real GCP run                                  |
+| `docs/real_run_gcp/`      | The cleaned records and screenshots of the real GCP run, in `manual/`                    |
 | `docs/claude/`            | Reference docs for Claude, linked from the rules                                         |
 | `.build/`                 | The raw records of a run, with the project ID; git-ignored                               |
 | `LICENSE`                 | The MIT License for the code; the folders it does not cover are listed at its top        |

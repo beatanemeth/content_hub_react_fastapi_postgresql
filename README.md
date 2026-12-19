@@ -140,7 +140,7 @@ Terraform in `terraform/gcp/` creates the app on Cloud Run, with its database on
 
 - **Steps:** [runbook_gcp.md](docs/runbook_gcp.md), from the logins to `terraform destroy`; the reasons are in [info_runbook_gcp.md](docs/notes/info_runbook_gcp.md).
 - **Access:** the service requires authentication. `gcloud run services proxy` serves it on `http://localhost:8080`, for the browser and `curl`; log in as in the container above.
-- **A real run:** the records and screenshots are in [docs/real_run/](docs/real_run/README.md).
+- **A real run:** the records and screenshots are in [docs/real_run_gcp/manual/](docs/real_run_gcp/manual/README.md).
 
 <br>
 
