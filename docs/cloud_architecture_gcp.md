@@ -181,7 +181,7 @@ Module inputs: `environment`, `image_tag`, `project_id`, `region`; no defaults i
 | `run.tf`      | `google_cloud_run_v2_service`                                                                            | At most one instance; the `/cloudsql` volume; the secret by its exact version; `deletion_protection = false`; `depends_on` the two grants                 |
 
 - **Outputs:** `registry_uri` (for the push), `service_url`, `sql_connection_name` (for the Auth Proxy); each repeated in the environment.
-- **Secrets out of the state:** `google_sql_user` has `password_wo` and the secret version has `secret_data_wo`, each with a `_version` argument. Decide when writing the user in `sql.tf` whether to use them with an ephemeral `random_password`, or the normal `random_password` resource. With the ephemeral form, `plan` shows one resource less.
+- **Secrets out of the state:** `google_sql_user` has `password_wo` and the secret version has `secret_data_wo`, each with a `_version` argument. An ephemeral `random_password` goes write-only into the user and the secret.
 
 <br>
 

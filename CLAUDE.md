@@ -28,7 +28,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | `.env.example`            | The variable names for Compose and the app (`DATABASE_URL`)                              |
 | `blog.http`               | Manual requests for every endpoint (REST Client)                                         |
 | `NOTES.md`                | The build log of the app                                                                 |
-| `NOTES_DEPLOYMENT_GCP.md` | The build log of the GCP deployment                                                      |
 | `README.md`               | The description of the repository for its readers                                        |
 | `docs/notes/`             | The notes behind the design choices, linked from the API contract                        |
 | `docs/runbook_gcp.md`     | The commands of one GCP run, from the logins to `destroy`; the reasons in `docs/notes/`  |
