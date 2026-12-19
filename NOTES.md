@@ -18,6 +18,7 @@ This file is the build log: the commands, files and checks, in the order the pro
   7. [CI workflow](#7-ci-workflow)
   8. [Move the backend into backend/](#8-move-the-backend-into-backend)
   9. [Set up the React frontend](#9-set-up-the-react-frontend)
+  10. [The app as one image](#10-the-app-as-one-image)
 
 <br>
 
@@ -303,3 +304,24 @@ volta pin node@24.14.0
   - **CI already checks:** ESLint and Prettier run on every pull request, so badly formatted code cannot reach `main` through a pull request. A hook only finds the same problem earlier, on the laptop.
   - **It needs a root `package.json`:** that file would exist only for tooling. The backend is Python, so this would be the only Node.js part outside `frontend/`.
   - **Python has its own tool:** for Ruff hooks, the native choice is the `pre-commit` framework, not Husky.
+
+<br>
+
+## 10. The app as one image
+
+> The app became one image for `v0.4.0`, after the React frontend was finished and before the Terraform code was written. Cloud Run runs container images, so the app had to be packaged as one first.
+
+One image holds both the React build and the API, for two reasons:
+
+- **One address:** the frontend calls `/api` with a relative path, so the browser must see the pages and the API at the same address. The API then needs no CORS middleware.
+- **Fewer parts:** a separate host for the React files would need its own service and a router in front, which means more to create, pay for and destroy.
+
+PostgreSQL is not in the image: it runs in its own container locally and on Cloud SQL in GCP.
+
+**What changed:**
+
+- **The cookie:** `Secure` comes from the setting `is_cookie_secure` in [db.py](backend/app/db.py), on by default; only the local `.env` turns it off.
+- **The React build:** [main.py](backend/app/main.py) serves `dist/assets` and, for any path outside `/api`, a file from `dist/` or `index.html`.
+- **The seed:** [02-seed.sql](db/init/02-seed.sql) uses `psql`'s `\copy`, so a managed database needs no access to the CSV files.
+- **The image:** a multi-stage [Dockerfile](Dockerfile): Node builds `dist/`, Python runs `fastapi run` on port `8080` as a non-root user. [.dockerignore](.dockerignore) is an allow list.
+- **Compose:** [docker-compose.yaml](docker-compose.yaml) adds the `app` service on `127.0.0.1:8080`, started after a `pg_isready` healthcheck on `postgres:18.7`. [blog.http](blog.http) starts only `postgres`.

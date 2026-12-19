@@ -14,7 +14,7 @@ These conventions apply to every Terraform file in this repository, for every cl
 
 ```text
 terraform/
-└── <provider>/                          # one folder per cloud provider: gcp, aws
+└── <provider>/                          # one folder per cloud provider, such as gcp
     ├── envs/
     │   └── <env>/                       # where and with which values
     │       ├── .terraform.lock.hcl      # committed
@@ -39,8 +39,8 @@ terraform/
 
 - **Resources** go in the module. **State, provider and values** go in the environment.
 - **Two folders:** with one environment, a single folder would also work. Two folders allow a second environment without copying the resources; the price is that each value passes through one more file.
-- **`<provider>`** is the cloud provider: `gcp` or `aws`. Each provider has its own state, lock file and module, because a module for one provider cannot run on another.
-- **`<terraform_provider>`** is the name of the Terraform provider, such as `google` or `aws`.
+- **`<provider>`** is the cloud provider, such as `gcp`. Each provider has its own state, lock file and module, because a module for one provider cannot run on another.
+- **`<terraform_provider>`** is the name of the Terraform provider, such as `google`.
 - **`<env>`** is the name of the environment: `dev`, `staging`, `prod` or any other.
 
 <br>

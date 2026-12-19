@@ -217,7 +217,7 @@ The provider's how-to page for a connection (e.g. "connect the app runner to the
 4. **One box at a time,** then the app's permissions.
 5. **The app runner,** and the outputs of the module and the environment.
 
-From round 3, `terraform plan` adds only the resources of the round. The variables, the outputs and the mocked tests grow with each round. The provider's roadmap lists the rounds with their files.
+From round 3, `terraform plan` adds only the resources of the round. The variables, the outputs and the mocked tests grow with each round.
 
 <br>
 
@@ -229,5 +229,5 @@ Each provider plan applies this method and writes down its answers:
 - **The services:** one row per box of the diagram, with the answers to the questions in [4. A service for each part](#4-a-service-for-each-part).
 - **The arrows:** one row per arrow, with the caller, the scope and the role.
 - **The order of one run:** the stages in [5. The order](#5-the-order), with the answer for the push, the provider's commands and its permission delay.
-- **The files:** one row per module file, with its resource types. The writing rounds go in the provider's roadmap.
+- **The files:** one row per module file, with its resource types.
 - **The cost:** the free tier limits and the price of one run, checked on the provider's own pages.

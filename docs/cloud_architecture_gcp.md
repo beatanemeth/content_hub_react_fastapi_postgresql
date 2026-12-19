@@ -23,18 +23,18 @@ This document applies [cloud_architecture.md](cloud_architecture.md) to GCP: it 
 
 ## Part A
 
-**Where it comes from:** the project of the pipeline repository (`../gcp-content-intelligence-platform_implementation/`), created by its `scripts/bootstrap.sh`: `gcloud` commands, run once, with no Terraform state. This repository never changes the pipeline repository.
+**Where it comes from:** the maintainer creates it once, by hand, with the `gcloud` commands of the [platform set-up runbook](deploy_gcp/manual/runbook_part_a_platform_setup.md). It has no Terraform state.
 
 | Part A provides         | Value                                                              |
 | ----------------------- | ------------------------------------------------------------------ |
-| **Project and billing** | The pipeline's project, with the Free Trial credit                 |
+| **Project and billing** | One GCP project, with the Free Trial credit                        |
 | **Budget alert**        | Alerts only; it never stops spending                               |
 | **State bucket**        | `<project-id>-tfstate`; this app uses the prefix `content-hub-dev` |
 | **Region**              | `europe-west1`                                                     |
-| **APIs**                | Cloud Run and Artifact Registry, among others                      |
+| **APIs**                | The 7 that Part B uses, and the Billing Budget API                 |
 
-- **Missing APIs, a Part A request:** `sqladmin` and `secretmanager`. The maintainer enables them by hand with `gcloud services enable`, and the runbook records it. Never a `google_project_service` resource: `terraform destroy` would turn the API off for the whole project.
-- **Never `gcloud projects delete`:** it removes Part A and the pipeline's state with it.
+- **APIs belong to Part A:** the maintainer enables them by hand with `gcloud services enable`. Never a `google_project_service` resource: `terraform destroy` would turn the API off for the whole project.
+- **Never `gcloud projects delete` after a run:** it removes Part A, with the state of every app in its bucket. Delete the project only when it is finished.
 
 <br>
 
@@ -181,7 +181,7 @@ Module inputs: `environment`, `image_tag`, `project_id`, `region`; no defaults i
 | `run.tf`      | `google_cloud_run_v2_service`                                                                            | At most one instance; the `/cloudsql` volume; the secret by its exact version; `deletion_protection = false`; `depends_on` the two grants                 |
 
 - **Outputs:** `registry_uri` (for the push), `service_url`, `sql_connection_name` (for the Auth Proxy); each repeated in the environment.
-- **Secrets out of the state:** `google_sql_user` has `password_wo` and the secret version has `secret_data_wo`, each with a `_version` argument. Decide when writing the user in `sql.tf` whether to use them with an ephemeral `random_password`, or the normal `random_password` resource. With the ephemeral form, `plan` shows one resource less.
+- **Secrets out of the state:** `google_sql_user` has `password_wo` and the secret version has `secret_data_wo`, each with a `_version` argument. An ephemeral `random_password` goes write-only into the user and the secret.
 
 <br>
 

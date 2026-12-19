@@ -19,8 +19,6 @@
       "Bash(node --version)",
       "Bash(npm --version)",
       "Bash(npm ls*)",
-      "Bash(git -C ../content_hub_react_fastapi_postgresql_aws show*)",
-      "Bash(git -C ../content_hub_react_fastapi_postgresql_aws log*)",
       "Bash(terraform fmt*)",
       "Bash(terraform validate*)",
       "Bash(terraform init -backend=false*)",
