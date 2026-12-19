@@ -1,0 +1,225 @@
+name: Deploy to GCP
+
+# Started by hand only: Cloud SQL costs money from each run until the Destroy workflow
+on:
+  workflow_dispatch:
+
+# id-token: lets the job ask GitHub for the token that it exchanges for GCP credentials
+permissions:
+  contents: read
+  id-token: write
+
+# Every run uses the same Terraform state, so a second run waits; a running one is never cancelled
+concurrency:
+  group: gcp-dev
+  cancel-in-progress: false
+
+# Naming bash adds pipefail: without it, a failed command in front of a pipe would pass
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Holds the four secrets; a run can start from any branch
+    environment: gcp-dev
+    # Cloud SQL alone takes about 10 minutes
+    timeout-minutes: 45
+    env:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+      TF_DIR: terraform/gcp/envs/dev
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      # Replaces terraform.tfvars, which is git-ignored; the image tag is set in a step
+      TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # No key: Terraform, gcloud and the Auth Proxy all use these short-lived credentials
+      - name: Sign in to GCP
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      # The logs of a public repository are public; GitHub hides only the secrets by itself
+      - name: Mask the project number
+        run: |
+          project_number="$(gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectNumber)')"
+          echo "::add-mask::$project_number"
+
+      # The wrapper adds lines to the output, which would break "terraform output -raw"
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '~1.16.0'
+          terraform_wrapper: false
+
+      - name: Connect Terraform to the state bucket
+        run: terraform -chdir="$TF_DIR" init -backend-config="bucket=$STATE_BUCKET"
+        env:
+          STATE_BUCKET: ${{ secrets.GCP_TF_STATE_BUCKET }}
+
+      # The short hash of the commit this run started from
+      - name: Set the image tag
+        run: echo "TF_VAR_image_tag=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      # Cloud Run needs the image when it is created, so the registry comes first
+      # sed hides the service URL, which Terraform prints before a step can mask it, and
+      # the etag, which holds the project ID in base64
+      - name: Create the registry only
+        run: |
+          terraform -chdir="$TF_DIR" apply -auto-approve -no-color \
+            -target=module.content_hub.google_artifact_registry_repository.app 2>&1 |
+            sed -uE -e 's|https://[a-z0-9.-]+\.run\.app|<service-url>|g' -e 's|(etag +=) "[^ ]+"|\1 "<etag>"|g'
+
+      # A second run from the same commit keeps the image that is already in the registry
+      - name: Build and push the image
+        run: |
+          registry_uri="$(terraform -chdir="$TF_DIR" output -raw registry_uri)"
+          image="$registry_uri/content-hub:$TF_VAR_image_tag"
+          gcloud auth configure-docker "${registry_uri%%/*}" --quiet
+          if docker manifest inspect "$image" > /dev/null 2>&1; then
+            echo "The image $TF_VAR_image_tag is already in the registry"
+          else
+            docker build --platform linux/amd64 -t "$image" .
+            docker push "$image"
+          fi
+
+      - name: Plan the rest
+        run: |
+          terraform -chdir="$TF_DIR" plan -no-color -out=dev.tfplan 2>&1 |
+            sed -uE -e 's|https://[a-z0-9.-]+\.run\.app|<service-url>|g' -e 's|(etag +=) "[^ ]+"|\1 "<etag>"|g'
+
+      - name: Create the rest
+        id: apply
+        run: |
+          terraform -chdir="$TF_DIR" apply -no-color dev.tfplan 2>&1 |
+            sed -uE -e 's|https://[a-z0-9.-]+\.run\.app|<service-url>|g' -e 's|(etag +=) "[^ ]+"|\1 "<etag>"|g'
+
+      - name: Read the service URL
+        id: service
+        run: |
+          service_url="$(terraform -chdir="$TF_DIR" output -raw service_url)"
+          echo "::add-mask::$service_url"
+          echo "url=$service_url" >> "$GITHUB_OUTPUT"
+
+      # Cloud Run accepts only an identity token made for its own URL, so this comes after apply
+      # The credentials of the first sign-in stay in place for the other steps
+      - name: Get an identity token for the app
+        id: identity
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER }}
+          token_format: id_token
+          id_token_audience: ${{ steps.service.outputs.url }}
+          id_token_include_email: true
+          create_credentials_file: false
+          export_environment_variables: false
+
+      # /docs works without the tables, which do not exist yet in a first run
+      - name: Check that the app is private
+        run: |
+          without_token="$(curl -sS --max-time 60 -o /dev/null -w '%{http_code}' "$SERVICE_URL/docs")"
+          with_token="$(curl -sS --max-time 60 -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL/docs")"
+          echo "/docs without a token: $without_token (expected 403)"
+          echo "/docs with a token: $with_token (expected 200)"
+          [[ "$without_token" == 403 && "$with_token" == 200 ]]
+        env:
+          SERVICE_URL: ${{ steps.service.outputs.url }}
+          ID_TOKEN: ${{ steps.identity.outputs.id_token }}
+
+      # The checksum comes from the release notes of this version
+      - name: Install the Cloud SQL Auth Proxy
+        run: |
+          curl -sSf -o "$RUNNER_TEMP/cloud-sql-proxy" \
+            "https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v$PROXY_VERSION/cloud-sql-proxy.linux.amd64"
+          echo "$PROXY_SHA256  $RUNNER_TEMP/cloud-sql-proxy" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/cloud-sql-proxy"
+        env:
+          PROXY_VERSION: 2.28.0
+          PROXY_SHA256: c01a2dc25c5ec6441fb05fe2d23e51e5290b3c06cc56f5e9c749806f335bd82e
+
+      # One transaction: after an error no table is left behind, so the next run can seed again
+      - name: Create the schema and seed the database
+        run: |
+          database_url="$(gcloud secrets versions access latest \
+            --secret=content-hub-dev-database-url --project="$GCP_PROJECT_ID")"
+          PGPASSWORD="$(sed -E 's|^postgres://[^:]+:([^@]+)@.*|\1|' <<< "$database_url")"
+          echo "::add-mask::$PGPASSWORD"
+          export PGPASSWORD
+
+          connection_name="$(terraform -chdir="$TF_DIR" output -raw sql_connection_name)"
+          "$RUNNER_TEMP/cloud-sql-proxy" --port 5433 --health-check "$connection_name" &
+          trap 'kill %1' EXIT
+          "$RUNNER_TEMP/cloud-sql-proxy" wait
+
+          run_psql() {
+            docker run --rm --network host -e PGPASSWORD \
+              -v "$PWD/db/init:/init:ro" -v "$PWD/db/seed:/seed:ro" \
+              postgres:18.7 psql "host=127.0.0.1 port=5433 user=content_hub dbname=content_hub" \
+              -v ON_ERROR_STOP=1 "$@"
+          }
+
+          has_tables="$(run_psql -tAc "SELECT to_regclass('public.post') IS NOT NULL")"
+          if [[ "$has_tables" == t ]]; then
+            echo "The tables exist already: nothing to seed"
+          else
+            run_psql --single-transaction -f /init/01-schema.sql -f /init/02-seed.sql
+          fi
+
+      - name: Check the API
+        run: |
+          check() {
+            local path="$1" expected="$2" status
+            status="$(curl -sS --max-time 60 -o "$RUNNER_TEMP/body.json" -w '%{http_code}' \
+              -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL$path")"
+            echo "$path: $status (expected $expected)"
+            [[ "$status" == "$expected" ]]
+          }
+          check /api/me 401
+          check /api/unknown 404
+          check /api/blog 200
+
+          # Not exactly 13: posts can be added or deleted in the browser between two runs
+          post_count="$(jq length "$RUNNER_TEMP/body.json")"
+          echo "/api/blog: $post_count posts (13 after a new seed)"
+          [[ "$post_count" -gt 0 ]]
+          echo "POST_COUNT=$post_count" >> "$GITHUB_ENV"
+        env:
+          SERVICE_URL: ${{ steps.service.outputs.url }}
+          ID_TOKEN: ${{ steps.identity.outputs.id_token }}
+
+      # Reached only when every check above has passed
+      - name: Write the summary
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<SUMMARY
+          ## The app is deployed
+
+          | Check | Result |
+          | --- | --- |
+          | Commit | $GITHUB_SHA |
+          | Image tag | $TF_VAR_image_tag |
+          | \`/docs\` without a token | 403 |
+          | \`/docs\` with a token | 200 |
+          | \`/api/blog\` | 200, $POST_COUNT posts |
+          | \`/api/me\` | 401 |
+          | \`/api/unknown\` | 404 |
+
+          **Cloud SQL costs money until you run the Destroy workflow.**
+          SUMMARY
+
+      # Cloud Logging keeps the entries of earlier runs, so only the last hour is read
+      - name: Print the app's logs after a failure
+        if: ${{ failure() && steps.apply.outcome != 'skipped' }}
+        run: |
+          gcloud logging read \
+            'resource.type="cloud_run_revision" AND resource.labels.service_name="content-hub-dev-app"' \
+            --project="$GCP_PROJECT_ID" --freshness=1h --limit=50 \
+            --format='value(timestamp, severity, textPayload)'
