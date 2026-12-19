@@ -14,7 +14,7 @@ A learning project to practise **FastAPI**, **Python**, **PostgreSQL** and REST 
 
 ## Evolution roadmap
 
-Each version is built in phases: see the [backend roadmap](docs/claude/evolution_roadmap_backend.md), the [frontend roadmap](docs/claude/evolution_roadmap_frontend.md) and the [deployment roadmap GCP](docs/claude/evolution_roadmap_deployment_gcp.md).
+Each version is built in phases: see the [backend roadmap](docs/claude/evolution_roadmap_backend.md) and the [frontend roadmap](docs/claude/evolution_roadmap_frontend.md). The design of the deployment is in [cloud_architecture_gcp.md](docs/cloud_architecture_gcp.md).
 
 - **v0.1.0:** API endpoint development with in-memory storage, tested through the REST Client extension in VS Code (`blog.http`). [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.1.0)
 - **v0.2.0:** PostgreSQL integration. [Release notes](https://github.com/beatanemeth/content_hub_react_fastapi_postgresql/releases/tag/v0.2.0)
@@ -138,9 +138,11 @@ docker compose up -d   # builds the image, starts PostgreSQL, then the app
 
 Terraform in `terraform/gcp/` creates the app on Cloud Run, with its database on Cloud SQL.
 
-- **Steps:** [runbook_gcp.md](docs/runbook_gcp.md), from the logins to `terraform destroy`; the reasons are in [info_runbook_gcp.md](docs/notes/info_runbook_gcp.md).
+| Deployment                    | Runbooks, in order                                                                                                                                                            | Reasons behind the steps                                                | Records of a real run                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------- |
+| **Manual, from the terminal** | [Part A: platform set-up](docs/deploy_gcp/manual/runbook_part_a_platform_setup.md), once<br>[Part B: the app](docs/deploy_gcp/manual/runbook_part_b_deployment.md), every run | [info_runbook_part_b.md](docs/deploy_gcp/manual/info_runbook_part_b.md) | [docs/real_run_gcp/manual/](docs/real_run_gcp/manual/README.md) |
+
 - **Access:** the service requires authentication. `gcloud run services proxy` serves it on `http://localhost:8080`, for the browser and `curl`; log in as in the container above.
-- **A real run:** the records and screenshots are in [docs/real_run_gcp/manual/](docs/real_run_gcp/manual/README.md).
 
 <br>
 

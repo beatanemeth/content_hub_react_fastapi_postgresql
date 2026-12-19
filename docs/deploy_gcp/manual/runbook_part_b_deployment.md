@@ -1,11 +1,13 @@
-# Runbook: deploy to GCP and remove it again
+# Runbook: manual deployment, the app (Part B)
 
-> The commands of one run, in order. The reasons behind each step are in [info_runbook_gcp.md](notes/info_runbook_gcp.md), under the same step numbers. The design is in [cloud_architecture_gcp.md](cloud_architecture_gcp.md), the phases in [evolution_roadmap_deployment_gcp.md](claude/evolution_roadmap_deployment_gcp.md). The commands change a real GCP project and cost money; the maintainer runs them by hand.
+> The commands of one run, from the logins to `destroy`, in order. The reasons behind each step are in [info_runbook_part_b.md](info_runbook_part_b.md), under the same step numbers. The design is in [cloud_architecture_gcp.md](../../cloud_architecture_gcp.md). The commands change a real GCP project and cost money; the maintainer runs them by hand.
+>
+> **Runbooks, in order:** [platform set-up](runbook_part_a_platform_setup.md), then the deployment of the app (this runbook).
 
 | Part                                               | When                            | Cost                                  |
 | -------------------------------------------------- | ------------------------------- | ------------------------------------- |
 | [Before you start](#before-you-start)              | Every run                       | None                                  |
-| [1. Before the first run](#1-before-the-first-run) | Once per laptop and project     | None                                  |
+| [1. Before the first run](#1-before-the-first-run) | Once per laptop                 | None                                  |
 | [2. Deploy](#2-deploy)                             | Every run                       | Cloud SQL is charged from step 2.6 on |
 | [3. Schema and seed](#3-schema-and-seed)           | Every run, after a new instance | Included in the Cloud SQL cost        |
 | [4. Check the app](#4-check-the-app)               | Every run                       | Cloud Run stays in the free tier      |
@@ -15,8 +17,9 @@
 
 ## Before you start
 
+- **Part A exists:** the project, the APIs, the budget and the state bucket. The [platform set-up](runbook_part_a_platform_setup.md) creates them once.
 - **Folder:** every command runs in the **repository root**; `terraform -chdir=terraform/gcp/envs/dev` runs Terraform in the environment folder.
-- **Docker Desktop running:** start it before step 1.5, and keep it running for steps 2.5 and 3.3.
+- **Docker Desktop running:** start it before step 1.4, and keep it running for steps 2.5 and 3.3.
 - **Two terminals:** the first one runs every step. The second one runs only the proxies: the Auth Proxy in part 3, the app proxy in part 4.
 - **Records:** terminal output goes to the git-ignored `.build/real-run/`, screenshots to `.build/real-run/screenshots/`. After each recorded command, `echo "${PIPESTATUS[0]}"` prints `0` on success.
 - **Never record a secret:** the database password (step 3.2) and the identity token (step 2.8) are never traced or captured.
@@ -73,32 +76,9 @@ gcloud auth application-default print-access-token > /dev/null && echo "ADC ok"
 
 Expected: your account with a `*` (active), then `ADC ok`. If either one fails, run that login again.
 
-**Why:** [1.1](notes/info_runbook_gcp.md#11-log-in-twice)
+**Why:** [1.1](info_runbook_part_b.md#11-log-in-twice)
 
-### 1.2 Part A request: two more APIs
-
-Check first; they may be enabled already:
-
-```bash
-gcloud services list --enabled --project="$PROJECT_ID" | grep -E 'sqladmin|secretmanager'
-```
-
-Expected: two lines, each with the API name and its title:
-
-```text
-secretmanager.googleapis.com         Secret Manager API
-sqladmin.googleapis.com              Cloud SQL Admin API
-```
-
-If a line is missing, enable both, then check again:
-
-```bash
-gcloud services enable sqladmin.googleapis.com secretmanager.googleapis.com --project="$PROJECT_ID"
-```
-
-**Why:** [1.2](notes/info_runbook_gcp.md#12-part-a-request-two-more-apis)
-
-### 1.3 Local values
+### 1.2 Local values
 
 Copy the two `.example` files and replace the placeholders. Both copies are git-ignored. `-n` never overwrites a copy that already exists.
 
@@ -112,7 +92,7 @@ cp -n terraform/gcp/envs/dev/backend.hcl.example terraform/gcp/envs/dev/backend.
 | `terraform.tfvars` | `image_tag` (set in step 2.2) and `project_id`              | `terraform plan` and `apply` |
 | `backend.hcl`      | `bucket = "YOUR_PROJECT_ID-tfstate"`, Part A's state bucket | `terraform init`             |
 
-### 1.4 Connect Terraform to the state bucket
+### 1.3 Connect Terraform to the state bucket
 
 ```bash
 terraform -chdir=terraform/gcp/envs/dev init -backend-config=backend.hcl
@@ -122,9 +102,9 @@ Expected: `Terraform has been successfully initialized!` A first run also prints
 
 If it fails with `Backend configuration changed`, `backend.hcl` differs from the last `init`; usually it still holds the placeholder. Put the real bucket back and run `init` again.
 
-**Why:** [1.4](notes/info_runbook_gcp.md#14-connect-terraform-to-the-state-bucket)
+**Why:** [1.3](info_runbook_part_b.md#13-connect-terraform-to-the-state-bucket)
 
-### 1.5 Let Docker push to Artifact Registry
+### 1.4 Let Docker push to Artifact Registry
 
 Start Docker Desktop first, then wait about 30 seconds for its engine. `configure-docker` asks for confirmation; answer `Y`. Then check that the Docker engine answers.
 
@@ -136,9 +116,9 @@ docker info --format '{{.ServerVersion}}'
 
 Expected: `Docker configuration file updated.` (or `gcloud credential helpers already registered correctly.`), then a version number. A `500 Internal Server Error` means that Docker Desktop's engine is not running; restart it with `systemctl --user restart docker-desktop`. A `failed to connect to the docker API ... no such file or directory` means that Docker Desktop is not started yet, or its engine is still starting; wait, then run `docker info` again.
 
-**Why:** [1.5](notes/info_runbook_gcp.md#15-let-docker-push-to-artifact-registry)
+**Why:** [1.4](info_runbook_part_b.md#14-let-docker-push-to-artifact-registry)
 
-### 1.6 Install the Cloud SQL Auth Proxy
+### 1.5 Install the Cloud SQL Auth Proxy
 
 The proxy is one file in `~/.local/bin/`. It stays installed after the run; `destroy` removes only the cloud resources. Check first; it may be installed already:
 
@@ -159,9 +139,9 @@ Expected: `cloud-sql-proxy version 2.28.0+linux.amd64`. If it says `command not 
 
 To remove the proxy from the laptop later, run `rm ~/.local/bin/cloud-sql-proxy`.
 
-**Why:** [1.6](notes/info_runbook_gcp.md#16-install-the-cloud-sql-auth-proxy)
+**Why:** [1.5](info_runbook_part_b.md#15-install-the-cloud-sql-auth-proxy)
 
-### 1.7 Install the Cloud Run proxy component
+### 1.6 Install the Cloud Run proxy component
 
 `gcloud run services proxy` (step 4.1) needs the component `cloud-run-proxy`. Check first; it may be installed already:
 
@@ -181,7 +161,7 @@ Expected: one line that names `cloud-run-proxy`. If nothing prints, install it t
 
 Like the Auth Proxy, it stays on the laptop for later runs.
 
-### 1.8 Create the records folder
+### 1.7 Create the records folder
 
 ```bash
 mkdir -p .build/real-run/screenshots
@@ -196,7 +176,7 @@ Expected: `.build/real-run`, so git will not track it.
 
 ### 2.1 Billing
 
-In the Console, open **Billing → Overview** and check that billing is active and, on a Free Trial, that the credit is still valid. Part A's budget alerts at 50 % and 90 % are expected while Cloud SQL runs.
+In the Console, open **Billing → Overview** and check that billing is active and, on a Free Trial, that the credit is still valid. Part A's budget alerts are expected while Cloud SQL runs.
 
 **Console:** Ctrl+click a printed link to open it.
 
@@ -218,7 +198,7 @@ git rev-parse --short HEAD
 
 Expected: `Already up to date.`, then nothing from `git status`, then the short hash. Put the hash into `terraform/gcp/envs/dev/terraform.tfvars`, for example `image_tag = "a1b2c3d"`.
 
-**Why:** [2.2](notes/info_runbook_gcp.md#22-image-tag)
+**Why:** [2.2](info_runbook_part_b.md#22-image-tag)
 
 ### 2.3 Plan
 
@@ -229,7 +209,7 @@ echo "${PIPESTATUS[0]}"
 
 Expected: `Plan: 11 to add, 0 to change, 0 to destroy.`, then `0`. Any `destroy` or a different number: stop and check.
 
-**Why:** [2.3](notes/info_runbook_gcp.md#23-plan)
+**Why:** [2.3](info_runbook_part_b.md#23-plan)
 
 ### 2.4 Create the registry only
 
@@ -250,7 +230,7 @@ echo "https://console.cloud.google.com/artifacts?project=$PROJECT_ID"
 
 Expected: the repository `content-hub-dev-app` in `europe-west1`, still empty.
 
-**Why:** [2.4](notes/info_runbook_gcp.md#24-create-the-registry-only)
+**Why:** [2.4](info_runbook_part_b.md#24-create-the-registry-only)
 
 ### 2.5 Build and push the image
 
@@ -285,7 +265,7 @@ echo "https://console.cloud.google.com/artifacts/docker/$PROJECT_ID/europe-west1
 
 Expected: the image `content-hub` with the tag from step 2.2.
 
-**Why:** [2.5](notes/info_runbook_gcp.md#25-build-and-push-the-image)
+**Why:** [2.5](info_runbook_part_b.md#25-build-and-push-the-image)
 
 ### 2.6 Create the rest
 
@@ -312,7 +292,7 @@ echo "https://console.cloud.google.com/iam-admin/serviceaccounts?project=$PROJEC
 
 Expected, one line per link: the instance `content-hub-dev-db-...`, the service `content-hub-dev-app`, the secret `content-hub-dev-database-url` and the service account `content-hub-dev-app`.
 
-**Why:** [2.6](notes/info_runbook_gcp.md#26-create-the-rest)
+**Why:** [2.6](info_runbook_part_b.md#26-create-the-rest)
 
 ### 2.7 No drift
 
@@ -323,7 +303,7 @@ echo "${PIPESTATUS[0]}"
 
 Expected: `No changes. Your infrastructure matches the configuration.`
 
-**Why:** [2.7](notes/info_runbook_gcp.md#27-no-drift)
+**Why:** [2.7](info_runbook_part_b.md#27-no-drift)
 
 ### 2.8 The app answers, but only to you
 
@@ -338,7 +318,7 @@ curl -sS -i -H "Authorization: Bearer $(gcloud auth print-identity-token)" "$SER
 
 Expected: first `403`, because a request without an identity is refused; then `HTTP/2 200`, `content-type: text/html` and the start of the Swagger UI's HTML. The second command is not traced, so the token stays out of the record.
 
-**Why:** [2.8](notes/info_runbook_gcp.md#28-the-app-answers-but-only-to-you)
+**Why:** [2.8](info_runbook_part_b.md#28-the-app-answers-but-only-to-you)
 
 ### 2.9 The start-up in the logs
 
@@ -359,7 +339,7 @@ echo "https://console.cloud.google.com/run/detail/europe-west1/content-hub-dev-a
 
 Expected: the same start-up lines as in the terminal, in the **Logs** tab of the service.
 
-**Why:** [2.9](notes/info_runbook_gcp.md#29-the-start-up-in-the-logs)
+**Why:** [2.9](info_runbook_part_b.md#29-the-start-up-in-the-logs)
 
 <br>
 
@@ -375,7 +355,7 @@ cloud-sql-proxy --port 5433 "$(terraform -chdir=terraform/gcp/envs/dev output -r
 
 Expected: `Listening on 127.0.0.1:5433`, then `The proxy has started successfully and is ready for new connections!` Leave it running.
 
-**Why:** [3.1](notes/info_runbook_gcp.md#31-start-the-auth-proxy)
+**Why:** [3.1](info_runbook_part_b.md#31-start-the-auth-proxy)
 
 ### 3.2 Read the database password
 
@@ -388,7 +368,7 @@ echo ${#DB_PASSWORD}
 
 Expected: `32`, the password length. `0` means that `PROJECT_ID` is empty; set it again as in [Before you start](#before-you-start).
 
-**Why:** [3.2](notes/info_runbook_gcp.md#32-read-the-database-password)
+**Why:** [3.2](info_runbook_part_b.md#32-read-the-database-password)
 
 ### 3.3 Run the schema, then the seed
 
@@ -408,7 +388,7 @@ Expected: 12 `CREATE TABLE` lines, 12 `COPY <n>` lines (190 rows), 7 `setval` re
 
 If it stops with an `ERROR`, do not run it again: the tables created before the error already exist.
 
-**Why:** [3.3](notes/info_runbook_gcp.md#33-run-the-schema-then-the-seed)
+**Why:** [3.3](info_runbook_part_b.md#33-run-the-schema-then-the-seed)
 
 ### 3.4 Look at the tables in Cloud SQL Studio (optional)
 
@@ -444,9 +424,9 @@ Cloud SQL Studio is the query editor in the Console. The **Databases** page list
    Expected: 13 rows in the **Results** grid, ids 1 to 13.
 
 - **Read only:** change nothing here; the checks in part 4 expect the seed as it is.
-- **It asks to enable an API:** stop. Enabling a service is a Part A request, not a step of this run.
+- **It asks to enable an API:** stop. Enabling a service belongs to Part A, not to this run.
 
-**Why and more queries:** [3.4](notes/info_runbook_gcp.md#34-look-at-the-tables-in-cloud-sql-studio)
+**Why and more queries:** [3.4](info_runbook_part_b.md#34-look-at-the-tables-in-cloud-sql-studio)
 
 ### 3.5 Stop the Auth Proxy and forget the password
 
@@ -464,7 +444,7 @@ Cloud SQL Studio is the query editor in the Console. The **Databases** page list
 
 ### 4.1 Start the app proxy
 
-In the **second terminal**, in the repository root. It needs the component from step 1.7; without it, `gcloud` asks to install it and, with an apt install, stops with `component manager is disabled`.
+In the **second terminal**, in the repository root. It needs the component from step 1.6; without it, `gcloud` asks to install it and, with an apt install, stops with `component manager is disabled`.
 
 ```bash
 PROJECT_ID=$(terraform -chdir=terraform/gcp/envs/dev output -raw sql_connection_name | cut -d: -f1)
@@ -479,7 +459,7 @@ Expected: it keeps running and prints the local address, `http://127.0.0.1:8080`
 gcloud run services add-iam-policy-binding content-hub-dev-app --region=europe-west1 --project="$PROJECT_ID" --member=user:YOUR_EMAIL --role=roles/run.invoker
 ```
 
-**Why:** [4.1](notes/info_runbook_gcp.md#41-start-the-app-proxy)
+**Why:** [4.1](info_runbook_part_b.md#41-start-the-app-proxy)
 
 ### 4.2 The API
 
@@ -495,7 +475,7 @@ In the **first terminal**:
 | `/api/me`      | `401` with `{"detail":"Not signed in"}` |
 | `/api/unknown` | `404` with `{"detail":"Not Found"}`     |
 
-**Why:** [4.2](notes/info_runbook_gcp.md#42-the-api)
+**Why:** [4.2](info_runbook_part_b.md#42-the-api)
 
 ### 4.3 The browser
 
@@ -517,7 +497,7 @@ Every address below starts with `http://localhost:8080`, the app proxy.
 
 **Logged out after a pause:** after about 15 minutes without a request, Cloud Run scales to zero and the mock sessions are gone. Log in again (step 4).
 
-**Why:** [4.3](notes/info_runbook_gcp.md#43-the-browser)
+**Why:** [4.3](info_runbook_part_b.md#43-the-browser)
 
 ### 4.4 Look at the metrics in the Console (optional)
 
@@ -557,7 +537,7 @@ If it fails on one resource, stop and read the error: the remaining resources ke
 
 **Console:** open the links of steps 2.4 and 2.6 again. Expected: none of them shows a resource of this app; Part A's resources stay.
 
-**Why:** [5.1](notes/info_runbook_gcp.md#51-destroy-every-resource-of-this-app)
+**Why:** [5.1](info_runbook_part_b.md#51-destroy-every-resource-of-this-app)
 
 ### 5.2 No instance left
 
@@ -567,7 +547,7 @@ If it fails on one resource, stop and read the error: the remaining resources ke
 
 Expected: `Listed 0 items.` In a new terminal, set `PROJECT_ID` first, as in [Before you start](#before-you-start); the outputs are gone after `destroy`.
 
-- **Never `gcloud projects delete`:** it removes Part A and the pipeline's state with it.
+- **Part A stays:** remove it only when the whole project is finished, with [part 4 of the platform set-up](runbook_part_a_platform_setup.md#4-remove-part-a).
 - **The next run:** gets a new instance name and needs part 3 again.
 
-**Why:** [5.2](notes/info_runbook_gcp.md#52-no-instance-left)
+**Why:** [5.2](info_runbook_part_b.md#52-no-instance-left)

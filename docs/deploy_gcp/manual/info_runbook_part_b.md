@@ -1,6 +1,6 @@
 # Runbook explained: the reasons behind each step
 
-> The reasons behind the steps of [runbook_gcp.md](../runbook_gcp.md). The headings use the runbook's step numbers; steps that need no explanation are left out.
+> The reasons behind the steps of [runbook_part_b_deployment.md](runbook_part_b_deployment.md). The headings use the runbook's step numbers; steps that need no explanation are left out. The reasons for Part A are in [its own runbook](runbook_part_a_platform_setup.md#what-part-a-is).
 
 <br>
 
@@ -8,7 +8,7 @@
 
 | Service               | Created by               | Used for                                                                                                   |
 | --------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| **Cloud Billing**     | Part A                   | The billing account (or the Free Trial credit) and the budget alerts at 50 % and 90 %                      |
+| **Cloud Billing**     | Part A                   | The billing account (or the Free Trial credit) and the budget alerts                                       |
 | **Cloud Storage**     | Part A                   | The state bucket `<project-id>-tfstate`; this app's state is under the prefix `content-hub-dev`            |
 | **IAM**               | This app (`iam.tf`)      | The service account `content-hub-dev-app`, with the **Cloud SQL Client** role and access to the one secret |
 | **Artifact Registry** | This app (`registry.tf`) | The Docker repository that stores the image you push in step 2.5                                           |
@@ -17,7 +17,7 @@
 | **Cloud Run**         | This app (`run.tf`)      | Runs the container; private, so every request must carry the identity of someone allowed to call it        |
 | **Cloud Logging**     | Automatic                | Collects what the container prints, such as `Application startup complete` (step 2.9)                      |
 
-Two programs on your laptop are not services: the Cloud SQL Auth Proxy (step 1.6) and the app proxy, `gcloud run services proxy` (step 4.1).
+Two programs on your laptop are not services: the Cloud SQL Auth Proxy (step 1.5) and the app proxy, `gcloud run services proxy` (step 4.1).
 
 <br>
 
@@ -50,27 +50,18 @@ Two kinds of record prove the deployment together: **terminal output** saved as 
 
 The first login is for `gcloud`, the second for Terraform and the Auth Proxy (Application Default Credentials). Both are saved in `~/.config/gcloud/` and are not tied to one project.
 
-### 1.2 Part A request: two more APIs
-
-[Part A](../cloud_architecture_gcp.md#part-a)'s `scripts/bootstrap.sh` enables `run`, `artifactregistry` and `iam`, but not these two:
-
-- **Cloud SQL Admin API** (`sqladmin`): Terraform uses it to create and delete the instance; the Auth Proxy uses it to find the instance.
-- **Secret Manager API** (`secretmanager`): it stores the secret that holds `DATABASE_URL`.
-
-An API stays enabled after `destroy`, so after the first run both are already on. Enabling only adds to the project, so it is a request to Part A that this repository may make by hand.
-
-### 1.4 Connect Terraform to the state bucket
+### 1.3 Connect Terraform to the state bucket
 
 - **Downloads the providers** (`google` and `random`) into `.terraform/`. The committed lock file decides their exact versions.
 - **Connects to the state bucket:** Terraform reads and writes its state in `gs://<project-id>-tfstate/content-hub-dev/`, not in a local file. Other states in the same bucket stay apart under their own prefixes.
 
-### 1.5 Let Docker push to Artifact Registry
+### 1.4 Let Docker push to Artifact Registry
 
 The command adds `gcloud` as the login helper for `europe-west1-docker.pkg.dev` in `~/.docker/config.json`, so `docker push` needs no password.
 
 **`docker info`:** Docker Desktop runs the Docker engine inside a small virtual machine. When the link to it is broken, every `docker` command answers `500 Internal Server Error`, so a broken engine shows up here and not in the middle of step 2.5.
 
-### 1.6 Install the Cloud SQL Auth Proxy
+### 1.5 Install the Cloud SQL Auth Proxy
 
 - **Why you need it:** the Cloud SQL instance has a public IP address, but no address is on its allow list, so `psql` cannot connect to it directly.
 - **How it connects:** the proxy logs in with your Google account (step 1.1) and opens an encrypted tunnel; `psql` sees a normal local database on port `5433`.
@@ -112,7 +103,7 @@ Cloud Run starts the image during `apply`, so the image must be in the registry 
 | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------- |
 | **Where it builds**  | A virtual machine on the laptop                       | A temporary machine in GCP                                    |
 | **What is uploaded** | The finished image                                    | The source folder                                             |
-| **Set-up**           | Docker Desktop and the credential helper (step 1.5)   | The Cloud Build API on the Part A project, and its IAM grants |
+| **Set-up**           | Docker Desktop and the credential helper (step 1.4)   | The Cloud Build API on the Part A project, and its IAM grants |
 | **Cost**             | None                                                  | Build minutes, with a free tier                               |
 | **Weak point**       | Docker Desktop's network and engine (the hangs above) | One more GCP service to enable, grant and keep track of       |
 
@@ -141,7 +132,7 @@ A second `plan` after `apply` should find nothing left to do. A listed change us
 
 This step checks the start-up from **inside** Cloud Run.
 
-- **`PROJECT_ID`:** typed once at the start of the run, in [Before you start](../runbook_gcp.md#before-you-start).
+- **`PROJECT_ID`:** typed once at the start of the run, in [Before you start](runbook_part_b_deployment.md#before-you-start).
 - **The time filter:** `destroy` removes the service, but Cloud Logging keeps its entries for 30 days. Every run's service has the same name, so without `timestamp>=` the entries of an earlier run mix in.
 - **`Application startup complete.`:** Uvicorn prints it when the lifespan has finished, and the lifespan opens the connection pool. So the container started, read `DATABASE_URL` from the secret and reached the database.
 

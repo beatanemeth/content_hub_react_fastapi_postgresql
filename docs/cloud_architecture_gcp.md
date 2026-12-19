@@ -23,18 +23,18 @@ This document applies [cloud_architecture.md](cloud_architecture.md) to GCP: it 
 
 ## Part A
 
-**Where it comes from:** the project of the pipeline repository (`../gcp-content-intelligence-platform_implementation/`), created by its `scripts/bootstrap.sh`: `gcloud` commands, run once, with no Terraform state. This repository never changes the pipeline repository.
+**Where it comes from:** the maintainer creates it once, by hand, with the `gcloud` commands of the [platform set-up runbook](deploy_gcp/manual/runbook_part_a_platform_setup.md). It has no Terraform state.
 
 | Part A provides         | Value                                                              |
 | ----------------------- | ------------------------------------------------------------------ |
-| **Project and billing** | The pipeline's project, with the Free Trial credit                 |
+| **Project and billing** | One GCP project, with the Free Trial credit                        |
 | **Budget alert**        | Alerts only; it never stops spending                               |
 | **State bucket**        | `<project-id>-tfstate`; this app uses the prefix `content-hub-dev` |
 | **Region**              | `europe-west1`                                                     |
-| **APIs**                | Cloud Run and Artifact Registry, among others                      |
+| **APIs**                | The 7 that Part B uses, and the Billing Budget API                 |
 
-- **Missing APIs, a Part A request:** `sqladmin` and `secretmanager`. The maintainer enables them by hand with `gcloud services enable`, and the runbook records it. Never a `google_project_service` resource: `terraform destroy` would turn the API off for the whole project.
-- **Never `gcloud projects delete`:** it removes Part A and the pipeline's state with it.
+- **APIs belong to Part A:** the maintainer enables them by hand with `gcloud services enable`. Never a `google_project_service` resource: `terraform destroy` would turn the API off for the whole project.
+- **Never `gcloud projects delete` after a run:** it removes Part A, with the state of every app in its bucket. Delete the project only when it is finished.
 
 <br>
 
