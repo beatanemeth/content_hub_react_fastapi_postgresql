@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 
 ## Project context
 
-- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, and its **React** client, step by step. v0.1.0 built the mock session, the option routes and the post routes on in-memory data. v0.2.0 moved them to **PostgreSQL** with `asyncpg`, and added an exception handler for database errors and a CI workflow. v0.3.0 moves the backend into `backend/` and adds a React frontend with Vite and Tailwind CSS in `frontend/`. v0.4.0 deploys the app to **GCP** as one container, with **Docker** and **Terraform**, and documents one real run, from `apply` to `destroy`.
+- **Purpose:** a learning project to rebuild a JSON REST API with **FastAPI** and **Python**, and its **React** client, step by step. v0.1.0 built the mock session, the option routes and the post routes on in-memory data. v0.2.0 moved them to **PostgreSQL** with `asyncpg`, and added an exception handler for database errors and a CI workflow. v0.3.0 moves the backend into `backend/` and adds a React frontend with Vite and Tailwind CSS in `frontend/`. v0.4.0 deploys the app to **GCP** as one container, with **Docker** and **Terraform**, and documents two real runs, from `apply` to `destroy`: one manual, one from GitHub Actions.
 - **Goals:** `brainstorming/INFO_BOOTSTRAP_<YYYY-MM-DD>.md` (local, git-ignored) are the starting files of the Claude set-up, one per run; the newest holds the current goals. They are the maintainer's own files: read them, never edit them.
 - **Roadmap:** the backend ([evolution_roadmap_backend.md](docs/claude/evolution_roadmap_backend.md)) and the frontend ([evolution_roadmap_frontend.md](docs/claude/evolution_roadmap_frontend.md)) are done at v0.3.0; the contract is in [api_endpoints.md](docs/claude/api_endpoints.md). The GCP deployment is done at v0.4.0; the design is in [cloud_architecture.md](docs/cloud_architecture.md), and the GCP plan in [cloud_architecture_gcp.md](docs/cloud_architecture_gcp.md). Its branches start from and merge into `feature/gcp-deployment`. One step of the roadmap is one step of the work.
 - **A new tool or dependency:** propose its `.claude/settings.json` lines (allow its offline checks, ask before it changes anything, deny what acts outside the repository) and its `.gitignore` lines in the same change. Write them only after the maintainer agrees.
@@ -33,7 +33,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 | `README.md`               | The description of the repository for its readers                                        |
 | `docs/notes/`             | The notes behind the design choices, linked from the API contract                        |
 | `docs/deploy_gcp/`        | The GCP runbooks (Part A, Part B), in `manual/` (with the reasons) and `github_actions/` |
-| `docs/real_run_gcp/`      | The cleaned records and screenshots of the real GCP run, in `manual/`                    |
+| `docs/real_run_gcp/`      | The records and screenshots of the real GCP runs, in `manual/` and `github_actions/`     |
 | `docs/claude/`            | Reference docs for Claude, linked from the rules                                         |
 | `.build/`                 | The raw records of a run, with the project ID; git-ignored                               |
 | `LICENSE`                 | The MIT License for the code; the folders it does not cover are listed at its top        |

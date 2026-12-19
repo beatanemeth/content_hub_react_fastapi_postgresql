@@ -1,0 +1,874 @@
+2026-12-19T19:08:35.2837466Z Current runner version: '2.338.2'
+2026-12-19T19:08:35.2862349Z ##[group]Runner Image Provisioner
+2026-12-19T19:08:35.2863198Z Hosted Compute Agent
+2026-12-19T19:08:35.2863878Z Version: 20261207.648
+2026-12-19T19:08:35.2864529Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T19:08:35.2865240Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T19:08:35.2865975Z Worker ID: {98e2d156-24bd-4af8-bc91-7149b17d2f16}
+2026-12-19T19:08:35.2866672Z Region: centralus
+2026-12-19T19:08:35.2867337Z Cloud: Azure
+2026-12-19T19:08:35.2867865Z ##[endgroup]
+2026-12-19T19:08:35.2869559Z ##[group]Operating System
+2026-12-19T19:08:35.2870238Z Ubuntu
+2026-12-19T19:08:35.2870761Z 26.04.1
+2026-12-19T19:08:35.2871296Z LTS
+2026-12-19T19:08:35.2871831Z ##[endgroup]
+2026-12-19T19:08:35.2872380Z ##[group]Runner Image
+2026-12-19T19:08:35.2873020Z Image: ubuntu-26.04
+2026-12-19T19:08:35.2873577Z Version: 20261214.36.1
+2026-12-19T19:08:35.2875149Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T19:08:35.2876612Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T19:08:35.2877575Z ##[endgroup]
+2026-12-19T19:08:35.2878795Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T19:08:35.2880953Z Contents: read
+2026-12-19T19:08:35.2881555Z Metadata: read
+2026-12-19T19:08:35.2882105Z ##[endgroup]
+2026-12-19T19:08:35.2884030Z Secret source: Actions
+2026-12-19T19:08:35.2884914Z Cache mode: write
+2026-12-19T19:08:35.2885747Z Prepare workflow directory
+2026-12-19T19:08:35.3344320Z Prepare all required actions
+2026-12-19T19:08:35.3392597Z Getting action download info
+2026-12-19T19:08:35.6584069Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-19T19:08:35.7900613Z Download action repository 'google-github-actions/auth@v3' (SHA:9f7340860df7cdfaba9f643d21e26ff0024a5e77)
+2026-12-19T19:08:36.0840676Z Download action repository 'google-github-actions/setup-gcloud@v3' (SHA:aa5489c8933f4cc7a4f7d45035b3b1440c9c10db)
+2026-12-19T19:08:36.3901655Z Download action repository 'hashicorp/setup-terraform@v4' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+2026-12-19T19:08:36.7872847Z Complete job name: destroy
+2026-12-19T19:08:36.8634333Z ##[group]Run actions/checkout@v7
+2026-12-19T19:08:36.8635653Z with:
+2026-12-19T19:08:36.8636414Z   repository: beatanemeth/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:36.8643778Z   token: ***
+2026-12-19T19:08:36.8644372Z   ssh-strict: true
+2026-12-19T19:08:36.8644958Z   ssh-user: git
+2026-12-19T19:08:36.8645594Z   persist-credentials: true
+2026-12-19T19:08:36.8646271Z   clean: true
+2026-12-19T19:08:36.8646931Z   sparse-checkout-cone-mode: true
+2026-12-19T19:08:36.8647664Z   fetch-depth: 1
+2026-12-19T19:08:36.8648248Z   fetch-tags: false
+2026-12-19T19:08:36.8648969Z   show-progress: true
+2026-12-19T19:08:36.8649585Z   lfs: false
+2026-12-19T19:08:36.8650214Z   submodules: false
+2026-12-19T19:08:36.8650826Z   set-safe-directory: true
+2026-12-19T19:08:36.8651600Z   allow-unsafe-pr-checkout: false
+2026-12-19T19:08:36.8652475Z env:
+2026-12-19T19:08:36.8653063Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:36.8653780Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:36.8654576Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:36.8655196Z   TF_INPUT: false
+2026-12-19T19:08:36.8655839Z   TF_VAR_project_id: ***
+2026-12-19T19:08:36.8656501Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:36.8657118Z ##[endgroup]
+2026-12-19T19:08:36.9674999Z Syncing repository: beatanemeth/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:36.9679091Z ##[group]Getting Git version info
+2026-12-19T19:08:36.9681311Z Working directory is '/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql'
+2026-12-19T19:08:36.9684414Z [command]/usr/bin/git version
+2026-12-19T19:08:36.9685463Z git version 2.56.1
+2026-12-19T19:08:36.9689015Z ##[endgroup]
+2026-12-19T19:08:36.9695857Z Temporarily overriding HOME='/home/runner/work/_temp/b2565f35-af44-46db-9fe4-2129f59cd1c0' before making global git config changes
+2026-12-19T19:08:36.9699075Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T19:08:36.9702371Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:36.9707165Z Deleting the contents of '/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql'
+2026-12-19T19:08:36.9710275Z ##[group]Determining repository object format
+2026-12-19T19:08:36.9712730Z ##[endgroup]
+2026-12-19T19:08:36.9715024Z ##[group]Initializing the repository
+2026-12-19T19:08:36.9717195Z [command]/usr/bin/git init /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:36.9804349Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T19:08:36.9806178Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T19:08:36.9807661Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T19:08:36.9809201Z hint: call:
+2026-12-19T19:08:36.9809906Z hint:
+2026-12-19T19:08:36.9810695Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T19:08:36.9811685Z hint:
+2026-12-19T19:08:36.9812556Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T19:08:36.9813952Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T19:08:36.9815327Z hint:
+2026-12-19T19:08:36.9816129Z hint: 	git branch -m <name>
+2026-12-19T19:08:36.9817241Z hint:
+2026-12-19T19:08:36.9818200Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T19:08:36.9822499Z Initialized empty Git repository in /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git/
+2026-12-19T19:08:36.9836580Z [command]/usr/bin/git remote add origin https://github.com/beatanemeth/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:36.9877179Z ##[endgroup]
+2026-12-19T19:08:36.9878870Z ##[group]Disabling automatic garbage collection
+2026-12-19T19:08:36.9880241Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T19:08:36.9931187Z ##[endgroup]
+2026-12-19T19:08:36.9933084Z ##[group]Setting up auth
+2026-12-19T19:08:36.9937026Z Removing SSH command configuration
+2026-12-19T19:08:36.9938999Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T19:08:36.9964289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T19:08:37.0396053Z Removing HTTP extra header
+2026-12-19T19:08:37.0402189Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T19:08:37.0430378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T19:08:37.0630679Z Removing includeIf entries pointing to credentials config files
+2026-12-19T19:08:37.0635431Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T19:08:37.0660812Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T19:08:37.0864846Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T19:08:37.0894502Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git.path /home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:08:37.0919102Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:08:37.0947835Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:08:37.0972141Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:08:37.0994748Z ##[endgroup]
+2026-12-19T19:08:37.0995840Z ##[group]Fetching the repository
+2026-12-19T19:08:37.1000226Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f5c7fb03cf1e9ccb9720cb185baa161bbe3c4cea:refs/remotes/origin/main
+2026-12-19T19:08:37.8636491Z From https://github.com/beatanemeth/content_hub_react_fastapi_postgresql
+2026-12-19T19:08:37.8637418Z  * [new ref]         f5c7fb03cf1e9ccb9720cb185baa161bbe3c4cea -> origin/main
+2026-12-19T19:08:37.8646723Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-19T19:08:37.8674003Z   origin/main
+2026-12-19T19:08:37.8682996Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-19T19:08:37.8705936Z f5c7fb03cf1e9ccb9720cb185baa161bbe3c4cea
+2026-12-19T19:08:37.8709101Z ##[endgroup]
+2026-12-19T19:08:37.8709827Z ##[group]Determining the checkout info
+2026-12-19T19:08:37.8711187Z ##[endgroup]
+2026-12-19T19:08:37.8716381Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T19:08:37.8769927Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T19:08:37.8799858Z ##[group]Checking out the ref
+2026-12-19T19:08:37.8802292Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T19:08:37.9164244Z Switched to a new branch 'main'
+2026-12-19T19:08:37.9169227Z branch 'main' set up to track 'origin/main'.
+2026-12-19T19:08:37.9177872Z ##[endgroup]
+2026-12-19T19:08:37.9215720Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T19:08:37.9236901Z f5c7fb03cf1e9ccb9720cb185baa161bbe3c4cea
+2026-12-19T19:08:37.9483540Z ##[group]Run google-github-actions/auth@v3
+2026-12-19T19:08:37.9483975Z with:
+2026-12-19T19:08:37.9484712Z   workload_identity_provider: ***
+
+2026-12-19T19:08:37.9485301Z   service_account: ***
+
+2026-12-19T19:08:37.9485710Z   project_id: ***
+2026-12-19T19:08:37.9486075Z   create_credentials_file: true
+2026-12-19T19:08:37.9486443Z   export_environment_variables: true
+2026-12-19T19:08:37.9486857Z   universe: googleapis.com
+2026-12-19T19:08:37.9487188Z   cleanup_credentials: true
+2026-12-19T19:08:37.9487586Z   access_token_lifetime: 3600s
+2026-12-19T19:08:37.9488079Z   access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+2026-12-19T19:08:37.9488878Z   id_token_include_email: false
+2026-12-19T19:08:37.9489248Z env:
+2026-12-19T19:08:37.9489579Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:37.9489967Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:37.9490336Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:37.9490684Z   TF_INPUT: false
+2026-12-19T19:08:37.9491094Z   TF_VAR_project_id: ***
+2026-12-19T19:08:37.9491508Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:37.9491836Z ##[endgroup]
+2026-12-19T19:08:38.2193191Z Created credentials file at "/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json"
+2026-12-19T19:08:38.3980430Z ##[group]Run google-github-actions/setup-gcloud@v3
+2026-12-19T19:08:38.3980831Z with:
+2026-12-19T19:08:38.3981143Z   version: latest
+2026-12-19T19:08:38.3981455Z   skip_install: false
+2026-12-19T19:08:38.3981729Z   cache: false
+2026-12-19T19:08:38.3982010Z env:
+2026-12-19T19:08:38.3982524Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:38.3982842Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:38.3983181Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:38.3983488Z   TF_INPUT: false
+2026-12-19T19:08:38.3984124Z   TF_VAR_project_id: ***
+2026-12-19T19:08:38.3984593Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:38.3985199Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:38.3986117Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:38.3987066Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:38.3987716Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:08:38.3988094Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:08:38.3988879Z   GCLOUD_PROJECT: ***
+2026-12-19T19:08:38.3989234Z   GCP_PROJECT: ***
+2026-12-19T19:08:38.3989564Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:08:38.3989837Z ##[endgroup]
+2026-12-19T19:08:39.1087135Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/78ad1c6d-f847-4cb1-a656-fe176460d7f7 -f /home/runner/work/_temp/db90dca5-1f5b-41c4-a43c-d4b63eecc782
+2026-12-19T19:08:42.8487798Z Successfully authenticated
+2026-12-19T19:08:42.8604525Z ##[group]Run project_number="$(gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectNumber)')"
+2026-12-19T19:08:42.8605475Z project_number="$(gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectNumber)')"
+2026-12-19T19:08:42.8606050Z echo "::add-mask::$project_number"
+2026-12-19T19:08:42.8635577Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:08:42.8636123Z env:
+2026-12-19T19:08:42.8636738Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:42.8637106Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:42.8637573Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:42.8637882Z   TF_INPUT: false
+2026-12-19T19:08:42.8638613Z   TF_VAR_project_id: ***
+2026-12-19T19:08:42.8638949Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:42.8639694Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:42.8640865Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:42.8641811Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:42.8642487Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:08:42.8642903Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:08:42.8643263Z   GCLOUD_PROJECT: ***
+2026-12-19T19:08:42.8643632Z   GCP_PROJECT: ***
+2026-12-19T19:08:42.8643960Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:08:42.8644395Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:08:42.8644851Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:08:42.8645247Z ##[endgroup]
+2026-12-19T19:08:43.9368004Z ##[group]Run hashicorp/setup-terraform@v4
+2026-12-19T19:08:43.9368536Z with:
+2026-12-19T19:08:43.9368963Z   terraform_version: ~1.16.0
+2026-12-19T19:08:43.9369387Z   terraform_wrapper: false
+2026-12-19T19:08:43.9369741Z   cli_config_credentials_hostname: app.terraform.io
+2026-12-19T19:08:43.9370121Z env:
+2026-12-19T19:08:43.9370900Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:43.9371234Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:43.9371602Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:43.9371921Z   TF_INPUT: false
+2026-12-19T19:08:43.9372267Z   TF_VAR_project_id: ***
+2026-12-19T19:08:43.9372575Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:43.9373233Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:43.9374364Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:43.9375372Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:43.9376029Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:08:43.9376399Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:08:43.9376738Z   GCLOUD_PROJECT: ***
+2026-12-19T19:08:43.9377070Z   GCP_PROJECT: ***
+2026-12-19T19:08:43.9377438Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:08:43.9377807Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:08:43.9378430Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:08:43.9379233Z ##[endgroup]
+2026-12-19T19:08:44.5308175Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/47403fbc-b79e-41aa-af61-2882e62a65f6
+2026-12-19T19:08:45.3270502Z ##[group]Run terraform -chdir="$TF_DIR" init -backend-config="bucket=$STATE_BUCKET"
+2026-12-19T19:08:45.3271186Z terraform -chdir="$TF_DIR" init -backend-config="bucket=$STATE_BUCKET"
+2026-12-19T19:08:45.3294417Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:08:45.3294906Z env:
+2026-12-19T19:08:45.3295361Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:45.3295772Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:45.3296144Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:45.3296486Z   TF_INPUT: false
+2026-12-19T19:08:45.3296890Z   TF_VAR_project_id: ***
+2026-12-19T19:08:45.3297213Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:45.3297996Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:45.3299234Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:45.3300144Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:45.3300799Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:08:45.3301160Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:08:45.3301493Z   GCLOUD_PROJECT: ***
+2026-12-19T19:08:45.3301839Z   GCP_PROJECT: ***
+2026-12-19T19:08:45.3302132Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:08:45.3302562Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:08:45.3302995Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:08:45.3303514Z   STATE_BUCKET: ***
+2026-12-19T19:08:45.3303829Z ##[endgroup]
+2026-12-19T19:08:45.3596160Z Initializing the backend...
+2026-12-19T19:08:46.5147201Z 
+2026-12-19T19:08:46.5148381Z Successfully configured the backend "gcs"! Terraform will automatically
+2026-12-19T19:08:46.5149483Z use this backend unless the backend configuration changes.
+2026-12-19T19:08:46.5150168Z 
+2026-12-19T19:08:47.9357952Z Initializing modules...
+2026-12-19T19:08:47.9381702Z - content_hub in ../../modules/content_hub
+2026-12-19T19:08:47.9383917Z 
+2026-12-19T19:08:47.9413300Z Initializing provider plugins...
+2026-12-19T19:08:47.9414057Z - Reusing previous version of hashicorp/google from the dependency lock file
+2026-12-19T19:08:48.0775145Z - Reusing previous version of hashicorp/random from the dependency lock file
+2026-12-19T19:08:48.2540697Z - Installing hashicorp/google v8.12.0...
+2026-12-19T19:08:50.1075917Z - Installed hashicorp/google v8.12.0 (signed by HashiCorp)
+2026-12-19T19:08:50.2782386Z - Installing hashicorp/random v3.9.1...
+2026-12-19T19:08:50.7057286Z - Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+2026-12-19T19:08:50.7057871Z 
+2026-12-19T19:08:50.7070050Z Terraform has been successfully initialized!
+2026-12-19T19:08:50.7441367Z ##[group]Run terraform -chdir="$TF_DIR" destroy -auto-approve -no-color 2>&1 |
+2026-12-19T19:08:50.7442248Z terraform -chdir="$TF_DIR" destroy -auto-approve -no-color 2>&1 |
+2026-12-19T19:08:50.7443111Z   sed -uE -e 's|https://[a-z0-9.-]+\.run\.app|<service-url>|g' -e 's|(etag +=) "[^ ]+"|\1 "<etag>"|g'
+2026-12-19T19:08:50.7465820Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:08:50.7466246Z env:
+2026-12-19T19:08:50.7467137Z   GCP_PROJECT_ID: ***
+2026-12-19T19:08:50.7467574Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:08:50.7468055Z   TF_IN_AUTOMATION: true
+2026-12-19T19:08:50.7468570Z   TF_INPUT: false
+2026-12-19T19:08:50.7468913Z   TF_VAR_project_id: ***
+2026-12-19T19:08:50.7469262Z   TF_VAR_image_tag: unused
+2026-12-19T19:08:50.7469900Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:50.7471009Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:50.7471924Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:08:50.7472564Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:08:50.7472929Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:08:50.7473286Z   GCLOUD_PROJECT: ***
+2026-12-19T19:08:50.7473573Z   GCP_PROJECT: ***
+2026-12-19T19:08:50.7474067Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:08:50.7474609Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:08:50.7475082Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:08:50.7475522Z ##[endgroup]
+2026-12-19T19:08:52.6993303Z Acquiring state lock. This may take a few moments...
+2026-12-19T19:08:54.1995443Z module.content_hub.ephemeral.random_password.db_user: Opening...
+2026-12-19T19:08:54.2019812Z module.content_hub.random_id.instance_suffix: Refreshing state... [id=MtPIGA]
+2026-12-19T19:08:54.2631362Z module.content_hub.google_service_account.app: Refreshing state... [id=projects/***/serviceAccounts/content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:08:54.2640426Z module.content_hub.google_artifact_registry_repository.app: Refreshing state... [id=projects/***/locations/europe-west1/repositories/content-hub-dev-app]
+2026-12-19T19:08:54.2642711Z module.content_hub.google_secret_manager_secret.database_url: Refreshing state... [id=projects/***/secrets/content-hub-dev-database-url]
+2026-12-19T19:08:54.2681760Z module.content_hub.google_sql_database_instance.main: Refreshing state... [id=content-hub-dev-db-32d3c818]
+2026-12-19T19:08:54.2720429Z module.content_hub.ephemeral.random_password.db_user: Opening complete after 0s
+2026-12-19T19:08:54.8239575Z module.content_hub.google_project_iam_member.app_sql_client: Refreshing state... [id=***/roles/cloudsql.client/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:08:54.8241696Z module.content_hub.google_secret_manager_secret_iam_member.app_database_url: Refreshing state... [id=projects/***/secrets/content-hub-dev-database-url/roles/secretmanager.secretAccessor/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:08:55.1488563Z module.content_hub.google_sql_database.main: Refreshing state... [id=projects/***/instances/content-hub-dev-db-32d3c818/databases/content_hub]
+2026-12-19T19:08:55.1491958Z module.content_hub.google_sql_user.app: Refreshing state... [id=content_hub//content-hub-dev-db-32d3c818]
+2026-12-19T19:08:55.9478411Z module.content_hub.google_secret_manager_secret_version.database_url: Refreshing state... [id=projects/***/secrets/content-hub-dev-database-url/versions/1]
+2026-12-19T19:08:56.0297704Z module.content_hub.google_cloud_run_v2_service.app: Refreshing state... [id=projects/***/locations/europe-west1/services/content-hub-dev-app]
+2026-12-19T19:08:56.8567447Z module.content_hub.ephemeral.random_password.db_user: Closing...
+2026-12-19T19:08:56.8574678Z module.content_hub.ephemeral.random_password.db_user: Closing complete after 0s
+2026-12-19T19:08:57.0598135Z 
+2026-12-19T19:08:57.0599276Z Terraform used the selected providers to generate the following execution
+2026-12-19T19:08:57.0599959Z plan. Resource actions are indicated with the following symbols:
+2026-12-19T19:08:57.0600958Z   - destroy
+2026-12-19T19:08:57.0601178Z 
+2026-12-19T19:08:57.0601362Z Terraform will perform the following actions:
+2026-12-19T19:08:57.0608780Z 
+2026-12-19T19:08:57.0610033Z   # module.content_hub.google_artifact_registry_repository.app will be destroyed
+2026-12-19T19:08:57.0611278Z   - resource "google_artifact_registry_repository" "app" {
+2026-12-19T19:08:57.0612115Z       - cleanup_policy_dry_run = false -> null
+2026-12-19T19:08:57.0612856Z       - create_time            = "2026-12-19T18:51:53.322500Z" -> null
+2026-12-19T19:08:57.0613633Z       - deletion_policy        = "DELETE" -> null
+2026-12-19T19:08:57.0614405Z       - effective_labels       = {
+2026-12-19T19:08:57.0615036Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0615789Z         } -> null
+2026-12-19T19:08:57.0616370Z       - format                 = "DOCKER" -> null
+2026-12-19T19:08:57.0617527Z       - id                     = "projects/***/locations/europe-west1/repositories/content-hub-dev-app" -> null
+2026-12-19T19:08:57.0618626Z       - labels                 = {} -> null
+2026-12-19T19:08:57.0619622Z       - location               = "europe-west1" -> null
+2026-12-19T19:08:57.0620363Z       - mode                   = "STANDARD_REPOSITORY" -> null
+2026-12-19T19:08:57.0621219Z       - name                   = "content-hub-dev-app" -> null
+2026-12-19T19:08:57.0622169Z       - project                = "***" -> null
+2026-12-19T19:08:57.0623197Z       - registry_uri           = "europe-west1-docker.pkg.dev/***/content-hub-dev-app" -> null
+2026-12-19T19:08:57.0624131Z       - repository_id          = "content-hub-dev-app" -> null
+2026-12-19T19:08:57.0625099Z       - terraform_labels       = {
+2026-12-19T19:08:57.0625810Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0626527Z         } -> null
+2026-12-19T19:08:57.0627206Z       - update_time            = "2026-12-19T18:52:34.379219Z" -> null
+2026-12-19T19:08:57.0627887Z         # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0628541Z 
+2026-12-19T19:08:57.0628925Z       - vulnerability_scanning_config {
+2026-12-19T19:08:57.0629624Z           - enablement_state        = "SCANNING_DISABLED" -> null
+2026-12-19T19:08:57.0630561Z           - enablement_state_reason = "API containerscanning.googleapis.com is not enabled." -> null
+2026-12-19T19:08:57.0631492Z             # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0632214Z         }
+2026-12-19T19:08:57.0632709Z     }
+2026-12-19T19:08:57.0633032Z 
+2026-12-19T19:08:57.0633542Z   # module.content_hub.google_cloud_run_v2_service.app will be destroyed
+2026-12-19T19:08:57.0634361Z   - resource "google_cloud_run_v2_service" "app" {
+2026-12-19T19:08:57.0635071Z       - annotations             = {} -> null
+2026-12-19T19:08:57.0635770Z       - conditions              = [
+2026-12-19T19:08:57.0636323Z           - {
+2026-12-19T19:08:57.0636989Z               - last_transition_time = "2026-12-19T19:00:32.638414Z"
+2026-12-19T19:08:57.0637758Z               - state                = "CONDITION_SUCCEEDED"
+2026-12-19T19:08:57.0638646Z               - type                 = "RoutesReady"
+2026-12-19T19:08:57.0639396Z                 # (5 unchanged attributes hidden)
+2026-12-19T19:08:57.0640029Z             },
+2026-12-19T19:08:57.0640569Z           - {
+2026-12-19T19:08:57.0641266Z               - last_transition_time = "2026-12-19T19:00:19.936037Z"
+2026-12-19T19:08:57.0641999Z               - state                = "CONDITION_SUCCEEDED"
+2026-12-19T19:08:57.0642842Z               - type                 = "ConfigurationsReady"
+2026-12-19T19:08:57.0643593Z                 # (5 unchanged attributes hidden)
+2026-12-19T19:08:57.0644521Z             },
+2026-12-19T19:08:57.0645328Z         ] -> null
+2026-12-19T19:08:57.0645970Z       - create_time             = "2026-12-19T19:00:15.077233Z" -> null
+2026-12-19T19:08:57.0647268Z       - creator                 = "***" -> null
+2026-12-19T19:08:57.0648026Z       - custom_audiences        = [] -> null
+2026-12-19T19:08:57.0649410Z       - default_uri_disabled    = false -> null
+2026-12-19T19:08:57.0650372Z       - deletion_policy         = "DELETE" -> null
+2026-12-19T19:08:57.0651129Z       - deletion_protection     = false -> null
+2026-12-19T19:08:57.0651819Z       - effective_annotations   = {} -> null
+2026-12-19T19:08:57.0652509Z       - effective_labels        = {
+2026-12-19T19:08:57.0653162Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0653854Z         } -> null
+2026-12-19T19:08:57.0654502Z       - etag                    = "<etag>" -> null
+2026-12-19T19:08:57.0655157Z       - generation              = "1" -> null
+2026-12-19T19:08:57.0655916Z       - iap_enabled             = false -> null
+2026-12-19T19:08:57.0656962Z       - id                      = "projects/***/locations/europe-west1/services/content-hub-dev-app" -> null
+2026-12-19T19:08:57.0657948Z       - ingress                 = "INGRESS_TRAFFIC_ALL" -> null
+2026-12-19T19:08:57.0658985Z       - invoker_iam_disabled    = false -> null
+2026-12-19T19:08:57.0659904Z       - labels                  = {} -> null
+2026-12-19T19:08:57.0660954Z       - last_modifier           = "***" -> null
+2026-12-19T19:08:57.0664040Z       - latest_created_revision = "projects/***/locations/europe-west1/services/content-hub-dev-app/revisions/content-hub-dev-app-00001-srn" -> null
+2026-12-19T19:08:57.0665229Z       - latest_ready_revision   = "projects/***/locations/europe-west1/services/content-hub-dev-app/revisions/content-hub-dev-app-00001-srn" -> null
+2026-12-19T19:08:57.0665973Z       - launch_stage            = "GA" -> null
+2026-12-19T19:08:57.0666508Z       - location                = "europe-west1" -> null
+2026-12-19T19:08:57.0667621Z       - name                    = "content-hub-dev-app" -> null
+2026-12-19T19:08:57.0668423Z       - observed_generation     = "1" -> null
+2026-12-19T19:08:57.0669231Z       - project                 = "***" -> null
+2026-12-19T19:08:57.0669767Z       - reconciling             = false -> null
+2026-12-19T19:08:57.0670404Z       - ssh_enabled             = false -> null
+2026-12-19T19:08:57.0670989Z       - terminal_condition      = [
+2026-12-19T19:08:57.0671458Z           - {
+2026-12-19T19:08:57.0671951Z               - last_transition_time = "2026-12-19T19:00:32.677152Z"
+2026-12-19T19:08:57.0672562Z               - state                = "CONDITION_SUCCEEDED"
+2026-12-19T19:08:57.0673393Z               - type                 = "Ready"
+2026-12-19T19:08:57.0673979Z                 # (5 unchanged attributes hidden)
+2026-12-19T19:08:57.0674454Z             },
+2026-12-19T19:08:57.0674833Z         ] -> null
+2026-12-19T19:08:57.0675294Z       - terraform_labels        = {
+2026-12-19T19:08:57.0675862Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0676392Z         } -> null
+2026-12-19T19:08:57.0676839Z       - traffic_statuses        = [
+2026-12-19T19:08:57.0677386Z           - {
+2026-12-19T19:08:57.0677789Z               - percent  = 100
+2026-12-19T19:08:57.0678491Z               - revision = "content-hub-dev-app-00001-srn"
+2026-12-19T19:08:57.0679141Z               - type     = "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST"
+2026-12-19T19:08:57.0679759Z                 # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0680364Z             },
+2026-12-19T19:08:57.0680872Z         ] -> null
+2026-12-19T19:08:57.0681452Z       - uid                     = "79f2e644-7481-460b-9470-b15fab97d831" -> null
+2026-12-19T19:08:57.0682129Z       - update_time             = "2026-12-19T19:00:15.077233Z" -> null
+2026-12-19T19:08:57.0682848Z       - uri                     = "<service-url>" -> null
+2026-12-19T19:08:57.0683379Z       - urls                    = [
+2026-12-19T19:08:57.0683915Z           - "<service-url>",
+2026-12-19T19:08:57.0684657Z           - "<service-url>",
+2026-12-19T19:08:57.0685132Z         ] -> null
+2026-12-19T19:08:57.0685616Z         # (5 unchanged attributes hidden)
+2026-12-19T19:08:57.0685960Z 
+2026-12-19T19:08:57.0686092Z       - scaling {
+2026-12-19T19:08:57.0686609Z           - manual_instance_count = 0 -> null
+2026-12-19T19:08:57.0687195Z           - max_instance_count    = 20 -> null
+2026-12-19T19:08:57.0687882Z           - min_instance_count    = 0 -> null
+2026-12-19T19:08:57.0688612Z             # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0689125Z         }
+2026-12-19T19:08:57.0689357Z 
+2026-12-19T19:08:57.0689593Z       - template {
+2026-12-19T19:08:57.0690068Z           - annotations                      = {} -> null
+2026-12-19T19:08:57.0690732Z           - gpu_zonal_redundancy_disabled    = false -> null
+2026-12-19T19:08:57.0691403Z           - health_check_disabled            = false -> null
+2026-12-19T19:08:57.0692000Z           - labels                           = {} -> null
+2026-12-19T19:08:57.0692647Z           - max_instance_request_concurrency = 80 -> null
+2026-12-19T19:08:57.0693649Z           - service_account                  = "content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0694432Z           - session_affinity                 = false -> null
+2026-12-19T19:08:57.0695095Z           - timeout                          = "300s" -> null
+2026-12-19T19:08:57.0695693Z             # (3 unchanged attributes hidden)
+2026-12-19T19:08:57.0696041Z 
+2026-12-19T19:08:57.0696292Z           - containers {
+2026-12-19T19:08:57.0696795Z               - args             = [] -> null
+2026-12-19T19:08:57.0697315Z               - build_info       = [] -> null
+2026-12-19T19:08:57.0697910Z               - command          = [] -> null
+2026-12-19T19:08:57.0698513Z               - depends_on       = [] -> null
+2026-12-19T19:08:57.0699507Z               - image            = "europe-west1-docker.pkg.dev/***/content-hub-dev-app/content-hub:f5c7fb0" -> null
+2026-12-19T19:08:57.0700339Z                 name             = null
+2026-12-19T19:08:57.0700937Z               - sandbox_launcher = false -> null
+2026-12-19T19:08:57.0701540Z                 # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0701911Z 
+2026-12-19T19:08:57.0702129Z               - env {
+2026-12-19T19:08:57.0702587Z                   - name  = "DATABASE_URL" -> null
+2026-12-19T19:08:57.0703215Z                     # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0703609Z 
+2026-12-19T19:08:57.0703782Z                   - value_source {
+2026-12-19T19:08:57.0704318Z                       - secret_key_ref {
+2026-12-19T19:08:57.0704967Z                           - secret  = "content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0705588Z                           - version = "1" -> null
+2026-12-19T19:08:57.0706208Z                         }
+2026-12-19T19:08:57.0706628Z                     }
+2026-12-19T19:08:57.0707095Z                 }
+2026-12-19T19:08:57.0707343Z 
+2026-12-19T19:08:57.0707511Z               - ports {
+2026-12-19T19:08:57.0708072Z                   - container_port = 8080 -> null
+2026-12-19T19:08:57.0708772Z                   - name           = "http1" -> null
+2026-12-19T19:08:57.0709285Z                 }
+2026-12-19T19:08:57.0709546Z 
+2026-12-19T19:08:57.0709755Z               - resources {
+2026-12-19T19:08:57.0710204Z                   - cpu_idle          = true -> null
+2026-12-19T19:08:57.0710793Z                   - limits            = {
+2026-12-19T19:08:57.0711260Z                       - "cpu"    = "1000m"
+2026-12-19T19:08:57.0711798Z                       - "memory" = "512Mi"
+2026-12-19T19:08:57.0712324Z                     } -> null
+2026-12-19T19:08:57.0712855Z                   - startup_cpu_boost = false -> null
+2026-12-19T19:08:57.0713399Z                 }
+2026-12-19T19:08:57.0713624Z 
+2026-12-19T19:08:57.0713881Z               - startup_probe {
+2026-12-19T19:08:57.0714377Z                   - failure_threshold     = 1 -> null
+2026-12-19T19:08:57.0715190Z                   - initial_delay_seconds = 0 -> null
+2026-12-19T19:08:57.0715754Z                   - period_seconds        = 240 -> null
+2026-12-19T19:08:57.0716325Z                   - timeout_seconds       = 240 -> null
+2026-12-19T19:08:57.0716717Z 
+2026-12-19T19:08:57.0716886Z                   - tcp_socket {
+2026-12-19T19:08:57.0717510Z                       - port = 8080 -> null
+2026-12-19T19:08:57.0718116Z                     }
+2026-12-19T19:08:57.0718626Z                 }
+2026-12-19T19:08:57.0718863Z 
+2026-12-19T19:08:57.0719097Z               - volume_mounts {
+2026-12-19T19:08:57.0719621Z                   - mount_path = "/cloudsql" -> null
+2026-12-19T19:08:57.0720046Z                   - name       = "cloudsql" -> null
+2026-12-19T19:08:57.0720463Z                     # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0720792Z                 }
+2026-12-19T19:08:57.0721218Z             }
+2026-12-19T19:08:57.0721480Z 
+2026-12-19T19:08:57.0721631Z           - scaling {
+2026-12-19T19:08:57.0722027Z               - concurrency_utilization = 0 -> null
+2026-12-19T19:08:57.0722402Z               - cpu_utilization         = 0 -> null
+2026-12-19T19:08:57.0722817Z               - max_instance_count      = 1 -> null
+2026-12-19T19:08:57.0723276Z               - min_instance_count      = 0 -> null
+2026-12-19T19:08:57.0723714Z             }
+2026-12-19T19:08:57.0723935Z 
+2026-12-19T19:08:57.0724136Z           - volumes {
+2026-12-19T19:08:57.0724529Z               - name = "cloudsql" -> null
+2026-12-19T19:08:57.0724897Z 
+2026-12-19T19:08:57.0725254Z               - cloud_sql_instance {
+2026-12-19T19:08:57.0725626Z                   - instances = [
+2026-12-19T19:08:57.0726125Z                       - "***:europe-west1:content-hub-dev-db-32d3c818",
+2026-12-19T19:08:57.0726562Z                     ] -> null
+2026-12-19T19:08:57.0726945Z                 }
+2026-12-19T19:08:57.0727230Z             }
+2026-12-19T19:08:57.0727560Z         }
+2026-12-19T19:08:57.0727690Z 
+2026-12-19T19:08:57.0727837Z       - traffic {
+2026-12-19T19:08:57.0728180Z           - percent  = 100 -> null
+2026-12-19T19:08:57.0729188Z           - type     = "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST" -> null
+2026-12-19T19:08:57.0729647Z             # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0730097Z         }
+2026-12-19T19:08:57.0730371Z     }
+2026-12-19T19:08:57.0730552Z 
+2026-12-19T19:08:57.0730858Z   # module.content_hub.google_project_iam_member.app_sql_client will be destroyed
+2026-12-19T19:08:57.0731449Z   - resource "google_project_iam_member" "app_sql_client" {
+2026-12-19T19:08:57.0732093Z       - etag    = "<etag>" -> null
+2026-12-19T19:08:57.0733225Z       - id      = "***/roles/cloudsql.client/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0734336Z       - member  = "serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0735053Z       - project = "***" -> null
+2026-12-19T19:08:57.0735516Z       - role    = "roles/cloudsql.client" -> null
+2026-12-19T19:08:57.0736101Z     }
+2026-12-19T19:08:57.0736439Z 
+2026-12-19T19:08:57.0736726Z   # module.content_hub.google_secret_manager_secret.database_url will be destroyed
+2026-12-19T19:08:57.0737461Z   - resource "google_secret_manager_secret" "database_url" {
+2026-12-19T19:08:57.0738010Z       - annotations           = {} -> null
+2026-12-19T19:08:57.0738728Z       - create_time           = "2026-12-19T18:52:40.370423Z" -> null
+2026-12-19T19:08:57.0739232Z       - deletion_policy       = "DELETE" -> null
+2026-12-19T19:08:57.0739790Z       - deletion_protection   = false -> null
+2026-12-19T19:08:57.0740264Z       - effective_annotations = {} -> null
+2026-12-19T19:08:57.0740680Z       - effective_labels      = {
+2026-12-19T19:08:57.0741219Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0741681Z         } -> null
+2026-12-19T19:08:57.0742237Z       - id                    = "projects/***/secrets/content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0742873Z       - labels                = {} -> null
+2026-12-19T19:08:57.0743692Z       - name                  = "projects/***/secrets/content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0744434Z       - project               = "***" -> null
+2026-12-19T19:08:57.0744923Z       - secret_id             = "content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0745484Z       - terraform_labels      = {
+2026-12-19T19:08:57.0746135Z           - "goog-terraform-provisioned" = "true"
+2026-12-19T19:08:57.0746857Z         } -> null
+2026-12-19T19:08:57.0747221Z       - version_aliases       = {} -> null
+2026-12-19T19:08:57.0747677Z         # (3 unchanged attributes hidden)
+2026-12-19T19:08:57.0747920Z 
+2026-12-19T19:08:57.0748082Z       - replication {
+2026-12-19T19:08:57.0748827Z           - auto {
+2026-12-19T19:08:57.0749176Z             }
+2026-12-19T19:08:57.0749587Z         }
+2026-12-19T19:08:57.0749865Z     }
+2026-12-19T19:08:57.0750039Z 
+2026-12-19T19:08:57.0750464Z   # module.content_hub.google_secret_manager_secret_iam_member.app_database_url will be destroyed
+2026-12-19T19:08:57.0751286Z   - resource "google_secret_manager_secret_iam_member" "app_database_url" {
+2026-12-19T19:08:57.0751841Z       - etag      = "<etag>" -> null
+2026-12-19T19:08:57.0753021Z       - id        = "projects/***/secrets/content-hub-dev-database-url/roles/secretmanager.secretAccessor/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0754238Z       - member    = "serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0754930Z       - project   = "***" -> null
+2026-12-19T19:08:57.0755504Z       - role      = "roles/secretmanager.secretAccessor" -> null
+2026-12-19T19:08:57.0756369Z       - secret_id = "projects/***/secrets/content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0756980Z     }
+2026-12-19T19:08:57.0757192Z 
+2026-12-19T19:08:57.0757693Z   # module.content_hub.google_secret_manager_secret_version.database_url will be destroyed
+2026-12-19T19:08:57.0758709Z   - resource "google_secret_manager_secret_version" "database_url" {
+2026-12-19T19:08:57.0759268Z       - create_time            = "2026-12-19T19:00:13.960119Z" -> null
+2026-12-19T19:08:57.0759833Z       - deletion_policy        = "DELETE" -> null
+2026-12-19T19:08:57.0760387Z       - enabled                = true -> null
+2026-12-19T19:08:57.0761187Z       - id                     = "projects/***/secrets/content-hub-dev-database-url/versions/1" -> null
+2026-12-19T19:08:57.0761904Z       - is_secret_data_base64  = false -> null
+2026-12-19T19:08:57.0762529Z       - name                   = "projects/***/secrets/content-hub-dev-database-url/versions/1" -> null
+2026-12-19T19:08:57.0763182Z       - secret                 = "projects/***/secrets/content-hub-dev-database-url" -> null
+2026-12-19T19:08:57.0764397Z       - secret_data_wo         = (write-only attribute) -> null
+2026-12-19T19:08:57.0764905Z       - secret_data_wo_version = "1" -> null
+2026-12-19T19:08:57.0765304Z       - version                = "1" -> null
+2026-12-19T19:08:57.0765769Z         # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0766175Z     }
+2026-12-19T19:08:57.0766345Z 
+2026-12-19T19:08:57.0766692Z   # module.content_hub.google_service_account.app will be destroyed
+2026-12-19T19:08:57.0767197Z   - resource "google_service_account" "app" {
+2026-12-19T19:08:57.0767682Z       - account_id      = "content-hub-dev-app" -> null
+2026-12-19T19:08:57.0768479Z       - deletion_policy = "DELETE" -> null
+2026-12-19T19:08:57.0768938Z       - disabled        = false -> null
+2026-12-19T19:08:57.0769498Z       - display_name    = "Content Hub app (dev)" -> null
+2026-12-19T19:08:57.0770275Z       - email           = "content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0771261Z       - id              = "projects/***/serviceAccounts/content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0772155Z       - member          = "serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0773072Z       - name            = "projects/***/serviceAccounts/content-hub-dev-app@***.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0773892Z       - project         = "***" -> null
+2026-12-19T19:08:57.0774311Z       - unique_id       = "111550860227680378895" -> null
+2026-12-19T19:08:57.0774724Z         # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0775091Z     }
+2026-12-19T19:08:57.0775257Z 
+2026-12-19T19:08:57.0775741Z   # module.content_hub.google_sql_database.main will be destroyed
+2026-12-19T19:08:57.0776372Z   - resource "google_sql_database" "main" {
+2026-12-19T19:08:57.0776872Z       - charset         = "UTF8" -> null
+2026-12-19T19:08:57.0777404Z       - collation       = "en_US.UTF8" -> null
+2026-12-19T19:08:57.0777985Z       - deletion_policy = "DELETE" -> null
+2026-12-19T19:08:57.0778848Z       - id              = "projects/***/instances/content-hub-dev-db-32d3c818/databases/content_hub" -> null
+2026-12-19T19:08:57.0779448Z       - instance        = "content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0779946Z       - name            = "content_hub" -> null
+2026-12-19T19:08:57.0780347Z       - project         = "***" -> null
+2026-12-19T19:08:57.0781107Z       - self_link       = "https://sqladmin.googleapis.com/sql/v1beta4/projects/***/instances/content-hub-dev-db-32d3c818/databases/content_hub" -> null
+2026-12-19T19:08:57.0781793Z     }
+2026-12-19T19:08:57.0781965Z 
+2026-12-19T19:08:57.0782187Z   # module.content_hub.google_sql_database_instance.main will be destroyed
+2026-12-19T19:08:57.0782696Z   - resource "google_sql_database_instance" "main" {
+2026-12-19T19:08:57.0783160Z       - available_maintenance_versions       = [] -> null
+2026-12-19T19:08:57.0783744Z       - connection_name                      = "***:europe-west1:content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0784329Z       - database_version                     = "POSTGRES_18" -> null
+2026-12-19T19:08:57.0784827Z       - deletion_policy                      = "DELETE" -> null
+2026-12-19T19:08:57.0785244Z       - deletion_protection                  = false -> null
+2026-12-19T19:08:57.0785760Z       - dns_names                            = [] -> null
+2026-12-19T19:08:57.0786176Z       - enforce_new_sql_network_architecture = true -> null
+2026-12-19T19:08:57.0786692Z       - first_ip_address                     = "207.175.109.103" -> null
+2026-12-19T19:08:57.0787198Z       - id                                   = "content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0787687Z       - instance_type                        = "CLOUD_SQL_INSTANCE" -> null
+2026-12-19T19:08:57.0788183Z       - ip_address                           = [
+2026-12-19T19:08:57.0788892Z           - {
+2026-12-19T19:08:57.0789265Z               - ip_address     = "207.175.109.103"
+2026-12-19T19:08:57.0789674Z               - type           = "PRIMARY"
+2026-12-19T19:08:57.0790079Z                 # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0790455Z             },
+2026-12-19T19:08:57.0790778Z           - {
+2026-12-19T19:08:57.0791127Z               - ip_address     = "34.77.42.57"
+2026-12-19T19:08:57.0791535Z               - type           = "OUTGOING"
+2026-12-19T19:08:57.0791932Z                 # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0792328Z             },
+2026-12-19T19:08:57.0792614Z         ] -> null
+2026-12-19T19:08:57.0793036Z       - maintenance_version                  = "POSTGRES_18_7.R20261126.04_14" -> null
+2026-12-19T19:08:57.0793569Z       - name                                 = "content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0794029Z       - node_count                           = 0 -> null
+2026-12-19T19:08:57.0794531Z       - project                              = "***" -> null
+2026-12-19T19:08:57.0794970Z       - public_ip_address                    = "207.175.109.103" -> null
+2026-12-19T19:08:57.0795493Z       - region                               = "europe-west1" -> null
+2026-12-19T19:08:57.0795947Z       - replica_names                        = [] -> null
+2026-12-19T19:08:57.0796758Z       - root_password_wo                     = (write-only attribute) -> null
+2026-12-19T19:08:57.0797546Z       - self_link                            = "https://sqladmin.googleapis.com/sql/v1beta4/projects/***/instances/content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0798434Z       - server_ca_cert                       = (sensitive value) -> null
+2026-12-19T19:08:57.0799126Z       - service_account_email_address        = "p***-91dyj0@gcp-sa-cloud-sql.iam.gserviceaccount.com" -> null
+2026-12-19T19:08:57.0799801Z         # (5 unchanged attributes hidden)
+2026-12-19T19:08:57.0800046Z 
+2026-12-19T19:08:57.0800216Z       - replication_cluster {
+2026-12-19T19:08:57.0800588Z           - dr_replica               = false -> null
+2026-12-19T19:08:57.0801030Z             # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0801374Z         }
+2026-12-19T19:08:57.0801547Z 
+2026-12-19T19:08:57.0801709Z       - settings {
+2026-12-19T19:08:57.0802117Z           - activation_policy                = "ALWAYS" -> null
+2026-12-19T19:08:57.0802554Z           - auto_upgrade_enabled             = false -> null
+2026-12-19T19:08:57.0803003Z           - availability_type                = "ZONAL" -> null
+2026-12-19T19:08:57.0803443Z           - connector_enforcement            = "NOT_REQUIRED" -> null
+2026-12-19T19:08:57.0803949Z           - data_disk_provisioned_iops       = 0 -> null
+2026-12-19T19:08:57.0804387Z           - data_disk_provisioned_throughput = 0 -> null
+2026-12-19T19:08:57.0804812Z           - deletion_protection_enabled      = false -> null
+2026-12-19T19:08:57.0805238Z           - disk_autoresize                  = true -> null
+2026-12-19T19:08:57.0805661Z           - disk_autoresize_limit            = 0 -> null
+2026-12-19T19:08:57.0806116Z           - disk_size                        = 10 -> null
+2026-12-19T19:08:57.0806566Z           - disk_type                        = "PD_SSD" -> null
+2026-12-19T19:08:57.0806989Z           - edition                          = "ENTERPRISE" -> null
+2026-12-19T19:08:57.0807474Z           - effective_availability_type      = "ZONAL" -> null
+2026-12-19T19:08:57.0807918Z           - enable_dataplex_integration      = false -> null
+2026-12-19T19:08:57.0808523Z           - enable_google_ml_integration     = false -> null
+2026-12-19T19:08:57.0809001Z           - pricing_plan                     = "PER_USE" -> null
+2026-12-19T19:08:57.0809415Z           - replication_lag_max_seconds      = 31536000 -> null
+2026-12-19T19:08:57.0809921Z           - retain_backups_on_delete         = false -> null
+2026-12-19T19:08:57.0810338Z           - tier                             = "db-f1-micro" -> null
+2026-12-19T19:08:57.0810792Z           - user_labels                      = {} -> null
+2026-12-19T19:08:57.0811180Z           - version                          = 1 -> null
+2026-12-19T19:08:57.0811613Z             # (3 unchanged attributes hidden)
+2026-12-19T19:08:57.0811874Z 
+2026-12-19T19:08:57.0812047Z           - backup_configuration {
+2026-12-19T19:08:57.0812648Z               - backup_tier                    = "STANDARD" -> null
+2026-12-19T19:08:57.0813136Z               - binary_log_enabled             = false -> null
+2026-12-19T19:08:57.0813582Z               - enabled                        = false -> null
+2026-12-19T19:08:57.0814027Z               - point_in_time_recovery_enabled = false -> null
+2026-12-19T19:08:57.0814456Z               - start_time                     = "21:00" -> null
+2026-12-19T19:08:57.0814895Z               - transaction_log_retention_days = 7 -> null
+2026-12-19T19:08:57.0815327Z                 # (1 unchanged attribute hidden)
+2026-12-19T19:08:57.0815566Z 
+2026-12-19T19:08:57.0815775Z               - backup_retention_settings {
+2026-12-19T19:08:57.0816150Z                   - retained_backups = 7 -> null
+2026-12-19T19:08:57.0816573Z                   - retention_unit   = "COUNT" -> null
+2026-12-19T19:08:57.0816931Z                 }
+2026-12-19T19:08:57.0817281Z             }
+2026-12-19T19:08:57.0817497Z 
+2026-12-19T19:08:57.0817625Z           - data_cache_config {
+2026-12-19T19:08:57.0817990Z               - data_cache_enabled = false -> null
+2026-12-19T19:08:57.0818732Z             }
+2026-12-19T19:08:57.0818883Z 
+2026-12-19T19:08:57.0819051Z           - ip_configuration {
+2026-12-19T19:08:57.0819516Z               - custom_subject_alternative_names              = [] -> null
+2026-12-19T19:08:57.0820001Z               - enable_private_path_for_google_cloud_services = false -> null
+2026-12-19T19:08:57.0820596Z               - ipv4_enabled                                  = true -> null
+2026-12-19T19:08:57.0821139Z               - server_ca_mode                                = "GOOGLE_MANAGED_INTERNAL_CA" -> null
+2026-12-19T19:08:57.0821745Z               - server_certificate_rotation_mode              = "SERVER_CERTIFICATE_ROTATION_MODE_UNSPECIFIED" -> null
+2026-12-19T19:08:57.0822387Z               - ssl_mode                                      = "ALLOW_UNENCRYPTED_AND_ENCRYPTED" -> null
+2026-12-19T19:08:57.0822883Z                 # (3 unchanged attributes hidden)
+2026-12-19T19:08:57.0823248Z             }
+2026-12-19T19:08:57.0823444Z 
+2026-12-19T19:08:57.0823603Z           - location_preference {
+2026-12-19T19:08:57.0824010Z               - zone                   = "europe-west1-b" -> null
+2026-12-19T19:08:57.0824442Z                 # (2 unchanged attributes hidden)
+2026-12-19T19:08:57.0824801Z             }
+2026-12-19T19:08:57.0824977Z 
+2026-12-19T19:08:57.0825166Z           - read_pool_auto_scale_config {
+2026-12-19T19:08:57.0825604Z               - disable_scale_in           = false -> null
+2026-12-19T19:08:57.0825996Z               - enabled                    = false -> null
+2026-12-19T19:08:57.0826421Z               - max_node_count             = 0 -> null
+2026-12-19T19:08:57.0826810Z               - min_node_count             = 0 -> null
+2026-12-19T19:08:57.0827232Z               - scale_in_cooldown_seconds  = 0 -> null
+2026-12-19T19:08:57.0827669Z               - scale_out_cooldown_seconds = 0 -> null
+2026-12-19T19:08:57.0828017Z             }
+2026-12-19T19:08:57.0828564Z         }
+2026-12-19T19:08:57.0828872Z     }
+2026-12-19T19:08:57.0829034Z 
+2026-12-19T19:08:57.0829286Z   # module.content_hub.google_sql_user.app will be destroyed
+2026-12-19T19:08:57.0829745Z   - resource "google_sql_user" "app" {
+2026-12-19T19:08:57.0830125Z       - deletion_policy         = "ABANDON" -> null
+2026-12-19T19:08:57.0830637Z       - id                      = "content_hub//content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0831101Z       - instance                = "content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.0831657Z       - name                    = "content_hub" -> null
+2026-12-19T19:08:57.0832230Z       - password_wo             = (write-only attribute) -> null
+2026-12-19T19:08:57.0832870Z       - password_wo_version     = 1 -> null
+2026-12-19T19:08:57.0833772Z       - project                 = "***" -> null
+2026-12-19T19:08:57.0834343Z       - sql_server_user_details = [] -> null
+2026-12-19T19:08:57.0834895Z         # (3 unchanged attributes hidden)
+2026-12-19T19:08:57.0835497Z     }
+2026-12-19T19:08:57.0835820Z 
+2026-12-19T19:08:57.0836191Z   # module.content_hub.random_id.instance_suffix will be destroyed
+2026-12-19T19:08:57.0836786Z   - resource "random_id" "instance_suffix" {
+2026-12-19T19:08:57.0837527Z       - b64_std     = "MtPIGA==" -> null
+2026-12-19T19:08:57.0838101Z       - b64_url     = "MtPIGA" -> null
+2026-12-19T19:08:57.0838668Z       - byte_length = 4 -> null
+2026-12-19T19:08:57.0839056Z       - dec         = "852740120" -> null
+2026-12-19T19:08:57.0839562Z       - hex         = "32d3c818" -> null
+2026-12-19T19:08:57.0840045Z       - id          = "MtPIGA" -> null
+2026-12-19T19:08:57.0840579Z     }
+2026-12-19T19:08:57.0840803Z 
+2026-12-19T19:08:57.0840994Z Plan: 0 to add, 0 to change, 11 to destroy.
+2026-12-19T19:08:57.0841337Z 
+2026-12-19T19:08:57.0841551Z Changes to Outputs:
+2026-12-19T19:08:57.0842334Z   - registry_uri        = "europe-west1-docker.pkg.dev/***/content-hub-dev-app" -> null
+2026-12-19T19:08:57.0843056Z   - service_url         = "<service-url>" -> null
+2026-12-19T19:08:57.0844117Z   - sql_connection_name = "***:europe-west1:content-hub-dev-db-32d3c818" -> null
+2026-12-19T19:08:57.2116370Z module.content_hub.google_cloud_run_v2_service.app: Destroying... [id=projects/***/locations/europe-west1/services/content-hub-dev-app]
+2026-12-19T19:08:59.1370081Z module.content_hub.google_cloud_run_v2_service.app: Destruction complete after 2s
+2026-12-19T19:08:59.1386951Z module.content_hub.google_secret_manager_secret_iam_member.app_database_url: Destroying... [id=projects/***/secrets/content-hub-dev-database-url/roles/secretmanager.secretAccessor/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:08:59.1395420Z module.content_hub.google_secret_manager_secret_version.database_url: Destroying... [id=projects/***/secrets/content-hub-dev-database-url/versions/1]
+2026-12-19T19:08:59.1404530Z module.content_hub.google_project_iam_member.app_sql_client: Destroying... [id=***/roles/cloudsql.client/serviceAccount:content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:08:59.1405798Z module.content_hub.google_artifact_registry_repository.app: Destroying... [id=projects/***/locations/europe-west1/repositories/content-hub-dev-app]
+2026-12-19T19:08:59.3967584Z module.content_hub.google_secret_manager_secret_version.database_url: Destruction complete after 0s
+2026-12-19T19:08:59.3979003Z module.content_hub.google_sql_database.main: Destroying... [id=projects/***/instances/content-hub-dev-db-32d3c818/databases/content_hub]
+2026-12-19T19:08:59.3980491Z module.content_hub.google_sql_user.app: Destroying... [id=content_hub//content-hub-dev-db-32d3c818]
+2026-12-19T19:08:59.3989730Z module.content_hub.google_sql_user.app: Destruction complete after 0s
+2026-12-19T19:09:00.2149392Z module.content_hub.google_artifact_registry_repository.app: Destruction complete after 1s
+2026-12-19T19:09:01.0692417Z module.content_hub.google_sql_database.main: Destruction complete after 2s
+2026-12-19T19:09:01.0724984Z module.content_hub.google_sql_database_instance.main: Destroying... [id=content-hub-dev-db-32d3c818]
+2026-12-19T19:09:02.9191210Z module.content_hub.google_secret_manager_secret_iam_member.app_database_url: Destruction complete after 4s
+2026-12-19T19:09:02.9203622Z module.content_hub.google_secret_manager_secret.database_url: Destroying... [id=projects/***/secrets/content-hub-dev-database-url]
+2026-12-19T19:09:03.2781385Z module.content_hub.google_secret_manager_secret.database_url: Destruction complete after 0s
+2026-12-19T19:09:06.3324822Z module.content_hub.google_project_iam_member.app_sql_client: Destruction complete after 7s
+2026-12-19T19:09:06.3334325Z module.content_hub.google_service_account.app: Destroying... [id=projects/***/serviceAccounts/content-hub-dev-app@***.iam.gserviceaccount.com]
+2026-12-19T19:09:06.6378570Z module.content_hub.google_service_account.app: Destruction complete after 1s
+2026-12-19T19:09:11.0732304Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 00m10s elapsed]
+2026-12-19T19:09:21.0737387Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 00m20s elapsed]
+2026-12-19T19:09:31.0741918Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 00m30s elapsed]
+2026-12-19T19:09:41.0746892Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 00m40s elapsed]
+2026-12-19T19:09:51.0753320Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 00m50s elapsed]
+2026-12-19T19:10:01.0759738Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m00s elapsed]
+2026-12-19T19:10:11.0761999Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m10s elapsed]
+2026-12-19T19:10:21.0765350Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m20s elapsed]
+2026-12-19T19:10:31.0767032Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m30s elapsed]
+2026-12-19T19:10:41.0768795Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m40s elapsed]
+2026-12-19T19:10:51.0771586Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 01m50s elapsed]
+2026-12-19T19:11:01.0782311Z module.content_hub.google_sql_database_instance.main: Still destroying... [id=content-hub-dev-db-32d3c818, 02m00s elapsed]
+2026-12-19T19:11:05.9238017Z module.content_hub.google_sql_database_instance.main: Destruction complete after 2m5s
+2026-12-19T19:11:06.7417065Z module.content_hub.random_id.instance_suffix: Destroying... [id=MtPIGA]
+2026-12-19T19:11:06.7453653Z module.content_hub.random_id.instance_suffix: Destruction complete after 0s
+2026-12-19T19:11:07.3652744Z Releasing state lock. This may take a few moments...
+2026-12-19T19:11:07.5133217Z 
+2026-12-19T19:11:07.5134422Z Destroy complete! Resources: 11 destroyed.
+2026-12-19T19:11:07.5217336Z ##[group]Run resources="$(terraform -chdir="$TF_DIR" state list)"
+2026-12-19T19:11:07.5218214Z resources="$(terraform -chdir="$TF_DIR" state list)"
+2026-12-19T19:11:07.5219139Z echo "Resources left in the state: ${resources:-none}"
+2026-12-19T19:11:07.5219881Z [[ -z "$resources" ]]
+2026-12-19T19:11:07.5252370Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:11:07.5252988Z env:
+2026-12-19T19:11:07.5253576Z   GCP_PROJECT_ID: ***
+2026-12-19T19:11:07.5254102Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:11:07.5254708Z   TF_IN_AUTOMATION: true
+2026-12-19T19:11:07.5255162Z   TF_INPUT: false
+2026-12-19T19:11:07.5255697Z   TF_VAR_project_id: ***
+2026-12-19T19:11:07.5256139Z   TF_VAR_image_tag: unused
+2026-12-19T19:11:07.5257332Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:07.5259344Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:07.5261035Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:07.5262134Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:11:07.5262760Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:11:07.5263237Z   GCLOUD_PROJECT: ***
+2026-12-19T19:11:07.5263751Z   GCP_PROJECT: ***
+2026-12-19T19:11:07.5264264Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:11:07.5264837Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:11:07.5265499Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:11:07.5265863Z ##[endgroup]
+2026-12-19T19:11:09.7273702Z Resources left in the state: none
+2026-12-19T19:11:09.7310678Z ##[group]Run instances="$(gcloud sql instances list --project="$GCP_PROJECT_ID" \
+2026-12-19T19:11:09.7311327Z instances="$(gcloud sql instances list --project="$GCP_PROJECT_ID" \
+2026-12-19T19:11:09.7311950Z   --filter='name~^content-hub-dev-db-' --format='value(name)')"
+2026-12-19T19:11:09.7312493Z echo "Cloud SQL instances left: ${instances:-none}"
+2026-12-19T19:11:09.7312886Z [[ -z "$instances" ]]
+2026-12-19T19:11:09.7336024Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:11:09.7336441Z env:
+2026-12-19T19:11:09.7336851Z   GCP_PROJECT_ID: ***
+2026-12-19T19:11:09.7337215Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:11:09.7337588Z   TF_IN_AUTOMATION: true
+2026-12-19T19:11:09.7337937Z   TF_INPUT: false
+2026-12-19T19:11:09.7338490Z   TF_VAR_project_id: ***
+2026-12-19T19:11:09.7339014Z   TF_VAR_image_tag: unused
+2026-12-19T19:11:09.7339795Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:09.7340857Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:09.7341844Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:09.7342721Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:11:09.7343111Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:11:09.7343491Z   GCLOUD_PROJECT: ***
+2026-12-19T19:11:09.7343813Z   GCP_PROJECT: ***
+2026-12-19T19:11:09.7344217Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:11:09.7344638Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:11:09.7345077Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:11:09.7345480Z ##[endgroup]
+2026-12-19T19:11:10.5031161Z WARNING: The following filter keys were not present in any resource : name
+2026-12-19T19:11:10.6099005Z Cloud SQL instances left: none
+2026-12-19T19:11:10.6135400Z ##[group]Run echo 'Every resource of the app is removed, and no Cloud SQL instance is left.' >> "$GITHUB_STEP_SUMMARY"
+2026-12-19T19:11:10.6136176Z echo 'Every resource of the app is removed, and no Cloud SQL instance is left.' >> "$GITHUB_STEP_SUMMARY"
+2026-12-19T19:11:10.6157124Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T19:11:10.6157594Z env:
+2026-12-19T19:11:10.6157913Z   GCP_PROJECT_ID: ***
+2026-12-19T19:11:10.6158352Z   TF_DIR: terraform/gcp/envs/dev
+2026-12-19T19:11:10.6158680Z   TF_IN_AUTOMATION: true
+2026-12-19T19:11:10.6159023Z   TF_INPUT: false
+2026-12-19T19:11:10.6159394Z   TF_VAR_project_id: ***
+2026-12-19T19:11:10.6159708Z   TF_VAR_image_tag: unused
+2026-12-19T19:11:10.6160348Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:10.6161348Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:10.6162261Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json
+2026-12-19T19:11:10.6162881Z   CLOUDSDK_CORE_PROJECT: ***
+2026-12-19T19:11:10.6163202Z   CLOUDSDK_PROJECT: ***
+2026-12-19T19:11:10.6163556Z   GCLOUD_PROJECT: ***
+2026-12-19T19:11:10.6163909Z   GCP_PROJECT: ***
+2026-12-19T19:11:10.6164249Z   GOOGLE_CLOUD_PROJECT: ***
+2026-12-19T19:11:10.6164602Z   CLOUDSDK_METRICS_ENVIRONMENT: github-actions-setup-gcloud
+2026-12-19T19:11:10.6165038Z   CLOUDSDK_METRICS_ENVIRONMENT_VERSION: 3.0.1
+2026-12-19T19:11:10.6165391Z ##[endgroup]
+2026-12-19T19:11:10.6320527Z Post job cleanup.
+2026-12-19T19:11:10.7120968Z Removed exported credentials at "/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/gha-creds-e2062d8c6cfc4720.json".
+2026-12-19T19:11:10.7375190Z Post job cleanup.
+2026-12-19T19:11:10.8193754Z [command]/usr/bin/git version
+2026-12-19T19:11:10.8230166Z git version 2.56.1
+2026-12-19T19:11:10.8259089Z Temporarily overriding HOME='/home/runner/work/_temp/f0c18b47-b366-46b9-bde1-e8363a8515e0' before making global git config changes
+2026-12-19T19:11:10.8260186Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T19:11:10.8263453Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql
+2026-12-19T19:11:10.8293790Z Removing SSH command configuration
+2026-12-19T19:11:10.8300858Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T19:11:10.8332125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T19:11:10.8551086Z Removing HTTP extra header
+2026-12-19T19:11:10.8554702Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T19:11:10.8591092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T19:11:10.8830741Z Removing includeIf entries pointing to credentials config files
+2026-12-19T19:11:10.8837021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T19:11:10.8888239Z includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git.path
+2026-12-19T19:11:10.8889935Z includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git/worktrees/*.path
+2026-12-19T19:11:10.8891197Z includeif.gitdir:/github/workspace/.git.path
+2026-12-19T19:11:10.8892086Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T19:11:10.8899855Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git.path
+2026-12-19T19:11:10.8920512Z /home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:11:10.8946866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-45416672\-efd6\-4db7\-acfd\-a87aa7f9171c\.config
+2026-12-19T19:11:10.8982273Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git/worktrees/*.path
+2026-12-19T19:11:10.9009369Z /home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:11:10.9015082Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/content_hub_react_fastapi_postgresql/content_hub_react_fastapi_postgresql/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-45416672\-efd6\-4db7\-acfd\-a87aa7f9171c\.config
+2026-12-19T19:11:10.9041560Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-19T19:11:10.9068976Z /github/runner_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:11:10.9075905Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-45416672\-efd6\-4db7\-acfd\-a87aa7f9171c\.config
+2026-12-19T19:11:10.9101830Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T19:11:10.9123700Z /github/runner_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config
+2026-12-19T19:11:10.9130206Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-45416672\-efd6\-4db7\-acfd\-a87aa7f9171c\.config
+2026-12-19T19:11:10.9157213Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T19:11:10.9350473Z Removing credentials config '/home/runner/work/_temp/git-credentials-45416672-efd6-4db7-acfd-a87aa7f9171c.config'
+2026-12-19T19:11:10.9472275Z Cleaning up orphan processes
